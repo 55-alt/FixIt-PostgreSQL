@@ -1,0 +1,6 @@
+/* Conteneur racine de l'application FixIt */
+:host {
+    display: block;
+    min-height: 100vh;
+    background-color: #F0F7FF;
+}
