@@ -1,0 +1,126 @@
+<div class="landing-page">
+
+    <!-- BARRE DE NAVIGATION -->
+    <header class="landing-navbar">
+        <div class="nav-brand">
+            <h1 class="logo">FixIt<span>.</span></h1>
+            <span class="brand-tag">Smart Problem Reporter</span>
+        </div>
+
+        <div class="nav-actions">
+            @if (authService.estConnecte()) {
+            <a routerLink="/dashboard" class="btn-primary">
+                Accéder à mon Dashboard →
+            </a>
+            } @else {
+            <a routerLink="/login" class="btn-outline">
+                Se connecter
+            </a>
+            <a routerLink="/register" class="btn-primary">
+                Créer un compte
+            </a>
+            }
+        </div>
+    </header>
+
+    <!-- SECTION HERO -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <span class="hero-badge">⚡ Plateforme Intelligente de Gestion d'Incidents</span>
+            <h2>Déclarez, suivez et résolvez vos problèmes techniques en temps réel.</h2>
+            <p>
+                <strong>FixIt</strong> centralise toutes les demandes d'assistance matérielle, logicielle et réseau
+                au sein d'un espace unique, collaboratif et sécurisé. Fini les pannes oubliées : chaque signalement
+                est suivi jusqu'à sa résolution complète.
+            </p>
+
+            <div class="hero-buttons">
+                @if (authService.estConnecte()) {
+                <a routerLink="/dashboard" class="btn-primary btn-large">
+                    Ouvrir mon Tableau de Bord →
+                </a>
+                } @else {
+                <a routerLink="/register" class="btn-primary btn-large">
+                    Déclarer un problème maintenant
+                </a>
+                <a routerLink="/login" class="btn-secondary btn-large">
+                    Accéder à mon espace
+                </a>
+                }
+            </div>
+        </div>
+
+        <!-- APERÇU VISUEL DES AVANTAGES -->
+        <div class="hero-cards">
+            <div class="preview-card">
+                <div class="preview-icon">💻</div>
+                <div>
+                    <h4>Matériel & Équipements</h4>
+                    <p>Ordinateurs, vidéoprojecteurs, imprimantes et périphériques.</p>
+                </div>
+                <span class="preview-status status-resolved">Suivi direct</span>
+            </div>
+
+            <div class="preview-card">
+                <div class="preview-icon">🌐</div>
+                <div>
+                    <h4>Réseau & Connectivité</h4>
+                    <p>Coupures Wi-Fi, prises Ethernet, accès serveurs et sécurité.</p>
+                </div>
+                <span class="preview-status status-progress">Priorisé</span>
+            </div>
+
+            <div class="preview-card">
+                <div class="preview-icon">🧩</div>
+                <div>
+                    <h4>Logiciels & Licences</h4>
+                    <p>Environnements de TP, systèmes d'exploitation et outils métiers.</p>
+                </div>
+                <span class="preview-status status-pending">Traçable</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION LES 3 ESPACES PAR RÔLE -->
+    <section class="roles-section">
+        <div class="section-title">
+            <h3>Une expérience adaptée à chaque acteur</h3>
+            <p>Trois espaces dédiés et sécurisés qui collaborent autour de chaque incident technique.</p>
+        </div>
+
+        <div class="roles-grid">
+            <div class="role-card">
+                <div class="role-icon">👤</div>
+                <h4>Espace Demandeur</h4>
+                <p>
+                    Déclarez un problème en moins d'une minute, suivez l'avancement en direct,
+                    échangez avec le technicien et recevez des notifications à chaque étape.
+                </p>
+            </div>
+
+            <div class="role-card">
+                <div class="role-icon">🛠</div>
+                <h4>Espace Technicien</h4>
+                <p>
+                    Consultez les interventions qui vous sont attribuées, rédigez votre diagnostic
+                    technique et mettez à jour le statut de résolution en un clic.
+                </p>
+            </div>
+
+            <div class="role-card">
+                <div class="role-icon">👑</div>
+                <h4>Espace Administrateur</h4>
+                <p>
+                    Supervisez l'ensemble du parc via un Dashboard global, affectez les techniciens
+                    selon leur spécialité et administrez les comptes utilisateurs.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIED DE PAGE -->
+    <footer class="landing-footer">
+        <p>FixIt – Smart Problem Reporter © 2026 • Architecture Full Stack Angular 20 & ASP.NET Core .NET 10</p>
+    </footer>
+
+</div>

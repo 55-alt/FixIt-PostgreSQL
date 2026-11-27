@@ -1,0 +1,63 @@
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <a routerLink="/accueil" class="back-home-link">← Retour à l'accueil</a>
+            <h1 class="logo">FixIt<span>.</span></h1>
+            <h2>Connexion à votre espace</h2>
+            <p>Gérez et suivez vos signalements techniques en toute simplicité.</p>
+        </div>
+
+        @if (messageErreur) {
+        <div class="alert-error">
+            ⚠️ {{ messageErreur }}
+        </div>
+        }
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+            <div class="form-group">
+                <label for="email">Adresse email *</label>
+                <input type="email" id="email" formControlName="email" placeholder="exemple@fixit.com">
+                @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+                <small class="error-message">Veuillez saisir une adresse email valide.</small>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe *</label>
+                <input type="password" id="password" formControlName="motDePasse" placeholder="••••••••">
+                @if (loginForm.controls.motDePasse.touched && loginForm.controls.motDePasse.invalid) {
+                <small class="error-message">Le mot de passe est obligatoire.</small>
+                }
+            </div>
+
+            <button type="submit" class="submit-button" [disabled]="chargement">
+                {{ chargement ? 'Connexion en cours...' : 'Se connecter' }}
+            </button>
+
+        </form>
+
+        <div class="demo-accounts">
+            <p class="demo-title">Accès rapide par rôle (Comptes préconfigurés) :</p>
+            <div class="demo-buttons">
+                <button type="button" class="demo-btn" (click)="remplirCompteDemo('user@fixit.com', 'User123!')">
+                    👤 Demandeur
+                </button>
+                <button type="button" class="demo-btn" (click)="remplirCompteDemo('tech@fixit.com', 'Tech123!')">
+                    🛠 Technicien
+                </button>
+                <button type="button" class="demo-btn" (click)="remplirCompteDemo('admin@fixit.com', 'Admin123!')">
+                    👑 Administrateur
+                </button>
+            </div>
+        </div>
+
+        <div class="auth-footer">
+            <p>Vous n'avez pas encore de compte ? <a routerLink="/register">Créer un compte</a></p>
+        </div>
+
+    </div>
+
+</div>

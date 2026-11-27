@@ -1,0 +1,229 @@
+/* =====================================
+   1. STYLE GÉNÉRAL
+===================================== */
+
+.form-page {
+    min-height: 100vh;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    background-color: #F0F7FF;
+    color: #374151;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =====================================
+   2. EN-TÊTE
+===================================== */
+
+.page-header {
+    width: 100%;
+    max-width: 750px;
+    margin-bottom: 25px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #0284C7;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.page-header h1 {
+    color: #0F2942;
+    font-size: 32px;
+    margin: 0 0 12px;
+}
+
+.page-header p {
+    color: #64829E;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* =====================================
+   3. CARTE DU FORMULAIRE
+===================================== */
+
+.form-card {
+    width: 100%;
+    max-width: 750px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    padding: 35px;
+    border: 1px solid #E0F2FE;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(2, 132, 199, 0.05);
+}
+
+.form-card h2 {
+    color: #0F2942;
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.form-description {
+    color: #64829E;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* =====================================
+   4. MESSAGES D'ALERTE & VALIDATION
+===================================== */
+
+.alert-success {
+    background-color: #DCFCE7;
+    border: 1px solid #86EFAC;
+    color: #15803D;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.alert-error {
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.error-message {
+    color: #0369A1;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* =====================================
+   5. CHAMPS DU FORMULAIRE
+===================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 23px;
+}
+
+.form-group label {
+    color: #274059;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #BAE6FD;
+    border-radius: 8px;
+    background-color: #F8FBFF;
+    color: #374151;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #0284C7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.10);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* =====================================
+   6. BOUTONS
+===================================== */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.cancel-button,
+.submit-button {
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cancel-button {
+    background-color: #FFFFFF;
+    color: #0369A1;
+    border: 1px solid #BAE6FD;
+}
+
+.cancel-button:hover {
+    background-color: #E0F2FE;
+}
+
+.submit-button {
+    background-color: #0284C7;
+    color: #FFFFFF;
+    border: 1px solid #0284C7;
+}
+
+.submit-button:hover:not(:disabled) {
+    background-color: #0369A1;
+}
+
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   7. RESPONSIVE
+===================================== */
+
+@media (max-width: 650px) {
+
+    .form-page {
+        padding: 25px 15px;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button,
+    .form-actions a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

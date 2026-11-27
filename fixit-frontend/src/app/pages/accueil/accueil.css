@@ -1,0 +1,333 @@
+.landing-page {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #F0F7FF 0%, #F8FAFC 100%);
+    color: #0F2942;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =====================================
+   1. NAVBAR D'ACCUEIL
+===================================== */
+
+.landing-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 60px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E0F2FE;
+    box-shadow: 0 2px 12px rgba(2, 132, 199, 0.05);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    color: #0284C7;
+    font-size: 32px;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #38BDF8;
+}
+
+.brand-tag {
+    background-color: #E0F2FE;
+    color: #0369A1;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn-primary {
+    background-color: #0284C7;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.25s;
+    display: inline-block;
+    border: 1px solid #0284C7;
+}
+
+.btn-primary:hover {
+    background-color: #0369A1;
+    border-color: #0369A1;
+}
+
+.btn-outline {
+    background-color: #FFFFFF;
+    color: #0284C7;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid #BAE6FD;
+    transition: 0.25s;
+    display: inline-block;
+}
+
+.btn-outline:hover {
+    background-color: #E0F2FE;
+}
+
+.btn-secondary {
+    background-color: #E0F2FE;
+    color: #0369A1;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid #BAE6FD;
+    transition: 0.25s;
+    display: inline-block;
+}
+
+.btn-secondary:hover {
+    background-color: #BAE6FD;
+}
+
+.btn-large {
+    padding: 15px 28px;
+    font-size: 15px;
+}
+
+/* =====================================
+   2. HERO SECTION
+===================================== */
+
+.hero-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 65px 40px 50px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: #E0F2FE;
+    color: #0369A1;
+    border: 1px solid #BAE6FD;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.hero-content h2 {
+    font-size: 40px;
+    line-height: 1.2;
+    color: #0F2942;
+    margin: 0 0 20px;
+}
+
+.hero-content p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #47627D;
+    margin: 0 0 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.hero-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.preview-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E0F2FE;
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.06);
+    transition: 0.25s;
+}
+
+.preview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.12);
+}
+
+.preview-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: #E0F2FE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.preview-card h4 {
+    margin: 0 0 5px;
+    color: #0F2942;
+    font-size: 16px;
+}
+
+.preview-card p {
+    margin: 0;
+    color: #5B7691;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.preview-status {
+    margin-left: auto;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status-resolved {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.status-progress {
+    background-color: #E0F2FE;
+    color: #0369A1;
+}
+
+.status-pending {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+/* =====================================
+   3. SECTION RÔLES
+===================================== */
+
+.roles-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 40px 65px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.section-title h3 {
+    font-size: 26px;
+    color: #0F2942;
+    margin: 0 0 10px;
+}
+
+.section-title p {
+    color: #5B7691;
+    font-size: 15px;
+    margin: 0;
+}
+
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.role-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E0F2FE;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 4px 16px rgba(2, 132, 199, 0.05);
+    transition: 0.25s;
+}
+
+.role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.12);
+}
+
+.role-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: #E0F2FE;
+    color: #0284C7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.role-card h4 {
+    font-size: 18px;
+    color: #0F2942;
+    margin: 0 0 10px;
+}
+
+.role-card p {
+    font-size: 14px;
+    color: #47627D;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* =====================================
+   4. FOOTER
+===================================== */
+
+.landing-footer {
+    margin-top: auto;
+    background-color: #FFFFFF;
+    border-top: 1px solid #E0F2FE;
+    text-align: center;
+    padding: 20px;
+    color: #6B859E;
+    font-size: 13px;
+}
+
+@media (max-width: 960px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        padding: 40px 24px;
+    }
+
+    .roles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .landing-navbar {
+        padding: 18px 24px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}

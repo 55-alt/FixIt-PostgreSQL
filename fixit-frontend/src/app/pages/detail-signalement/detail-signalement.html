@@ -1,0 +1,333 @@
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">FixIt<span>.</span></h2>
+
+        <nav>
+            <p class="menu-title">MENU PRINCIPAL</p>
+
+            <a routerLink="/dashboard" class="menu-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            @if (!estTechnicien()) {
+            <a routerLink="/nouveau-signalement" routerLinkActive="active" class="menu-link">
+                <span>＋</span> Nouveau signalement
+            </a>
+            }
+
+            @if (estAdmin()) {
+            <a routerLink="/utilisateurs" routerLinkActive="active" class="menu-link">
+                <span>👥</span> Utilisateurs & Techniciens
+            </a>
+            }
+        </nav>
+
+        <div class="sidebar-footer">
+            <button type="button" class="logout-button" (click)="seDeconnecter()">
+                ⎋ Se déconnecter
+            </button>
+            <p>FixIt © 2026</p>
+        </div>
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- BARRE SUPÉRIEURE -->
+        <header class="topbar">
+            <div>
+                <a routerLink="/dashboard" class="back-link">← Retour au Dashboard</a>
+                <h1>Détail du signalement @if (signalement) { <span>#{{ signalement.id }}</span> }</h1>
+            </div>
+
+            <div class="user-profile">
+                <span class="avatar">{{ getInitiales() }}</span>
+                <div class="user-info">
+                    <span class="user-name">{{ utilisateurConnecte?.nomComplet || 'Utilisateur' }}</span>
+                    <span class="role-badge">{{ authService.getRoleLabel(utilisateurConnecte?.role) }}</span>
+                </div>
+            </div>
+        </header>
+
+        @if (messageSucces) {
+        <div class="alert-success">
+            ✓ {{ messageSucces }}
+        </div>
+        }
+
+        @if (messageErreur) {
+        <div class="alert-error">
+            ⚠️ {{ messageErreur }}
+        </div>
+        }
+
+        @if (chargement) {
+        <div class="card empty-state">
+            <p>Chargement des informations du signalement...</p>
+        </div>
+        } @else if (signalement) {
+
+        <div class="detail-grid">
+
+            <!-- COLONNE GAUCHE : INFORMATIONS & COMMENTAIRES -->
+            <div class="left-column">
+
+                <!-- CARTE PRINCIPALE DU SIGNALEMENT -->
+                <section class="card">
+
+                    @if (!modeEdition) {
+                    <div class="ticket-header">
+                        <div>
+                            <span class="category-pill">{{ formaterCategorie(signalement.categorie) }}</span>
+                            <h2>{{ signalement.titre }}</h2>
+                        </div>
+
+                        <div class="badges-group">
+                            <span class="priority" [ngClass]="getClassePriorite(signalement.priorite)">
+                                Priorité {{ formaterPriorite(signalement.priorite) }}
+                            </span>
+                            <span class="status" [ngClass]="getClasseStatut(signalement.statut)">
+                                {{ signalement.statut || 'En attente' }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="meta-grid">
+                        <div class="meta-box">
+                            <span class="meta-label">Déclaré par</span>
+                            <strong>{{ signalement.createur?.nomComplet || 'Demandeur FixIt' }}</strong>
+                            <small>{{ signalement.createur?.specialite || signalement.createur?.email || '' }}</small>
+                        </div>
+
+                        <div class="meta-box">
+                            <span class="meta-label">Technicien affecté</span>
+                            <strong>{{ signalement.technicien?.nomComplet || 'Non attribué' }}</strong>
+                            <small>{{ signalement.technicien?.specialite || 'En attente de prise en charge' }}</small>
+                        </div>
+
+                        <div class="meta-box">
+                            <span class="meta-label">Date de création</span>
+                            <strong>{{ signalement.dateCreation | date:'dd/MM/yyyy à HH:mm' }}</strong>
+                            @if (signalement.dateMiseAJour) {
+                            <small>Mis à jour le {{ signalement.dateMiseAJour | date:'dd/MM/yyyy à HH:mm' }}</small>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="description-block">
+                        <h3>Description détaillée du problème</h3>
+                        <p>{{ signalement.description }}</p>
+                    </div>
+
+                    @if (signalement.commentaireResolution) {
+                    <div class="resolution-box">
+                        <h3>✓ Note de résolution / Diagnostic technique</h3>
+                        <p>{{ signalement.commentaireResolution }}</p>
+                    </div>
+                    }
+
+                    @if (peutModifierOuSupprimer()) {
+                    <div class="owner-actions">
+                        <button type="button" class="secondary-button" (click)="ouvrirEdition()">
+                            ✎ Modifier les informations
+                        </button>
+                        <button type="button" class="danger-button" [disabled]="sauvegardeEnCours"
+                            (click)="supprimerTicket()">
+                            🗑 Supprimer / Annuler ce signalement
+                        </button>
+                    </div>
+                    }
+                    } @else {
+                    <!-- FORMULAIRE DE MODIFICATION -->
+                    <div class="edit-header">
+                        <h3>Modifier le signalement #{{ signalement.id }}</h3>
+                    </div>
+
+                    <form [formGroup]="editionForm" (ngSubmit)="enregistrerModifications()" class="edit-form">
+                        <div class="form-group">
+                            <label>Titre du problème *</label>
+                            <input type="text" formControlName="titre">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Catégorie *</label>
+                                <select formControlName="categorie">
+                                    <option value="Matériel">Matériel</option>
+                                    <option value="Réseau">Réseau</option>
+                                    <option value="Logiciel">Logiciel</option>
+                                    <option value="Autre">Autre</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Priorité *</label>
+                                <select formControlName="priorite">
+                                    <option value="Basse">Basse</option>
+                                    <option value="Moyenne">Moyenne</option>
+                                    <option value="Haute">Haute</option>
+                                    <option value="Critique">Critique</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description *</label>
+                            <textarea rows="4" formControlName="description"></textarea>
+                        </div>
+
+                        <div class="owner-actions">
+                            <button type="button" class="secondary-button" (click)="annulerEdition()">
+                                Annuler
+                            </button>
+                            <button type="submit" class="primary-button" [disabled]="sauvegardeEnCours">
+                                Enregistrer les modifications
+                            </button>
+                        </div>
+                    </form>
+                    }
+
+                </section>
+
+                <!-- SECTION COMMENTAIRES & SUIVI -->
+                <section class="card">
+                    <h3>Fil de suivi & Commentaires ({{ signalement.commentaires?.length || 0 }})</h3>
+                    <p class="subtitle">Échangez en direct entre le demandeur, le technicien et l'administrateur.</p>
+
+                    <div class="comments-list">
+                        @if (!signalement.commentaires || signalement.commentaires.length === 0) {
+                        <div class="empty-comments">
+                            Aucun commentaire pour le moment. Ajoutez une note ci-dessous pour démarrer le suivi.
+                        </div>
+                        } @else {
+                        @for (com of signalement.commentaires; track com.id) {
+                        <div class="comment-item">
+                            <div class="comment-avatar">
+                                {{ getInitiales(com.auteur?.nomComplet) }}
+                            </div>
+                            <div class="comment-body">
+                                <div class="comment-top">
+                                    <strong>{{ com.auteur?.nomComplet || 'Utilisateur' }}</strong>
+                                    <span class="comment-role">{{ authService.getRoleLabel(com.auteur?.role) }}</span>
+                                    <span class="comment-date">{{ com.dateCreation | date:'dd/MM/yyyy à HH:mm' }}</span>
+                                </div>
+                                <p>{{ com.contenu }}</p>
+                            </div>
+                        </div>
+                        }
+                        }
+                    </div>
+
+                    <div class="add-comment-box">
+                        <textarea rows="3" [(ngModel)]="nouveauCommentaire"
+                            placeholder="Écrire un commentaire, poser une question ou préciser l'avancement..."></textarea>
+                        <button type="button" class="primary-button"
+                            [disabled]="envoiCommentaire || nouveauCommentaire.trim().length < 2"
+                            (click)="envoyerCommentaire()">
+                            {{ envoiCommentaire ? 'Envoi...' : 'Publier le commentaire' }}
+                        </button>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- COLONNE DROITE : GESTION MÉTIER (TECHNICIEN / ADMIN) -->
+            <div class="right-column">
+
+                @if (peutGererTicket()) {
+                <!-- PANNEAU AFFECTATION (RÉSERVÉ À L'ADMINISTRATEUR) -->
+                @if (estAdmin()) {
+                <section class="card action-panel">
+                    <h3>Affectation technique</h3>
+                    <p class="subtitle">Attribuez ce problème au technicien compétent.</p>
+
+                    <div class="form-group">
+                        <label>Technicien responsable</label>
+                        <select [(ngModel)]="technicienSelectionneId">
+                            <option [ngValue]="null">-- Non attribué --</option>
+                            @for (t of techniciens; track t.id) {
+                            <option [ngValue]="t.id">
+                                {{ t.nomComplet }} ({{ t.specialite || 'Technicien' }})
+                            </option>
+                            }
+                        </select>
+                    </div>
+
+                    <button type="button" class="primary-button full-width" [disabled]="sauvegardeEnCours"
+                        (click)="attribuerTechnicien()">
+                        Confirmer l'affectation
+                    </button>
+                </section>
+                }
+                } @else {
+                <!-- ENCADRÉ INFORMATIF POUR LE DEMANDEUR -->
+                <section class="card action-panel">
+                    <h3>Cycle de vie de votre demande</h3>
+                    <p class="subtitle">Voici comment votre signalement est traité par l'équipe FixIt :</p>
+
+                    <ul class="steps-list">
+                        <li [class.done]="true">
+                            <strong>1. En attente</strong>
+                            <span>Votre demande est enregistrée et visible par l'équipe.</span>
+                        </li>
+                        <li [class.done]="signalement.statut === 'En cours' || signalement.statut === 'Résolu' || signalement.statut === 'Fermé'">
+                            <strong>2. En cours</strong>
+                            <span>Un technicien spécialisé a pris en charge votre problème.</span>
+                        </li>
+                        <li [class.done]="signalement.statut === 'Résolu' || signalement.statut === 'Fermé'">
+                            <strong>3. Résolu</strong>
+                            <span>L'intervention est terminée avec une note technique.</span>
+                        </li>
+                    </ul>
+                </section>
+                }
+
+                <!-- PANNEAU DIAGNOSTIC / COMMENTAIRE TECHNIQUE & STATUT (POUR TOUS LES RÔLES) -->
+                <section class="card action-panel">
+                    <h3>Traitement, Diagnostic & Note</h3>
+                    <p class="subtitle">
+                        @if (peutGererTicket()) {
+                        Faites évoluer le statut et ajoutez une note technique ou de résolution.
+                        } @else {
+                        Ajoutez ou mettez à jour une précision technique sur ce signalement.
+                        }
+                    </p>
+
+                    @if (peutGererTicket()) {
+                    <div class="form-group">
+                        <label>Statut du signalement</label>
+                        <select [(ngModel)]="statutSelectionne">
+                            <option value="En attente">En attente</option>
+                            <option value="En cours">En cours</option>
+                            <option value="En attente d'information">En attente d'information</option>
+                            <option value="Résolu">Résolu</option>
+                            @if (estAdmin()) {
+                            <option value="Fermé">Fermé</option>
+                            <option value="Rejeté">Rejeté</option>
+                            }
+                        </select>
+                    </div>
+                    }
+
+                    <div class="form-group">
+                        <label>Note de résolution / Observation technique</label>
+                        <textarea rows="4" [(ngModel)]="noteResolution"
+                            placeholder="Expliquez l'intervention réalisée, le diagnostic ou une observation technique..."></textarea>
+                    </div>
+
+                    <button type="button" class="primary-button full-width" [disabled]="sauvegardeEnCours"
+                        (click)="mettreAJourStatut()">
+                        ✓ Enregistrer
+                    </button>
+                </section>
+
+            </div>
+
+        </div>
+        }
+
+    </main>
+
+</div>

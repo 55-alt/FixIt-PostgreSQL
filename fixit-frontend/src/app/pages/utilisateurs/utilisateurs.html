@@ -1,0 +1,236 @@
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">FixIt<span>.</span></h2>
+
+        <nav>
+            <p class="menu-title">MENU PRINCIPAL</p>
+
+            <a routerLink="/dashboard" class="menu-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a routerLink="/nouveau-signalement" class="menu-link">
+                <span>＋</span> Nouveau signalement
+            </a>
+
+            <a routerLink="/utilisateurs" routerLinkActive="active" class="menu-link">
+                <span>👥</span> Utilisateurs & Techniciens
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button type="button" class="logout-button" (click)="seDeconnecter()">
+                ⎋ Se déconnecter
+            </button>
+            <p>FixIt © 2026</p>
+        </div>
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Gestion des Utilisateurs & Techniciens</h1>
+                <p>Administrez les rôles, spécialités techniques et accès à la plateforme FixIt.</p>
+            </div>
+
+            <div class="user-profile">
+                <button type="button" class="primary-button" (click)="afficherFormulaire = !afficherFormulaire">
+                    {{ afficherFormulaire ? '✕ Fermer le formulaire' : '＋ Ajouter un technicien / compte' }}
+                </button>
+                <span class="avatar">{{ getInitiales() }}</span>
+                <div class="user-info">
+                    <span class="user-name">{{ utilisateurConnecte?.nomComplet || 'Administrateur' }}</span>
+                    <span class="role-badge">Administrateur</span>
+                </div>
+            </div>
+        </header>
+
+        @if (messageSucces) {
+        <div class="alert-success">
+            ✓ {{ messageSucces }}
+        </div>
+        }
+
+        @if (messageErreur) {
+        <div class="alert-error">
+            ⚠️ {{ messageErreur }}
+        </div>
+        }
+
+        <!-- CARTES STATISTIQUES COMPTES -->
+        <section class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <p>Total des comptes</p>
+                <h2>{{ utilisateurs.length }}</h2>
+                <span>Enregistrés dans PostgreSQL</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🛠</div>
+                <p>Techniciens</p>
+                <h2>{{ totalTechniciens }}</h2>
+                <span>Équipe d'intervention</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🙋</div>
+                <p>Demandeurs</p>
+                <h2>{{ totalDemandeurs }}</h2>
+                <span>Utilisateurs déclarants</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">★</div>
+                <p>Administrateurs</p>
+                <h2>{{ totalAdmins }}</h2>
+                <span>Supervision globale</span>
+            </div>
+        </section>
+
+        <!-- FORMULAIRE DE CRÉATION D'UN COMPTE PAR L'ADMIN -->
+        @if (afficherFormulaire) {
+        <section class="card form-section">
+            <h2>Créer un nouveau Technicien ou Utilisateur</h2>
+            <p class="subtitle">Le mot de passe sera haché en PBKDF2-SHA256 avant enregistrement dans PostgreSQL.</p>
+
+            <form [formGroup]="nouveauCompteForm" (ngSubmit)="creerCompte()" class="admin-create-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nom complet *</label>
+                        <input type="text" formControlName="nomComplet" placeholder="Ex : Yassine Trabelsi">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Adresse email *</label>
+                        <input type="email" formControlName="email" placeholder="Ex : yassine.tech@fixit.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mot de passe initial *</label>
+                        <input type="password" formControlName="motDePasse" placeholder="Minimum 6 caractères">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Rôle *</label>
+                        <select formControlName="role">
+                            <option value="Technician">Technicien</option>
+                            <option value="User">Utilisateur / Demandeur</option>
+                            <option value="Admin">Administrateur</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-col">
+                        <label>Fonction / Département / Spécialité</label>
+                        <input type="text" formControlName="specialite"
+                            placeholder="Ex : Étudiante Génie Logiciel, Service Comptabilité, Réseau & Cybersécurité...">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="secondary-button" (click)="afficherFormulaire = false">
+                        Annuler
+                    </button>
+                    <button type="submit" class="primary-button" [disabled]="creationEnCours">
+                        {{ creationEnCours ? 'Création...' : 'Créer le compte' }}
+                    </button>
+                </div>
+            </form>
+        </section>
+        }
+
+        <!-- LISTE ET FILTRES -->
+        <section class="card">
+            <div class="filters-bar">
+                <div class="search-box">
+                    <input type="text" [(ngModel)]="recherche"
+                        placeholder="🔍 Rechercher par nom, email ou spécialité...">
+                </div>
+
+                <div class="role-filter">
+                    <select [(ngModel)]="filtreRole">
+                        <option value="">Tous les rôles</option>
+                        <option value="Technician">Techniciens uniquement</option>
+                        <option value="User">Demandeurs uniquement</option>
+                        <option value="Admin">Administrateurs uniquement</option>
+                    </select>
+                </div>
+            </div>
+
+            @if (chargement) {
+            <div class="empty-state">
+                <p>Chargement des comptes depuis la base PostgreSQL...</p>
+            </div>
+            } @else {
+            <table>
+                <thead>
+                    <tr>
+                        <th>Utilisateur</th>
+                        <th>Rôle</th>
+                        <th>Fonction / Département / Spécialité</th>
+                        <th>Inscription</th>
+                        <th>État</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (u of utilisateursFiltres; track u.id) {
+                    <tr>
+                        <td>
+                            <div class="user-cell">
+                                <span class="mini-avatar">{{ getInitiales(u.nomComplet) }}</span>
+                                <div>
+                                    <div class="user-title">{{ u.nomComplet }}</div>
+                                    <div class="user-email">{{ u.email }}</div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            <select [(ngModel)]="u.role" class="inline-select">
+                                <option value="User">Utilisateur</option>
+                                <option value="Technician">Technicien</option>
+                                <option value="Admin">Administrateur</option>
+                            </select>
+                        </td>
+
+                        <td>
+                            <input type="text" [(ngModel)]="u.specialite" class="inline-input"
+                                placeholder="Ex : Étudiant, RH, Support IT...">
+                        </td>
+
+                        <td class="date-cell">
+                            {{ u.dateInscription | date:'dd/MM/yyyy' }}
+                        </td>
+
+                        <td>
+                            <span class="status-pill" [class.active-pill]="u.actif" [class.inactive-pill]="!u.actif">
+                                {{ u.actif ? 'Actif' : 'Désactivé' }}
+                            </span>
+                        </td>
+
+                        <td class="actions-cell">
+                            <button type="button" class="save-btn" (click)="changerRoleUtilisateur(u)">
+                                ✓ Enregistrer
+                            </button>
+                            @if (u.id !== utilisateurConnecte?.id) {
+                            <button type="button" class="toggle-btn" (click)="basculerStatutActif(u)">
+                                {{ u.actif ? 'Désactiver' : 'Activer' }}
+                            </button>
+                            }
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+            }
+        </section>
+
+    </main>
+
+</div>

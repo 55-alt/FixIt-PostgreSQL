@@ -1,0 +1,72 @@
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <a routerLink="/accueil" class="back-home-link">← Retour à l'accueil</a>
+            <h1 class="logo">FixIt<span>.</span></h1>
+            <h2>Créer un compte</h2>
+            <p>Rejoignez FixIt pour déclarer et suivre vos incidents techniques.</p>
+        </div>
+
+        @if (messageErreur) {
+        <div class="alert-error">
+            ⚠️ {{ messageErreur }}
+        </div>
+        }
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+            <div class="form-group">
+                <label for="nomComplet">Nom et prénom *</label>
+                <input type="text" id="nomComplet" formControlName="nomComplet" placeholder="Ex : Sarah Martin">
+                @if (registerForm.controls.nomComplet.touched && registerForm.controls.nomComplet.invalid) {
+                <small class="error-message">Le nom complet est obligatoire (min. 2 caractères).</small>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="email">Adresse email *</label>
+                <input type="email" id="email" formControlName="email" placeholder="sarah.martin@ecole.fr">
+                @if (registerForm.controls.email.touched && registerForm.controls.email.invalid) {
+                <small class="error-message">Veuillez saisir une adresse email valide.</small>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="specialite">Fonction / Département / Spécialité</label>
+                <input type="text" id="specialite" formControlName="specialite"
+                    placeholder="Ex : Étudiante Génie Logiciel, Enseignant, Service Administratif...">
+            </div>
+
+            <div class="form-group">
+                <label for="motDePasse">Mot de passe *</label>
+                <input type="password" id="motDePasse" formControlName="motDePasse" placeholder="Minimum 6 caractères">
+                @if (registerForm.controls.motDePasse.touched && registerForm.controls.motDePasse.invalid) {
+                <small class="error-message">Le mot de passe doit contenir au moins 6 caractères.</small>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="confirmationMotDePasse">Confirmer le mot de passe *</label>
+                <input type="password" id="confirmationMotDePasse" formControlName="confirmationMotDePasse"
+                    placeholder="Retapez votre mot de passe">
+                @if (registerForm.controls.confirmationMotDePasse.touched &&
+                registerForm.controls.confirmationMotDePasse.invalid) {
+                <small class="error-message">Veuillez confirmer votre mot de passe.</small>
+                }
+            </div>
+
+            <button type="submit" class="submit-button" [disabled]="chargement">
+                {{ chargement ? 'Création du compte...' : 'S\'inscrire' }}
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            <p>Vous avez déjà un compte ? <a routerLink="/login">Se connecter</a></p>
+        </div>
+
+    </div>
+
+</div>

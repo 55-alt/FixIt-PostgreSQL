@@ -1,0 +1,116 @@
+<div class="form-page">
+
+    <div class="page-header">
+        <a routerLink="/dashboard" class="back-link">← Retour au Dashboard</a>
+        <h1>Nouveau signalement</h1>
+        <p>Décrivez votre problème pour que notre équipe technique puisse vous aider.</p>
+    </div>
+
+    <div class="form-card">
+
+        <h2>Informations du problème</h2>
+        <p class="form-description">
+            Remplissez les informations ci-dessous. Les champs marqués d'une étoile (*) sont obligatoires.
+        </p>
+
+        @if (messageSucces) {
+        <div class="alert-success">
+            ✓ {{ messageSucces }}
+        </div>
+        }
+
+        @if (messageErreur) {
+        <div class="alert-error">
+            ⚠️ {{ messageErreur }}
+        </div>
+        }
+
+        <form [formGroup]="signalementForm" (ngSubmit)="onSubmit()">
+
+            <!-- TITRE -->
+            <div class="form-group">
+                <label for="title">Titre du problème *</label>
+
+                <input type="text" id="title" formControlName="titre" placeholder="Ex : Ordinateur en panne en salle B12">
+
+                @if (signalementForm.controls.titre.touched &&
+                signalementForm.controls.titre.invalid) {
+                <small class="error-message">
+                    Le titre est obligatoire (minimum 3 caractères).
+                </small>
+                }
+            </div>
+
+            <!-- CATÉGORIE -->
+            <div class="form-group">
+                <label for="category">Catégorie *</label>
+
+                <select id="category" formControlName="categorie">
+                    <option value="">Choisir une catégorie</option>
+                    <option value="Matériel">Matériel</option>
+                    <option value="Réseau">Réseau</option>
+                    <option value="Logiciel">Logiciel</option>
+                    <option value="Autre">Autre</option>
+                </select>
+
+                @if (signalementForm.controls.categorie.touched &&
+                signalementForm.controls.categorie.invalid) {
+                <small class="error-message">
+                    Veuillez choisir une catégorie.
+                </small>
+                }
+            </div>
+
+            <!-- PRIORITÉ -->
+            <div class="form-group">
+                <label for="priority">Priorité *</label>
+
+                <select id="priority" formControlName="priorite">
+                    <option value="">Choisir une priorité</option>
+                    <option value="Basse">Basse</option>
+                    <option value="Moyenne">Moyenne</option>
+                    <option value="Haute">Haute</option>
+                    <option value="Critique">Critique</option>
+                </select>
+
+                @if (signalementForm.controls.priorite.touched &&
+                signalementForm.controls.priorite.invalid) {
+                <small class="error-message">
+                    Veuillez choisir une priorité.
+                </small>
+                }
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="form-group">
+                <label for="description">Description du problème *</label>
+
+                <textarea id="description" rows="5" formControlName="description"
+                    placeholder="Décrivez votre problème en détail (lieu, équipement concerné, message d'erreur)..."></textarea>
+
+                @if (signalementForm.controls.description.touched &&
+                signalementForm.controls.description.invalid) {
+                <small class="error-message">
+                    La description est obligatoire (minimum 5 caractères).
+                </small>
+                }
+            </div>
+
+            <!-- BOUTONS -->
+            <div class="form-actions">
+
+                <a routerLink="/dashboard" class="cancel-button">
+                    Annuler
+                </a>
+
+                <button type="submit" class="submit-button" [disabled]="envoiEnCours">
+                    {{ envoiEnCours ? 'Envoi en cours...' : 'Envoyer le signalement' }}
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
