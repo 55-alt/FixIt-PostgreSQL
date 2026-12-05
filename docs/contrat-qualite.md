@@ -2,7 +2,7 @@
 
 > **Statut :** en cours de rédaction. Sections Fiabilité et Efficacité rédigées par Raja ; sections Maintenabilité et Efficience rédigées par Nour. Les sections Sécurité (Youssef) et Efficacité de performance / Satisfaction (Takoua) sont à compléter par leurs responsables.
 > **Référentiel :** ISO/IEC 25010 et ISO/IEC 5055.
-> **Référence de mesure :** tag `v0-baseline`. Re-mesure sur le tag `v1-final`, avec les mêmes outils et les mêmes paramètres.
+>> **Référence de mesure :** tag `v0-baseline` (commit `dde70f7`). Re-mesure sur le tag `v1-final`, avec les mêmes outils et les mêmes paramètres.
 
 
 ---
