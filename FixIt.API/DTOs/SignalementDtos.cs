@@ -94,35 +94,3 @@ public class RepartitionItemDto
     public int Count { get; set; }
     public double Percentage { get; set; }
 }
-
-public class CreerUtilisateurAdminDto
-{
-    [Required(ErrorMessage = "Le nom complet est obligatoire.")]
-    public string NomComplet { get; set; } = string.Empty;
-
-    [Required(ErrorMessage = "L'adresse email est obligatoire.")]
-    [EmailAddress(ErrorMessage = "Le format de l'adresse email est invalide.")]
-    public string Email { get; set; } = string.Empty;
-
-    [Required(ErrorMessage = "Le mot de passe est obligatoire.")]
-    [MinLength(6, ErrorMessage = "Le mot de passe doit contenir au moins 6 caractères.")]
-    public string MotDePasse { get; set; } = string.Empty;
-
-    [Required(ErrorMessage = "Le rôle est obligatoire.")]
-    public string Role { get; set; } = "Technician";
-
-    public string? Specialite { get; set; }
-}
-
-public class ModifierRoleUtilisateurDto
-{
-    [Required(ErrorMessage = "Le rôle est obligatoire.")]
-    public string Role { get; set; } = "User";
-
-    public string? Specialite { get; set; }
-}
-
-public class ModifierStatutUtilisateurDto
-{
-    public bool Actif { get; set; }
-}

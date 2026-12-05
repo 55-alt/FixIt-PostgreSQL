@@ -333,7 +333,7 @@ public class SignalementsController : ControllerBase
 
         await _context.SaveChangesAsync();
 
-        return Ok(signalement);
+        return await GetSignalement(id);
     }
 
     // PUT : api/Signalements/5/statut (Faire évoluer le statut + commentaire de résolution)
@@ -424,7 +424,7 @@ public class SignalementsController : ControllerBase
 
         await _context.SaveChangesAsync();
 
-        return Ok(signalement);
+        return await GetSignalement(id);
     }
 
     // PUT : api/Signalements/5/affecter (et alias /assign - Affecter un technicien par l'Admin ou prise en charge par un Technicien)
