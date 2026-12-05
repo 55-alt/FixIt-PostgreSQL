@@ -184,9 +184,48 @@ if (Test-Path .github) { Get-ChildItem .github } else { Write-Host "Dossier .git
 | Occurrences `ILogger` | 2 |
 | Dossier `.github/` | absent |
 
+---
 
+## Annexe B. Audit DevOps de l'existant (Nour : intégration continue et documentation / contrôle qualité)
 
+> Constats faits sur le tag `v0-baseline` (avant toute industrialisation). Les commandes sont rejouables (PowerShell, à la racine du dépôt).
 
+| Point | Ce qui existe | Ce qui manque | Ce que cela coûte à l'équipe |
+|---|---|---|---|
+| **Intégration continue (CI) & contrôle qualité** | Compilation fonctionnelle en local (`dotnet build` pour `FixIt.API`, `npm run build` pour `fixit-frontend`), mais exécutée uniquement à la main. | Dossier `.github/workflows/` absent, aucun pipeline CI déclenché sur `push`/`PR`, aucun fichier `sonar-project.properties`, aucune analyse statique ISO 5055 ni Quality Gate bloquant, aucun artefact publié. | Une erreur de build ou une régression peut être poussée sans alerte automatique ; la dette technique s'accumule sans contrôle (`SignalementsController.cs` atteint 650 lignes ; `dashboard.css`, `detail-signalement.css` et `utilisateurs.css` totalisent 1 755 lignes avec blocs dupliqués). |
+| **Documentation** | 3 fichiers Markdown à la racine (`README.md`, `DOCUMENTATION_PROJET.md`, `JOURNAL_DEVELOPPEMENT.md`) décrivant l'architecture, les rôles et le lancement local. | Aucun guide `CONTRIBUTING.md`, aucun fichier `.env.example`, aucune règle écrite de workflow Git/PR, aucun seuil Quality Gate ni procédure de déploiement/supervision documentés dans le `README.md`. | Un coéquipier ou nouvel arrivant ne connaît pas les conventions de commits, la procédure de revue de PR ni les critères de qualité à respecter avant de fusionner son code. |
+
+### Commandes utilisées
+
+```powershell
+# Présence d'un pipeline CI et d'une configuration SonarCloud
+Test-Path .github
+Test-Path .gitlab-ci.yml
+Test-Path sonar-project.properties
+
+# Documentation existante et fichiers DevOps manquants à la racine
+Get-ChildItem -Filter "*.md" | Select-Object Name, Length
+Test-Path CONTRIBUTING.md
+Test-Path .env.example
+
+# Taille des contrôleurs C# et des feuilles CSS Angular (repérage préliminaire de dette)
+Get-ChildItem -Path FixIt.API/Controllers -Filter "*.cs" |
+  ForEach-Object { [pscustomobject]@{ Fichier = $_.Name; Lignes = (Get-Content $_.FullName).Count } }
+
+Get-ChildItem -Path fixit-frontend/src/app/pages -Recurse -Filter "*.css" |
+  ForEach-Object { [pscustomobject]@{ Fichier = $_.Name; Lignes = (Get-Content $_.FullName).Count } }
+```
+
+### Résultats bruts
+
+| Mesure | Résultat |
+|---|---|
+| Dossier `.github/` / fichier `.gitlab-ci.yml` | absent (`False` / `False`) |
+| Fichier `sonar-project.properties` | absent (`False`) |
+| Fichiers `CONTRIBUTING.md` / `.env.example` | absents (`False` / `False`) |
+| Documentation Markdown à la racine | 3 (`README.md`, `DOCUMENTATION_PROJET.md`, `JOURNAL_DEVELOPPEMENT.md`) |
+| Taille des contrôleurs C# | `SignalementsController.cs` (650 l.), `UtilisateursController.cs` (200 l.), `AuthController.cs` (135 l.), `NotificationsController.cs` (88 l.) |
+| Taille des CSS pages Angular (3 plus gros) | `dashboard.css` (728 l.), `detail-signalement.css` (604 l.), `utilisateurs.css` (423 l.) |
 
 ## 7. Historique des modifications
 
@@ -195,4 +234,5 @@ if (Test-Path .github) { Get-ChildItem .github } else { Write-Host "Dossier .git
 | `<05-12-2026>` | Raja | Création, sections Fiabilité et Efficacité | Phase Define (D3, D4, D5) |
 | 05/12/2026 | Nour | Ajout sections Maintenabilité (3.2), Efficience (4.2) et seuils Quality Gate SonarCloud (6) | Phase Define (D4, D5) |
 | `<05-12-2026>` | Raja | Ajout de l'annexe A, audit DevOps (tests, supervision) | Phase Define (D6) |
+| 05/12/2026 | Nour | Ajout de l'annexe B, audit DevOps (intégration continue, contrôle qualité et documentation) | Phase Define (D6) |
 
