@@ -1,6 +1,6 @@
 # Contrat de qualité : FixIt – Smart Problem Reporter
 
-> **Statut :** brouillon. Sections Fiabilité et Efficacité rédigées par Raja. Les autres sections sont à compléter par leurs responsables.
+> **Statut :** en cours de rédaction. Sections Fiabilité et Efficacité rédigées par Raja ; sections Maintenabilité et Efficience rédigées par Nour. Les sections Sécurité (Youssef) et Efficacité de performance / Satisfaction (Takoua) sont à compléter par leurs responsables.
 > **Référentiel :** ISO/IEC 25010 et ISO/IEC 5055.
 > **Référence de mesure :** tag `v0-baseline`. Re-mesure sur le tag `v1-final`, avec les mêmes outils et les mêmes paramètres.
 
@@ -18,7 +18,7 @@
 
 | Caractéristique ISO/IEC 25010 | Responsable | Qualité à l'utilisation associée |
 |---|---|---|
-| Maintenabilité | Nour | Efficience |
+| **Maintenabilité** | **Nour** | **Efficience** |
 | Sécurité | Youssef | Liberté vis-à-vis du risque |
 | Efficacité de performance | Takoua | Satisfaction (SUS) |
 | **Fiabilité** | **Raja** | **Efficacité** |
@@ -49,7 +49,24 @@
 
 ### 3.2 Maintenabilité (Nour)
 
-> À compléter par Nour : sous-caractéristiques, mesures, outil (SonarCloud, ISO 5055), seuils.
+**Choix et justification.** La maintenabilité est retenue pour trois raisons issues de l'audit de l'état zéro (`v0-baseline`) et du questionnaire (action A6) :
+
+1. Le code métier backend est concentré dans un contrôleur volumineux (`FixIt.API/Controllers/SignalementsController.cs`, 650 lignes) qui cumule filtrage, calcul de statistiques, CRUD, affectation, commentaires et génération de notifications, ce qui rend chaque évolution coûteuse et sujette aux régressions.
+2. Les feuilles de style du frontend Angular (`dashboard.css`, `detail-signalement.css`, `utilisateurs.css`) dupliquent les mêmes blocs structurels (barre latérale, en-tête, badges de priorité et de statut).
+3. Aucun outil d'analyse statique ni aucun pipeline d'intégration continue ne contrôle le code à l'état zéro, laissant s'accumuler la dette technique (*Code Smells*) sans visibilité.
+
+**Sous-caractéristiques retenues :** analysabilité, modifiabilité, modularité et réutilisabilité (non-duplication). La testabilité est évaluée de façon complémentaire via la couverture de tests suivie en Fiabilité (section 3.1).
+
+| Sous-caractéristique | Mesure | Famille | Outil et commande | Valeur v0 | Seuil visé | Justification |
+|---|---|---|---|---|---|---|
+| Analysabilité | Ratio de dette technique (*Technical Debt Ratio*) et note de maintenabilité | ISO 5055 (Maintenabilité) | SonarCloud (`dotnet sonarscanner` sur `FixIt.API` et analyse `fixit-frontend`) | à mesurer en M3 | Rating **A** (ratio ≤ 5 %) | Garantit que l'effort estimé de remédiation reste maîtrisé par rapport à la taille du projet (action A6). |
+| Modifiabilité | Nombre de *Code Smells* bloquants, critiques et majeurs (global et sur le nouveau code) | ISO 5055 (Maintenabilité) | SonarCloud (règles C# et TypeScript/HTML/CSS) | à mesurer en M3 | 0 bloquant/critique ; réduction ≥ 50 % des majeurs ; 0 nouveau *Code Smell* sur le nouveau code | Cible directement les points chauds identifiés en A5 pour guider le refactoring (I4). |
+| Réutilisabilité | Densité de lignes dupliquées (*Duplicated Lines Density*) | ISO 5055 (Maintenabilité) | SonarCloud | à mesurer en M3 | < 3 % (global et nouveau code) | Limite le copier-coller entre pages Angular et contrôleurs API, facilitant les corrections uniques. |
+| Modularité | Taille des contrôleurs critiques et complexité cognitive par méthode | ISO 5055 (Maintenabilité) | SonarCloud (*Cognitive Complexity*, lignes de code) | `SignalementsController.cs` : 650 lignes (reste à mesurer en M3) | Contrôleurs ≤ 350 lignes ; complexité cognitive ≤ 15 par méthode | Rend la logique métier lisible et découpée pour permettre l'écriture des tests unitaires (I4, I14). |
+
+**Périmètre de l'analyse SonarCloud :** `FixIt.API/` (hors `bin/`, `obj/`) et `fixit-frontend/src/` (hors `node_modules/`, `dist/`). Les seuils sont configurés dans le Quality Gate bloquant (C1) sur le nouveau code et sur le code global.
+
+**Limite connue.** Une bonne note de maintenabilité statique ISO 5055 ne garantit pas à elle seule l'absence d'anomalie fonctionnelle ou de faille de sécurité ; elle doit être croisée avec les tests automatisés (Fiabilité, Raja) et les contrôles DevSecOps (Sécurité, Youssef).
 
 ### 3.3 Sécurité (Youssef)
 
@@ -77,9 +94,21 @@ Les mesures sont faites sur l'environnement de **staging**, avec le même protoc
 
 **Réserve sur la cible.** Le périmètre fonctionnel est gelé : l'interface ne peut être modifiée que par correction de libellés, de messages et d'accessibilité. Une cible non atteinte devra être analysée (échantillon, effet de l'apprentissage, absence de changement d'interface).
 
-### 4.2 Autres caractéristiques
+### 4.2 Efficience (Nour)
 
-> Efficience (Nour), Satisfaction avec le score SUS (Takoua), Liberté vis-à-vis du risque (Youssef) : à compléter par leurs responsables. Score SUS initial : 60,4 / 100.
+L'efficience évalue les ressources (temps et effort utilisateur) dépensées par rapport à l'efficacité atteinte. Elle est mesurée sur l'environnement de **staging** avec le même protocole que la section 4.1 (passation individuelle des 3 tâches guidées sur FixIt).
+
+| Mesure | Outil | État initial (v0) | Cible | Justification |
+|---|---|---|---|---|
+| Temps moyen de réalisation de la tâche 1 (déclarer un incident) | Chronométrage + fiche d'observation sur staging | à consolider depuis `docs/questionnaire/` | ≤ 60 s | La déclaration d'un problème doit rester rapide et directe pour un demandeur en situation de panne. |
+| Temps moyen de réalisation des tâches 2 et 3 (détail/commentaire, suivi/notifications) | idem | à consolider depuis `docs/questionnaire/` | ≤ 45 s par tâche (baisse ≥ 20 % vs v0) | Réduit le temps perdu sur les écrans où des blocages ont été constatés à l'état zéro. |
+| Part des tâches nécessitant une aide ou provoquant un blocage (effort évitable) | Fiche d'observation (3 tâches × répondants) | 35 % (20 tâches sur 57 : 16 aides + 4 échecs) | < 15 % | Traduit directement la diminution de la friction lors de l'utilisation en staging. |
+
+**Réserve sur la cible.** Le périmètre fonctionnel étant gelé (aucune nouvelle fonctionnalité métier), l'amélioration de l'efficience repose uniquement sur la clarté des libellés, l'accessibilité, la rapidité de chargement (Takoua) et la stabilité du backend après refactoring (Nour, Raja).
+
+### 4.3 Autres caractéristiques
+
+> Satisfaction avec le score SUS (Takoua), Liberté vis-à-vis du risque (Youssef) : à compléter par leurs responsables. Score SUS initial : 60,4 / 100.
 
 ---
 
@@ -103,7 +132,7 @@ Les mesures sont faites sur l'environnement de **staging**, avec le même protoc
 |---|---|---|
 | Couverture de tests (code métier critique) | ≥ 60 % | Raja |
 | Smoke test `/health` après déploiement | HTTP 200 | Raja |
-| Maintenabilité, duplication (SonarCloud) | à définir | Nour |
+| Maintenabilité et duplication (SonarCloud) | Rating A (ratio dette ≤ 5 %), duplication < 3 %, 0 nouveau Code Smell critique/majeur | Nour |
 | Secrets, vulnérabilités critiques ou hautes | 0 | Youssef |
 | Lighthouse (performance, accessibilité) | à définir | Takoua |
 
@@ -114,3 +143,4 @@ Les mesures sont faites sur l'environnement de **staging**, avec le même protoc
 | Date | Auteur | Modification | Justification |
 |---|---|---|---|
 | `<date>` | Raja | Création, sections Fiabilité et Efficacité | Phase Define (D3, D4, D5) |
+| 05/12/2026 | Nour | Ajout sections Maintenabilité (3.2), Efficience (4.2) et seuils Quality Gate SonarCloud (6) | Phase Define (D4, D5) |
