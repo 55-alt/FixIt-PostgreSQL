@@ -43,7 +43,7 @@
 | Maturité | Complexité cyclomatique (CCN) par méthode | Orientée objet | Lizard : `lizard FixIt.API -l csharp` ; Roslyn Metrics | à mesurer en M5 | CCN < 10 par méthode | Contrôleurs volumineux ; la CCN guide le refactoring (I5). |
 | Disponibilité | Réponse de `GET /health` (code 200 avec PostgreSQL joignable) | Fiabilité (exploitation) | Smoke test dans le pipeline CD (`curl --fail`) | endpoint inexistant | 100 % après chaque déploiement | 68 % des répondants jugent l'indisponibilité importante ou bloquante (action A4). |
 
-**Périmètre de la couverture (à valider avec l'équipe) :** `SignalementsController`, `UtilisateursController`, `NotificationsController` et `AuthService`. Le code généré, les migrations, le seeder et `Program.cs` sont exclus du dénominateur.
+**Périmètre de la couverture  :** `SignalementsController`, `UtilisateursController`, `NotificationsController` et `AuthService`. Le code généré, les migrations, le seeder et `Program.cs` sont exclus du dénominateur.
 
 **Limite connue.** Le questionnaire n'établit aucun défaut de fiabilité démontré : sur les 2 répondants ayant déclaré une erreur, l'un a donné une réponse inexploitable et l'autre a signalé une page trop chargée, qui relève de la performance. La maturité est donc mesurée par des indicateurs de code (couverture, CCN) et non par un taux de pannes.
 
@@ -109,8 +109,61 @@ Les mesures sont faites sur l'environnement de **staging**, avec le même protoc
 
 ---
 
+---
+
+## Annexe A. Audit DevOps de l'existant (Raja : tests et supervision)
+
+> Constats faits sur le dépôt d'origine, avant toute modification. Les commandes sont rejouables (PowerShell, à la racine du dépôt). Sorties à archiver dans `docs/mesures/v0/`.
+
+| Point | Ce qui existe | Ce qui manque | Ce que cela coûte à l'équipe |
+|---|---|---|---|
+| **Tests automatisés** | Backend : 0 projet de test, 0 `[Fact]` / `[Theory]`. Frontend : 4 fichiers `.spec.ts` (5 tests `it(` au total). Les 2 fichiers examinés (`signalement.spec.ts`, `dashboard.spec.ts`) ne contiennent qu'un test de création (`expect(...).toBeTruthy()`), généré par Angular CLI, sans assertion métier. | Tests de la logique métier (statuts, catégories, priorités), tests d'intégration, couverture mesurée, exécution automatique à chaque commit. | Une régression n'est détectée qu'à la main ou par l'utilisateur. Les tests présents ne protègent aucune règle métier. Chaque refactoring est risqué (action A6). |
+| **Supervision** | `ILogger` utilisé à 2 endroits (`Program.cs:50`, `AuthService.cs:177`) : usage à qualifier. Aucune occurrence de `health`, `MapHealthChecks` ou `Serilog`. Dossier `.github/` absent. | Endpoint `/health` vérifiant PostgreSQL, journalisation structurée, vérification automatique après déploiement. | Une indisponibilité n'est vue que par l'utilisateur (13 répondants sur 19 la jugent importante ou bloquante) et rien ne confirme qu'un déploiement a réussi (action A4). |
+
+### Commandes utilisées
+
+```powershell
+# Projets de test C#
+Get-ChildItem -Recurse -Filter "*Test*.csproj" | Where-Object { $_.FullName -notmatch "node_modules" }
+
+# Tests unitaires C#
+(Get-ChildItem -Recurse -Filter *.cs | Select-String -Pattern "\[Fact\]|\[Theory\]").Count
+
+# Fichiers de test Angular et nombre de it( par fichier
+Get-ChildItem -Path fixit-frontend/src -Recurse -Filter *.spec.ts |
+  ForEach-Object {
+    $n = (Select-String -Path $_.FullName -Pattern "\bit\(" -AllMatches).Matches.Count
+    [pscustomobject]@{ Fichier = $_.Name; Nb_it = $n; Lignes = (Get-Content $_.FullName).Count }
+  }
+
+# Supervision et journalisation
+Get-ChildItem -Path FixIt.API -Recurse -Filter *.cs | Select-String -Pattern "health|MapHealthChecks|Serilog|ILogger"
+
+# Présence d'une CI
+if (Test-Path .github) { Get-ChildItem .github } else { Write-Host "Dossier .github absent" }
+```
+
+### Résultats bruts
+
+| Mesure | Résultat |
+|---|---|
+| Projet de test C# | aucun |
+| `[Fact]` / `[Theory]` | 0 |
+| Fichiers `.spec.ts` | 4 |
+| Tests `it(` frontend | 5 (`app` 2, `dashboard` 1, `nouveau-signalement` 1, `signalement` 1) |
+| Occurrences `health` / `MapHealthChecks` / `Serilog` | 0 |
+| Occurrences `ILogger` | 2 |
+| Dossier `.github/` | absent |
+
+
+
+
+
 ## 7. Historique des modifications
 
 | Date | Auteur | Modification | Justification |
 |---|---|---|---|
-| `<date>` | Raja | Création, sections Fiabilité et Efficacité | Phase Define (D3, D4, D5) |
+| `<05-12-2026>` | Raja | Création, sections Fiabilité et Efficacité | Phase Define (D3, D4, D5) |
+| `<05-12-2026>` | Raja | Ajout de l'annexe A, audit DevOps (tests, supervision) | Phase Define (D6) |
+
+
