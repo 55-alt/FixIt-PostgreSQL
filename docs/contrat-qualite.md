@@ -70,7 +70,38 @@
 
 ### 3.3 Sécurité (Youssef)
 
-> À compléter par Youssef : sous-caractéristiques, mesures, outils (Gitleaks, `dotnet list package --vulnerable`, `npm audit`, Semgrep), seuils.
+**Choix et justification.** La sécurité est retenue pour trois raisons :
+
+1. Dans le questionnaire, 2 répondants sur 19 (10,5 %) citent la sécurité, dont un qui a constaté qu'un mot de passe simple est accepté (action A1).
+2. L'application gère des comptes et des données de pannes : il y a des informations à protéger.
+3. Aucun contrôle de sécurité automatique n'existe à l'état zéro.
+
+**Sous-caractéristiques retenues :**
+
+- **Confidentialité** : seules les personnes autorisées accèdent aux informations (mots de passe, clés secrètes, données de pannes).
+- **Authenticité** : on peut prouver qu'une personne est bien celle qu'elle prétend être (ici, grâce au mot de passe).
+- **Intégrité** : personne ne peut accéder aux données ou les modifier sans en avoir le droit.
+
+**Non retenues :**
+
+- **Non-répudiation** : on peut prouver qu'une action a bien eu lieu, pour que personne ne puisse la nier ensuite.
+- **Responsabilité** : on peut retrouver quelle personne a fait quelle action (traçabilité).
+
+Ces deux sous-caractéristiques supposent un journal d'audit, absent à l'état zéro : en ajouter un serait une fonctionnalité nouvelle.
+
+| Sous-caractéristique | Mesure | Outil et commande | Valeur v0 | Seuil visé |
+|---|---|---|---|---|
+| Confidentialité | Secrets oubliés dans le dépôt et son historique | Gitleaks : `gitleaks detect --source . --log-opts="--all"` | à mesurer en M8 | **0** |
+| Confidentialité | Dépendances (back et front) avec une faille critique ou haute | `dotnet list package --vulnerable --include-transitive` ; `npm audit --audit-level=high` | à mesurer en M8 | **0** |
+| Confidentialité | Failles critiques ou hautes de l'image Docker | Trivy : `trivy fs .` à v0 ; `trivy image --ignore-unfixed --severity HIGH,CRITICAL <image>` à v1 | v0 : pas d'image (aucun Dockerfile) | **0** (failles avec correctif disponible) |
+| Authenticité | Mots de passe faibles refusés à l'inscription | Test automatisé xUnit sur un jeu de mots de passe faibles | un mot de passe trivial est accepté (à reproduire en M8) | **100 % refusés** |
+| Intégrité | Failles de code (accès, injection, configuration) | Semgrep : `semgrep scan --config p/owasp-top-ten` ; SonarCloud : note de sécurité et *Security Hotspots* | à mesurer en M8 | **0 finding bloquant, note A** |
+
+**Pourquoi ces choix.** Un secret commité reste dans l'historique Git même après suppression (action I8). Les failles de l'image sans correctif disponible sont exclues pour que le seuil soit tenable. Le test de mot de passe répond directement au constat du questionnaire (A1).
+
+**Périmètre.** Tout le dépôt et son historique Git (Gitleaks), `FixIt.API/` et `fixit-frontend/` (dépendances et analyse du code), l'image Docker à partir de v1. Ces seuils alimentent la ligne « Secrets, vulnérabilités critiques ou hautes » du Quality Gate (section 6).
+
+**Limite connue.** Ces outils détectent des failles connues et des motifs de code risqués : un résultat à 0 ne prouve pas l'absence de faille (pas de test d'intrusion). Le questionnaire ne teste pas la sécurité de façon systématique : un seul répondant décrit le mot de passe faible, d'où le test reproductible.
 
 ### 3.4 Efficacité de performance (Takoua)
 
@@ -237,4 +268,4 @@ Get-ChildItem -Path fixit-frontend/src/app/pages -Recurse -Filter "*.css" |
 | `<05-12-2026>` | Raja | Ajout de l'annexe A, audit DevOps (tests, supervision) | Phase Define (D6) |
 | 05/12/2026 | Nour | Ajout de l'annexe B, audit DevOps (intégration continue, contrôle qualité et documentation) | Phase Define (D6) |
 | 05/12/2026 | Nour | Consolidation des valeurs réelles v0 d'Efficience (4.2) à partir du CSV des 19 répondants + analyse D3 (`docs/questionnaire/analyse-nour-d3.md`) | Phase Define (D3, D5) |
-
+| 05/12/2026 | Youssef | Ajout de la section Sécurité (3.3) ; archivage du questionnaire (PDF, calcul du score SUS) et analyse du volet Sécurité (`docs/questionnaire/analyse-youssef-d3.md`) | Phase Define (D2, D3, D4) |
