@@ -96,15 +96,16 @@ Les mesures sont faites sur l'environnement de **staging**, avec le même protoc
 
 ### 4.2 Efficience (Nour)
 
-L'efficience évalue les ressources (temps et effort utilisateur) dépensées par rapport à l'efficacité atteinte. Elle est mesurée sur l'environnement de **staging** avec le même protocole que la section 4.1 (passation individuelle des 3 tâches guidées sur FixIt).
+L'efficience évalue les ressources (effort cognitif, aides nécessaires et fluidité des parcours) dépensées par rapport à l'efficacité atteinte. Elle est mesurée sur l'environnement de **staging** avec le même protocole que la section 4.1 (passation individuelle des 3 tâches guidées sur FixIt ; analyse détaillée dans `docs/questionnaire/analyse-nour-d3.md`).
 
-| Mesure | Outil | État initial (v0) | Cible | Justification |
+| Mesure | Outil | État initial (v0, n=19) | Cible (v1 sur staging) | Justification |
 |---|---|---|---|---|
-| Temps moyen de réalisation de la tâche 1 (déclarer un incident) | Chronométrage + fiche d'observation sur staging | à consolider depuis `docs/questionnaire/` | ≤ 60 s | La déclaration d'un problème doit rester rapide et directe pour un demandeur en situation de panne. |
-| Temps moyen de réalisation des tâches 2 et 3 (détail/commentaire, suivi/notifications) | idem | à consolider depuis `docs/questionnaire/` | ≤ 45 s par tâche (baisse ≥ 20 % vs v0) | Réduit le temps perdu sur les écrans où des blocages ont été constatés à l'état zéro. |
-| Part des tâches nécessitant une aide ou provoquant un blocage (effort évitable) | Fiche d'observation (3 tâches × répondants) | 35 % (20 tâches sur 57 : 16 aides + 4 échecs) | < 15 % | Traduit directement la diminution de la friction lors de l'utilisation en staging. |
+| Part des tâches nécessitant une aide ou provoquant un échec (effort évitable) | Test guidé + fiche d'observation (3 tâches × répondants) | **35 %** (20/57 : 16 aides + 4 échecs ; T1 : 26 %, T2 : 42 %, T3 : 37 %) | **< 15 %** | Traduit directement la diminution de la friction sur les tâches 2 et 3. |
+| Complexité perçue (item SUS **S2** : *« inutilement complexe »*, bas = mieux) | Questionnaire SUS (échelle 1 à 5) | **2,58 / 5** (32 % d'accord : 6/19) | **≤ 2,00 / 5** | Réduire la perception de complexité grâce à la clarification des parcours et libellés. |
+| Cohérence / intégration perçue (item SUS **S5** : *« fonctions bien intégrées »*, haut = mieux) | Questionnaire SUS (échelle 1 à 5) | **2,95 / 5** (42 % en désaccord : 8/19) | **≥ 3,50 / 5** | Reflète la cohérence entre le tableau de bord, le détail et les notifications après nettoyage CSS/API. |
+| Clarté des informations affichées (COL 12 : statuts, priorités) | Questionnaire Likert (échelle 1 à 5) | **2,95 / 5** (5/19 en désaccord) | **≥ 3,60 / 5** | Assure une lecture immédiate des statuts et priorités sans hésitation. |
 
-**Réserve sur la cible.** Le périmètre fonctionnel étant gelé (aucune nouvelle fonctionnalité métier), l'amélioration de l'efficience repose uniquement sur la clarté des libellés, l'accessibilité, la rapidité de chargement (Takoua) et la stabilité du backend après refactoring (Nour, Raja).
+**Limite et réserve sur la cible.** Le questionnaire initial (`v0`) n'a pas enregistré de chronométrage en secondes par tâche : l'efficience est donc mesurée à partir des indicateurs d'effort et de complexité effectivement présents dans `docs/questionnaire/` (un chronométrage indicatif ≤ 60 s pour T1 et ≤ 45 s pour T2/T3 pourra compléter la passation en staging). Le périmètre fonctionnel étant gelé, les gains reposent uniquement sur la clarté des libellés, l'accessibilité, la rapidité (Takoua) et la stabilité backend (Nour, Raja).
 
 ### 4.3 Autres caractéristiques
 
@@ -235,4 +236,5 @@ Get-ChildItem -Path fixit-frontend/src/app/pages -Recurse -Filter "*.css" |
 | 05/12/2026 | Nour | Ajout sections Maintenabilité (3.2), Efficience (4.2) et seuils Quality Gate SonarCloud (6) | Phase Define (D4, D5) |
 | `<05-12-2026>` | Raja | Ajout de l'annexe A, audit DevOps (tests, supervision) | Phase Define (D6) |
 | 05/12/2026 | Nour | Ajout de l'annexe B, audit DevOps (intégration continue, contrôle qualité et documentation) | Phase Define (D6) |
+| 05/12/2026 | Nour | Consolidation des valeurs réelles v0 d'Efficience (4.2) à partir du CSV des 19 répondants + analyse D3 (`docs/questionnaire/analyse-nour-d3.md`) | Phase Define (D3, D5) |
 
