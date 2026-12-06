@@ -1,6 +1,6 @@
 # Contrat de qualité : FixIt – Smart Problem Reporter
 
-> **Statut :** en cours de rédaction. Sections Fiabilité et Efficacité rédigées par Raja ; sections Maintenabilité et Efficience rédigées par Nour. Les sections Sécurité (Youssef) et Efficacité de performance / Satisfaction (Takoua) sont à compléter par leurs responsables.
+> **Statut :** en cours de rédaction. Sections Fiabilité et Efficacité rédigées par Raja ; Maintenabilité et Efficience par Nour ; Sécurité par Youssef ; Efficacité de performance et Satisfaction par Takoua. Reste à compléter : Liberté vis-à-vis du risque (Youssef).
 > **Référentiel :** ISO/IEC 25010 et ISO/IEC 5055.
 >> **Référence de mesure :** tag `v0-baseline` (commit `dde70f7`). Re-mesure sur le tag `v1-final`, avec les mêmes outils et les mêmes paramètres.
 
@@ -105,7 +105,34 @@ Ces deux sous-caractéristiques supposent un journal d'audit, absent à l'état 
 
 ### 3.4 Efficacité de performance (Takoua)
 
-> À compléter par Takoua : sous-caractéristiques, mesures, outils (Lighthouse, axe-core), seuils.
+**Choix et justification.** L'efficacité de performance est retenue pour trois raisons issues de l'état zéro et du questionnaire :
+
+1. La vitesse perçue est notée **2,53 / 5** ; seuls 5 répondants sur 19 (26 %) la jugent bonne (note ≥ 4) et 11 sur 19 jugent une page trop lente dès 3 secondes ou moins (médiane : 3 s). C'est l'action A2.
+2. 11 répondants sur 19 déclarent pouvoir utiliser FixIt sur smartphone, où la lenteur est plus visible (action A3).
+3. Aucune mesure de performance n'existe à l'état zéro, alors que le frontend comporte des feuilles de style volumineuses et dupliquées (1 755 lignes pour trois pages, voir l'annexe B).
+
+**Sous-caractéristiques retenues :** comportement temporel et utilisation des ressources. La capacité (comportement sous charge) n'est pas retenue : elle demande des tests de charge, traités seulement comme bonus (k6).
+
+| Sous-caractéristique | Mesure | Famille | Outil et commande | Valeur v0 | Seuil visé | Justification |
+|---|---|---|---|---|---|---|
+| Comportement temporel | Score Performance (profil mobile) | Application web | Lighthouse CLI : `npx lighthouse <url> --only-categories=performance --output=json --output-path=...` ; médiane de 3 exécutions | à mesurer en M7 | ≥ 80 | Seuil « bon » de Lighthouse ; 74 % des répondants ne jugent pas FixIt rapide (action A2). |
+| Comportement temporel | Largest Contentful Paint (LCP) | Application web | Lighthouse (même commande) | à mesurer en M7 | ≤ 2,5 s | Seuil « bon » de Google, cohérent avec la tolérance médiane de 3 s du questionnaire. |
+| Comportement temporel | Total Blocking Time (TBT) | Application web | Lighthouse (même commande) | à mesurer en M7 | ≤ 200 ms | Seuil « bon » de Lighthouse : au-delà, l'interface réagit lentement aux clics. |
+| Utilisation des ressources | Taille du bundle Angular de production | Application web | `npm run build` (taille des fichiers générés) | à mesurer en M7 | ≤ valeur v0 (à recalibrer après mesure) | Les gains de performance ne doivent pas venir d'un frontend plus lourd. |
+| Comportement temporel (option) | Temps de réponse de l'API, p95 sous 10 utilisateurs virtuels | Exécution | k6 (bonus, seulement si le socle est terminé) | à mesurer | ≤ 500 ms | Complète Lighthouse, qui ne mesure pas l'API sous charge. |
+
+**Mesures web complémentaires (famille « Applications web »), liées à la Satisfaction :**
+
+| Mesure | Outil | Valeur v0 | Seuil visé | Justification |
+|---|---|---|---|---|
+| Score Accessibilité | Lighthouse (+ axe-core) | à mesurer en M7 | ≥ 90 | Lisibilité de l'interface notée 2,63 / 5 ; 11 répondants sur 19 sur smartphone (action A3). |
+| Score Bonnes pratiques | Lighthouse | à mesurer en M7 | ≥ 90 | Signale les erreurs de console et les ressources non sécurisées. |
+| Score SEO | Lighthouse | à mesurer en M7 | informatif, sans seuil | Application interne : pas d'enjeu de référencement. |
+
+**Périmètre des mesures.** Pages de connexion et d'inscription, puis tableau de bord et détail d'un signalement après connexion (via un script qui s'authentifie). Profil mobile (profil par défaut de Lighthouse). Trois exécutions par page, valeur retenue = médiane. Pour garder la comparaison honnête, v0 et v1 sont mesurés dans la **même configuration locale et conteneurisée** ; la mesure sur staging vient en complément.
+
+**Limite connue.** Les scores Lighthouse varient d'une exécution à l'autre (quelques points) : d'où les trois exécutions et la médiane. Lighthouse mesure le chargement initial côté navigateur ; il ne dit rien de la tenue sous charge du serveur. Le ressenti de vitesse reste subjectif : il est mesuré à part par le questionnaire (section 4.3).
+
 
 ---
 
@@ -138,9 +165,22 @@ L'efficience évalue les ressources (effort cognitif, aides nécessaires et flui
 
 **Limite et réserve sur la cible.** Le questionnaire initial (`v0`) n'a pas enregistré de chronométrage en secondes par tâche : l'efficience est donc mesurée à partir des indicateurs d'effort et de complexité effectivement présents dans `docs/questionnaire/` (un chronométrage indicatif ≤ 60 s pour T1 et ≤ 45 s pour T2/T3 pourra compléter la passation en staging). Le périmètre fonctionnel étant gelé, les gains reposent uniquement sur la clarté des libellés, l'accessibilité, la rapidité (Takoua) et la stabilité backend (Nour, Raja).
 
-### 4.3 Autres caractéristiques
+### 4.3 Satisfaction (Takoua)
 
-> Satisfaction avec le score SUS (Takoua), Liberté vis-à-vis du risque (Youssef) : à compléter par leurs responsables. Score SUS initial : 60,4 / 100.
+La satisfaction est mesurée sur le **staging** avec le **même formulaire non modifié** qu'à l'état initial, auprès d'au moins 5 répondants. Le calcul du score SUS est décrit dans `docs/questionnaire/calcul-sus.md`.
+
+| Mesure | Outil | État initial (v0, n = 19) | Cible (v1 sur staging) | Justification |
+|---|---|---|---|---|
+| Score SUS (0 à 100) | Échelle SUS | **60,4** (médiane 62,5) | **≥ 68** | 68 est le repère usuel d'acceptabilité ; la cible demande +7,6 points, atteignable sans refonte graphique. |
+| Répondants jugeant l'application rapide (note ≥ 4 sur 5) | Questionnaire Likert | **26 %** (5 / 19) | **≥ 50 %** | Lien direct avec les corrections de performance (action A2). |
+| Lisibilité de l'interface (échelle 1 à 5) | Questionnaire Likert | **2,63 / 5** | **≥ 3,30 / 5** | Corrections d'accessibilité, de contrastes et de libellés (action A3). |
+
+**Réserve sur les cibles.** Le périmètre fonctionnel est gelé : on ne refait pas l'interface. Un SUS de 75 supposerait une refonte, hors périmètre. Un échantillon de 5 à 10 répondants est petit : une cible non atteinte sera analysée (taille de l'échantillon, profils, effet d'apprentissage) avant d'être jugée.
+
+### 4.4 Liberté vis-à-vis du risque (Youssef)
+
+> À compléter par Youssef : confiance dans l'enregistrement des données et étanchéité des jetons et des rôles sur le staging.
+
 
 ---
 
@@ -166,7 +206,7 @@ L'efficience évalue les ressources (effort cognitif, aides nécessaires et flui
 | Smoke test `/health` après déploiement | HTTP 200 | Raja |
 | Maintenabilité et duplication (SonarCloud) | Rating A (ratio dette ≤ 5 %), duplication < 3 %, 0 nouveau Code Smell critique/majeur | Nour |
 | Secrets, vulnérabilités critiques ou hautes | 0 | Youssef |
-| Lighthouse (performance, accessibilité) | à définir | Takoua |
+| Lighthouse sur le staging : performance (mobile) et accessibilité | Performance ≥ 80 ; Accessibilité ≥ 90 | Takoua |
 
 ---
 
@@ -259,6 +299,44 @@ Get-ChildItem -Path fixit-frontend/src/app/pages -Recurse -Filter "*.css" |
 | Taille des contrôleurs C# | `SignalementsController.cs` (650 l.), `UtilisateursController.cs` (200 l.), `AuthController.cs` (135 l.), `NotificationsController.cs` (88 l.) |
 | Taille des CSS pages Angular (3 plus gros) | `dashboard.css` (728 l.), `detail-signalement.css` (604 l.), `utilisateurs.css` (423 l.) |
 
+## Annexe C. Audit DevOps de l'existant (Takoua : déploiement et workflow Git)
+
+> Constats faits sur le tag `v0-baseline`, avant toute industrialisation. Les commandes sont rejouables (PowerShell, à la racine du dépôt). Les valeurs marquées « à compléter » sont à remplacer par le résultat réel de la commande.
+
+| Point | Ce qui existe | Ce qui manque | Ce que cela coûte à l'équipe |
+|---|---|---|---|
+| **Déploiement** | Lancement en local uniquement : API sur le port 5012 (`dotnet run`), frontend sur le port 4200 (`npm start`), PostgreSQL à installer à la main. Le `DbSeeder` crée la base et des comptes de démonstration aux mots de passe connus à chaque démarrage. | Dockerfile, `compose.yaml`, image versionnée, registre, `scripts/deploy.sh`, environnement de staging, contrôle de santé, retour arrière. | Aucun environnement stable pour mesurer la qualité à l'utilisation ; chaque démonstration dépend du poste de l'auteure ; installation lourde (SDK .NET, Node, PostgreSQL) pour chaque membre ; comptes de démonstration créés avec des mots de passe connus. |
+| **Workflow Git** | Un dépôt Git, un tag `v0-baseline`, des messages de commit déjà proches de la convention (`feat:`, `fix:`, `docs:`). | Branches d'intégration et de fonctionnalité, pull requests relues, protection de `main`, gabarit de PR, guide de contribution ; historique à un seul auteur (à compléter après exécution). | Aucune relecture : un défaut passe sans filet ; impossible de prouver la contribution de chacun ; un historique très concentré dans le temps rend les indicateurs DORA peu significatifs. |
+
+### Commandes utilisées
+
+```powershell
+# Déploiement : présence des fichiers d'industrialisation
+Test-Path Dockerfile
+Test-Path compose.yaml
+Test-Path scripts\deploy.sh
+Test-Path .github
+
+# Déploiement : création automatique de la base et données de démonstration
+Select-String -Path FixIt.API\Program.cs -Pattern "EnsureCreated|Migrate|DbSeeder"
+
+# Workflow Git : historique du tag
+git rev-list --count v0-baseline
+git shortlog -sn v0-baseline
+git log v0-baseline --format="%ad" --date=short | Sort-Object -Unique
+git tag
+```
+
+### Résultats bruts
+
+| Mesure | Résultat |
+|---|---|
+| Dockerfile / `compose.yaml` / `scripts/deploy.sh` / `.github/` | à compléter (attendu : `False` pour les quatre) |
+| Utilisation de `DbSeeder` dans `Program.cs` | à compléter |
+| Nombre de commits à `v0-baseline` | à compléter |
+| Auteurs à `v0-baseline` | à compléter (attendu : un seul) |
+| Dates distinctes des commits | à compléter |
+
 ## 7. Historique des modifications
 
 | Date | Auteur | Modification | Justification |
@@ -269,3 +347,4 @@ Get-ChildItem -Path fixit-frontend/src/app/pages -Recurse -Filter "*.css" |
 | 05/12/2026 | Nour | Ajout de l'annexe B, audit DevOps (intégration continue, contrôle qualité et documentation) | Phase Define (D6) |
 | 05/12/2026 | Nour | Consolidation des valeurs réelles v0 d'Efficience (4.2) à partir du CSV des 19 répondants + analyse D3 (`docs/questionnaire/analyse-nour-d3.md`) | Phase Define (D3, D5) |
 | 05/12/2026 | Youssef | Ajout de la section Sécurité (3.3) ; archivage du questionnaire (PDF, calcul du score SUS) et analyse du volet Sécurité (`docs/questionnaire/analyse-youssef-d3.md`) | Phase Define (D2, D3, D4) |
+| 06/12/2026 | Takoua | Ajout des sections Efficacité de performance (3.4) et Satisfaction (4.3), seuil Lighthouse du Quality Gate (6) et annexe C, audit DevOps (déploiement et workflow Git) | Phase Define (D4, D5, D6) |
