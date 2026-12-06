@@ -1,6 +1,6 @@
 # Contrat de qualité : FixIt – Smart Problem Reporter
 
-> **Statut :** en cours de rédaction. Sections Fiabilité et Efficacité rédigées par Raja ; Maintenabilité et Efficience par Nour ; Sécurité par Youssef ; Efficacité de performance et Satisfaction par Takoua. Reste à compléter : Liberté vis-à-vis du risque (Youssef).
+> **Statut :** en cours de rédaction. Sections Fiabilité et Efficacité rédigées par Raja ; Maintenabilité et Efficience par Nour ; Sécurité et Liberté vis-à-vis du risque  par Youssef ; Efficacité de performance et Satisfaction par Takoua.
 > **Référentiel :** ISO/IEC 25010 et ISO/IEC 5055.
 >> **Référence de mesure :** tag `v0-baseline` (commit `dde70f7`). Re-mesure sur le tag `v1-final`, avec les mêmes outils et les mêmes paramètres.
 
