@@ -21,14 +21,13 @@ Lizard signale une fonction lorsque sa CCN est strictement supérieure à la val
 ### Commandes exactes (à rejouer à l'identique pour `v1-final`)
 
 ```powershell
-cd FixIt-v0
-lizard FixIt.API -l csharp -C 9 > ..\mesures-v0\lizard-cs-ccn9.txt
-lizard FixIt.API -l csharp --csv > ..\mesures-v0\lizard-cs.csv
-lizard fixit-frontend\src -l typescript -x "*.spec.ts" -C 9 > ..\mesures-v0\lizard-ts-ccn9.txt
-lizard fixit-frontend\src -l typescript -x "*.spec.ts" --csv > ..\mesures-v0\lizard-ts.csv
+lizard FixIt.API -l csharp -C 9
+lizard FixIt.API -l csharp --csv
+lizard fixit-frontend/src -l typescript -x "*.spec.ts" -C 9
+lizard fixit-frontend/src -l typescript -x "*.spec.ts" --csv
 ```
 
-Les fichiers `.spec.ts` sont exclus du frontend pour que la re-mesure ne soit pas faussée par l'ajout de tests.
+Ces commandes sont exécutées par `scripts/mesure-metriques-oo.sh` (section 6) sur le tag extrait par `git archive`. Les fichiers `.spec.ts` sont exclus du frontend pour que la re-mesure ne soit pas faussée par l'ajout de tests.
 
 ### Résultats globaux
 
@@ -90,7 +89,7 @@ cd essai-metrics\FixIt.API
 dotnet build --no-incremental
 ```
 
-Sortie brute archivée : `build-complet.txt` et `roslyn-regles.csv` (421 lignes, toutes situées dans les 14 fichiers sources).
+Sorties brutes archivées par le script : `roslyn-build-complet-v0.txt` et `roslyn-regles-v0.csv` (477 lignes : 6 CA1501, 28 CA1502, 366 CA1505, 77 CA1506). Une première extraction manuelle donnait 421 lignes : elle fusionnait les symboles homonymes de classes différentes d'un même fichier (accesseurs des DTO), alors que le script conserve chaque ligne distincte (421 combinaisons règle / fichier / symbole contre 477 lignes). Les valeurs des classes ne changent pas.
 
 ### Résultats au niveau classe
 
@@ -133,7 +132,7 @@ Valeur de type = ligne dont le symbole porte le nom de la classe déclarée dans
 
 ### Limites
 
-- Les seuils artificiels (`CA1505: 101`, etc.) servent uniquement à lister les valeurs. Les 311 lignes CA1505 incluent de nombreux accesseurs de propriétés à 100 : elles ne sont pas des défauts.
+- Les seuils artificiels (`CA1505: 101`, etc.) servent uniquement à lister les valeurs. Les 366 lignes CA1505 incluent de nombreux accesseurs de propriétés à 100 : elles ne sont pas des défauts.
 - Le CBO de Roslyn compte aussi les types du framework (ASP.NET, EF Core) : un couplage élevé des contrôleurs est en partie structurel.
 - CA1501 (héritage) : le message brut (`build-complet.txt`) indique, par exemple, « `AuthController` has an object hierarchy '1' levels deep », avec `ControllerBase` pour classe de base. La première valeur est donc bien la profondeur d'héritage (1) ; la seconde (« below '1' ») est le seuil appliqué par la règle, pas une mesure. Seuls les types ayant une classe de base sont signalés ; l'outil compte la hiérarchie à sa manière, la valeur n'est comparée qu'à elle-même entre v0 et v1.
 - La méthode devra être rejouée à l'identique sur `v1-final` (SDK 10.0.404, mêmes règles et mêmes seuils).
@@ -146,6 +145,28 @@ Valeur de type = ligne dont le symbole porte le nom de la classe déclarée dans
 
 Voir `tests-v0.md` : backend sans aucun test (couverture 0 %), suite Angular qui ne compile pas (`TS2693`), 0 test exécuté.
 
-## 6. Fichiers bruts
+## 6. Reproductibilité (tâche M10)
 
-Les sorties complètes sont archivées dans `docs/mesures/v0/` : `lizard-cs-ccn9.txt`, `lizard-cs.csv`, `lizard-ts-ccn9.txt`, `lizard-ts.csv`.
+Toutes les mesures de ce document sont rejouées par un script unique, qui extrait la référence avec `git archive` (l'arbre de travail n'est pas modifié) :
+
+```bash
+bash scripts/mesure-metriques-oo.sh v0-baseline v0
+```
+
+Prérequis : git, tar, Python et Lizard, SDK .NET, accès réseau (restauration NuGet). Le script produit dans `docs/mesures/v0/` les fichiers Lizard, la sortie de build et le CSV des règles Roslyn, le comptage des tests et `environnement-v0.txt` (date, commit, versions).
+
+**Validation.** Le script a été exécuté sur `v0-baseline` (commit `dde70f7`) et comparé aux mesures manuelles :
+
+| Mesure | Mesure manuelle | Script |
+|---|---|---|
+| Lizard C# : NLOC, fonctions, avertissements | 1 557, 45, 6 | 1 557, 45, 6 |
+| Lizard TypeScript : NLOC, fonctions, avertissements | 1 383, 151, 1 (lecture du tableau) | 1 383, 151, 1 |
+| Roslyn CA1501 / CA1502 | 6 / 28 | 6 / 28 |
+| Roslyn, valeurs par classe (CBO, indice) | voir section 3 | identiques |
+| Tests : `[Fact]`, projets de test, `.spec.ts`, `it(` | 0, 0, 4, 5 | 0, 0, 4, 5 |
+
+Les chemins des sorties Lizard utilisent désormais `/` au lieu de `\`. La re-mesure sur `v1-final` se fait avec la même commande : `bash scripts/mesure-metriques-oo.sh v1-final v1`.
+
+## 7. Fichiers bruts
+
+Archivés dans `docs/mesures/v0/` : `lizard-cs-ccn9.txt`, `lizard-cs.csv`, `lizard-ts-ccn9.txt`, `lizard-ts.csv`, `roslyn-build-complet-v0.txt`, `roslyn-regles-v0.csv`, `tests-comptage-v0.txt`, `environnement-v0.txt`.
