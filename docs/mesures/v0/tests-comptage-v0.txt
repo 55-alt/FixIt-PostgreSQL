@@ -1,0 +1,6 @@
+ref=v0-baseline commit=dde70f7e97d6e8326bf6af3446cb759ecd88380c
+fichiers_cs=14
+fact_theory=0
+projets_test_csproj=0
+fichiers_spec_ts=4
+it_dans_spec_ts=5
