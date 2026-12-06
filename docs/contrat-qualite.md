@@ -311,11 +311,8 @@ Get-ChildItem -Path fixit-frontend/src/app/pages -Recurse -Filter "*.css" |
 ### Commandes utilisées
 
 ```powershell
-# Déploiement : présence des fichiers d'industrialisation
-Test-Path Dockerfile
-Test-Path compose.yaml
-Test-Path scripts\deploy.sh
-Test-Path .github
+# Déploiement : fichiers d'industrialisation présents dans le tag
+git ls-tree -r --name-only v0-baseline | Select-String -Pattern "Dockerfile|compose|deploy\.sh|^\.github"
 
 # Déploiement : création automatique de la base et données de démonstration
 Select-String -Path FixIt.API\Program.cs -Pattern "EnsureCreated|Migrate|DbSeeder"
@@ -331,11 +328,11 @@ git tag
 
 | Mesure | Résultat |
 |---|---|
-| Dockerfile / `compose.yaml` / `scripts/deploy.sh` / `.github/` | à compléter (attendu : `False` pour les quatre) |
-| Utilisation de `DbSeeder` dans `Program.cs` | à compléter |
-| Nombre de commits à `v0-baseline` | à compléter |
-| Auteurs à `v0-baseline` | à compléter (attendu : un seul) |
-| Dates distinctes des commits | à compléter |
+| Dockerfile / `compose.yaml` / `scripts/deploy.sh` / `.github/` | Absents du tag v0-baseline |
+| Utilisation de `DbSeeder` dans `Program.cs` | DbSeeder.InitialiserAsync(dbContext, authService) appelé au démarrage (Program.cs:55) ; aucun EnsureCreated ni Migrate dans Program.cs |
+| Nombre de commits à `v0-baseline` | 8 |
+| Auteurs à `v0-baseline` | 1 |
+| Dates distinctes des commits | 2 : 2026-11-27 et 2026-12-05 |
 
 ## 7. Historique des modifications
 
