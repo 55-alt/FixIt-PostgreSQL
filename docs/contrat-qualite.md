@@ -1,6 +1,6 @@
 # Contrat de qualité : FixIt – Smart Problem Reporter
 
-> **Statut :** en cours de rédaction. Sections Fiabilité et Efficacité rédigées par Raja ; Maintenabilité et Efficience par Nour ; Sécurité par Youssef ; Efficacité de performance et Satisfaction par Takoua. Reste à compléter : Liberté vis-à-vis du risque (Youssef).
+> **Statut :** en cours de rédaction. Sections Fiabilité et Efficacité rédigées par Raja ; Maintenabilité et Efficience par Nour ; Sécurité et Liberté vis-à-vis du risque  par Youssef ; Efficacité de performance et Satisfaction par Takoua.
 > **Référentiel :** ISO/IEC 25010 et ISO/IEC 5055.
 >> **Référence de mesure :** tag `v0-baseline` (commit `dde70f7`). Re-mesure sur le tag `v1-final`, avec les mêmes outils et les mêmes paramètres.
 
@@ -179,7 +179,17 @@ La satisfaction est mesurée sur le **staging** avec le **même formulaire non m
 
 ### 4.4 Liberté vis-à-vis du risque (Youssef)
 
-> À compléter par Youssef : confiance dans l'enregistrement des données et étanchéité des jetons et des rôles sur le staging.
+Cette caractéristique vérifie que l'utilisation de FixIt ne fait courir aucun risque à l'utilisateur. Pour FixIt, le seul risque qui compte est celui lié à l'information : un signalement perdu ou modifié, ou des données vues par quelqu'un qui n'en a pas le droit. La santé et l'environnement ne concernent pas cette application.
+ 
+Les mesures sont faites sur le **staging**, avec le même protocole que les sections 4.1 à 4.3 (au moins 5 répondants).
+ 
+| Mesure | Outil | État initial (v0) | Cible (v1 sur staging) | Justification |
+|---|---|---|---|---|
+| **Confiance dans l'enregistrement** : note de 1 à 4 à « J'ai eu confiance dans le fait que mes informations étaient bien enregistrées » | Questionnaire | **2,68 / 4** (9/19 à 1 ou 2) | **≥ 3,00 / 4** | Seul signal de risque ressenti dans le questionnaire initial ; il rejoint les actions A1, A4 et A5. |
+| **Information perdue ou modifiée** : un incident déclaré en tâche 1 est introuvable ou différent quand le participant le retrouve en tâche 3 | Fiche d'observation | non relevé | **0** | Perdre un signalement est le risque concret d'un outil de signalement. |
+| **Accès sans autorisation** : avec deux comptes de droits différents, l'un voit ou modifie ce que son rôle ne permet pas | Test manuel sur staging | à mesurer en M8 | **0 cas** | Vérifie à l'usage les contrôles d'accès de la section 3.3 (intégrité). |
+ 
+**Réserve sur les cibles.** Peu de personnes passeront le test sur le staging : les résultats sont des indications, pas des preuves. Une cible non atteinte sera expliquée (peu de répondants, pas de changement visible pour l'utilisateur).
 
 
 ---
@@ -334,6 +344,42 @@ git tag
 | Auteurs à `v0-baseline` | 1 |
 | Dates distinctes des commits | 2 : 2026-11-27 et 2026-12-05 |
 
+## Annexe D. Audit DevOps de l'existant (Youssef : conteneurisation et gestion des secrets)
+ 
+> Constats faits sur le tag `v0-baseline`, avant toute industrialisation. Les commandes sont rejouables (PowerShell, à la racine du dépôt). Les valeurs des secrets ne sont jamais recopiées : seuls les emplacements sont relevés.
+ 
+| Point | Ce qui existe | Ce qui manque | Ce que cela coûte à l'équipe |
+|---|---|---|---|
+| **Conteneurisation** | Aucun Dockerfile ni Compose. Le build se fait à la main (`dotnet` pour l'API, `npm` pour le front). PostgreSQL est installé directement sur la machine. | Dockerfile multi-stage, `compose.yaml` (application, base, volume), `.dockerignore`, démarrage en une commande. | Chaque membre doit installer .NET, Node et PostgreSQL à la main. Pas d'environnement identique pour les mesures, le staging et la démonstration. |
+| **Gestion des secrets** | Mots de passe hachés (PBKDF2-SHA256) et authentification JWT (HS256). La clé JWT est écrite en dur dans le code (valeur de secours, `AuthService.cs` lignes 14 à 21). Le mot de passe de la base est en clair dans `appsettings.json` (ligne 3) et en valeur de secours dans `Program.cs`. Comptes de démonstration aux mots de passe connus (annexe C de Takoua). | Secrets dans des variables d'environnement, `.env.example`, règle `.gitignore`, détection automatique (Gitleaks). | Toute personne qui lit le dépôt connaît la clé qui signe les jetons de connexion et pourrait en fabriquer de faux. Un secret commité reste dans l'historique Git même après suppression : il faut le changer, pas seulement l'effacer. |
+ 
+### Commandes utilisées
+ 
+```powershell
+# 1. Fichiers de conteneurisation
+Get-ChildItem -Recurse -Force -Include Dockerfile*,docker-compose*,compose*.y*ml,.dockerignore | Where-Object { $_.FullName -notmatch "node_modules" }
+ 
+# 2. Emplacements des secrets (affiche seulement fichier:ligne, jamais la valeur)
+Get-ChildItem -Recurse -File -Include *.json,*.cs | Where-Object { $_.FullName -notmatch "node_modules|\\bin\\|\\obj\\|\.angular" } | Select-String -Pattern "Password=|Pwd=|Jwt|Secret" | ForEach-Object { "$($_.Path):$($_.LineNumber)" }
+ 
+# 3. Présence de .env.example et règles .gitignore
+Test-Path .env.example
+Select-String -Path .gitignore -Pattern "appsettings|\.env" -ErrorAction SilentlyContinue
+ 
+# 4. Le fichier de configuration est-il suivi par Git ?
+git ls-files FixIt.API/appsettings.json
+```
+ 
+### Résultats bruts
+ 
+| Mesure | Résultat |
+|---|---|
+| Dockerfile / `compose.yaml` / `.dockerignore` | aucun |
+| Emplacements de secrets potentiels | 25 occurrences dans 6 fichiers : `appsettings.json` (ligne 3), `Program.cs` (lignes 13 à 22), `AuthService.cs` (lignes 14 à 21 et 12 autres), `AuthController.cs`, `SignalementsController.cs`, `package-lock.json` |
+| `.env.example` | absent (`False`) |
+| `.gitignore` protège `appsettings` ou `.env` | `.env` et `.env.local` : oui ; `appsettings.json` : non |
+| `appsettings.json` suivi par Git | oui (`git ls-files` renvoie le fichier) |
+
 ## 7. Historique des modifications
 
 | Date | Auteur | Modification | Justification |
@@ -345,3 +391,4 @@ git tag
 | 05/12/2026 | Nour | Consolidation des valeurs réelles v0 d'Efficience (4.2) à partir du CSV des 19 répondants + analyse D3 (`docs/questionnaire/analyse-nour-d3.md`) | Phase Define (D3, D5) |
 | 05/12/2026 | Youssef | Ajout de la section Sécurité (3.3) ; archivage du questionnaire (PDF, calcul du score SUS) et analyse du volet Sécurité (`docs/questionnaire/analyse-youssef-d3.md`) | Phase Define (D2, D3, D4) |
 | 06/12/2026 | Takoua | Ajout des sections Efficacité de performance (3.4) et Satisfaction (4.3), seuil Lighthouse du Quality Gate (6) et annexe C, audit DevOps (déploiement et workflow Git) | Phase Define (D4, D5, D6) |
+| 06/12/2026 | Youssef | Ajout de la qualité à l'utilisation, Liberté vis-à-vis du risque (4.4), et de l'annexe D, audit DevOps (conteneurisation, gestion des secrets) | Phase Define (D5, D6) |
