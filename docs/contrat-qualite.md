@@ -115,23 +115,23 @@ Ces deux sous-caractéristiques supposent un journal d'audit, absent à l'état 
 
 | Sous-caractéristique | Mesure | Famille | Outil et commande | Valeur v0 | Seuil visé | Justification |
 |---|---|---|---|---|---|---|
-| Comportement temporel | Score Performance (profil mobile) | Application web | Lighthouse CLI : `npx lighthouse <url> --only-categories=performance --output=json --output-path=...` ; médiane de 3 exécutions | à mesurer en M7 | ≥ 80 | Seuil « bon » de Lighthouse ; 74 % des répondants ne jugent pas FixIt rapide (action A2). |
-| Comportement temporel | Largest Contentful Paint (LCP) | Application web | Lighthouse (même commande) | à mesurer en M7 | ≤ 2,5 s | Seuil « bon » de Google, cohérent avec la tolérance médiane de 3 s du questionnaire. |
-| Comportement temporel | Total Blocking Time (TBT) | Application web | Lighthouse (même commande) | à mesurer en M7 | ≤ 200 ms | Seuil « bon » de Lighthouse : au-delà, l'interface réagit lentement aux clics. |
-| Utilisation des ressources | Taille du bundle Angular de production | Application web | `npm run build` (taille des fichiers générés) | à mesurer en M7 | ≤ valeur v0 (à recalibrer après mesure) | Les gains de performance ne doivent pas venir d'un frontend plus lourd. |
+| Comportement temporel | Score Performance (profil mobile) | Application web | Script scripts/mesure-lighthouse (voir son README) ; médiane de 3 exécutions | 77 (dashboard, page la moins bonne ; 88 à 90 ailleurs) | ≥ 80 | Seuil « bon » de Lighthouse ; 74 % des répondants ne jugent pas FixIt rapide (action A2). |
+| Comportement temporel | Largest Contentful Paint (LCP) | Application web | Lighthouse (même commande) | 2,0 s (détail ; 0,8 s ailleurs) | ≤ 2,5 s | Seuil « bon » de Google, cohérent avec la tolérance médiane de 3 s du questionnaire. |
+| Comportement temporel | Total Blocking Time (TBT) | Application web | Lighthouse (même commande) | 1 076 ms (dashboard ; 399 à 842 ms ailleurs) | ≤ 600 ms (ambition : ≤ 200 ms) | Seuil recalibré après la mesure de l'état zéro : 200 ms est le seuil "bon" de Lighthouse, mais la mesure part de 1 076 ms ; viser −45 % est réaliste et vérifiable. À resserrer si la première optimisation le permet. |
+| Utilisation des ressources | Taille du bundle Angular de production | Application web | `npm run build` (taille des fichiers générés) | 440,53 kB (108,19 kB transférés), voir bundle-v0.txt | ≤ 440,53 kB | Les gains de performance ne doivent pas venir d'un frontend plus lourd. |
 | Comportement temporel (option) | Temps de réponse de l'API, p95 sous 10 utilisateurs virtuels | Exécution | k6 (bonus, seulement si le socle est terminé) | à mesurer | ≤ 500 ms | Complète Lighthouse, qui ne mesure pas l'API sous charge. |
 
 **Mesures web complémentaires (famille « Applications web »), liées à la Satisfaction :**
 
 | Mesure | Outil | Valeur v0 | Seuil visé | Justification |
 |---|---|---|---|---|
-| Score Accessibilité | Lighthouse (+ axe-core) | à mesurer en M7 | ≥ 90 | Lisibilité de l'interface notée 2,63 / 5 ; 11 répondants sur 19 sur smartphone (action A3). |
-| Score Bonnes pratiques | Lighthouse | à mesurer en M7 | ≥ 90 | Signale les erreurs de console et les ressources non sécurisées. |
-| Score SEO | Lighthouse | à mesurer en M7 | informatif, sans seuil | Application interne : pas d'enjeu de référencement. |
+| Score Accessibilité | Lighthouse (+ axe-core) | 81 (accueil ; 84 dashboard ; 89 login et register) | ≥ 90 | Lisibilité de l'interface notée 2,63 / 5 ; 11 répondants sur 19 sur smartphone (action A3). |
+| Score Bonnes pratiques | Lighthouse | 100 | ≥ 90 | Signale les erreurs de console et les ressources non sécurisées. |
+| Score SEO | Lighthouse | 82 (toutes les pages) | informatif | Application interne : pas d'enjeu de référencement. |
 
-**Périmètre des mesures.** Pages de connexion et d'inscription, puis tableau de bord et détail d'un signalement après connexion (via un script qui s'authentifie). Profil mobile (profil par défaut de Lighthouse). Trois exécutions par page, valeur retenue = médiane. Pour garder la comparaison honnête, v0 et v1 sont mesurés dans la **même configuration locale et conteneurisée** ; la mesure sur staging vient en complément.
+**Périmètre des mesures.** accueil, login, register (publiques), dashboard, nouveau-signalement et détail (compte de démonstration « Demandeur »). La page Utilisateurs (rôle Admin) n'est pas mesurée à l'état zéro
 
-**Limite connue.** Les scores Lighthouse varient d'une exécution à l'autre (quelques points) : d'où les trois exécutions et la médiane. Lighthouse mesure le chargement initial côté navigateur ; il ne dit rien de la tenue sous charge du serveur. Le ressenti de vitesse reste subjectif : il est mesuré à part par le questionnaire (section 4.3).
+**Limite connue.** Les scores Lighthouse varient d'une exécution à l'autre (quelques points) : d'où les trois exécutions et la médiane. Lighthouse mesure le chargement initial côté navigateur ; il ne dit rien de la tenue sous charge du serveur. Le ressenti de vitesse reste subjectif : il est mesuré à part par le questionnaire (section 4.3). Les temps de réponse de l'API sont mesurés en local (6 à 149 ms) : la latence réseau réelle n'est pas représentée.
 
 
 ---
