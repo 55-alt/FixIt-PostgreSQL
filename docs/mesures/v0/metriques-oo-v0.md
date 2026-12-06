@@ -2,7 +2,7 @@
 
 > **Auteur :** Raja (tâche M5). **Date de mesure :** 05/12/2026.
 > **Référence :** tag `v0-baseline`, commit `dde70f7e97d6e8326bf6af3446cb759ecd88380c`. Mesures faites dans un worktree dédié, arbre propre (`git status` : « nothing to commit »).
-> **Statut :** partie Lizard terminée. Roslyn Metrics (CBO, DIT, indice de maintenabilité), LCOM et état des tests (M6) restent à compléter.
+> **Statut :** Lizard et Roslyn (règles d'analyseur) terminés. LCOM reste à traiter ; l'état des tests (M6) est dans `tests-v0.md`.
 
 ## 1. Environnement de mesure
 
@@ -70,9 +70,73 @@ Les fichiers `.spec.ts` sont exclus du frontend pour que la re-mesure ne soit pa
 4. **Frontend : un seul dépassement**, une fonction anonyme de filtrage dans `dashboard.ts` (CCN 15). Le reste du frontend est homogène et simple (CCN moyenne 2,1).
 5. **Limites.** Lizard et Roslyn n'appliquent pas exactement les mêmes règles de comptage : les valeurs de CCN pourront différer légèrement. Les trois « fonctions » de `Program.cs` (`using`, `if`, `if`) sont des artefacts de l'analyseur sur des instructions de haut niveau. La CCN ne mesure pas la cohésion ni le couplage (voir section 3).
 
-## 3. Roslyn Metrics : CBO, DIT, indice de maintenabilité
+## 3. Roslyn : CBO, DIT, indice de maintenabilité, CCN
 
-> À compléter. Outil, version et commande à renseigner après essai (Visual Studio « Calculer les métriques du code » ou package `Microsoft.CodeAnalysis.Metrics` dans une copie jetable). Résultat attendu : CBO, DIT et indice de maintenabilité par classe.
+**Famille :** métriques orientées objet (C#).
+
+### Méthode et essai échoué
+
+1. **Outil prévu : `Microsoft.CodeAnalysis.Metrics` 5.6.0 (`Metrics.exe`).** Installation réussie (compatible `net10.0`), mais l'exécution échoue sur le poste de mesure : `System.InvalidOperationException: No instances of MSBuild could be detected` (aucune installation MSBuild de Visual Studio ou des Build Tools, seul le SDK .NET est présent).
+2. **Méthode retenue : règles d'analyseur Roslyn du SDK .NET 10.0.404**, exécutées par `dotnet build` : CA1501 (profondeur d'héritage), CA1502 (complexité cyclomatique), CA1505 (indice de maintenabilité), CA1506 (couplage de classes). Les seuils sont abaissés (voir ci-dessous) pour que chaque symbole soit signalé avec sa valeur : ils ne sont **pas** les seuils du contrat.
+
+Les mesures portent sur une copie de `FixIt.API` issue du worktree `v0-baseline` (commit `dde70f7`), hors dépôt, afin de ne pas modifier le code de référence.
+
+```powershell
+robocopy FixIt-v0\FixIt.API essai-metrics\FixIt.API /E /XD bin obj
+cd essai-metrics\FixIt.API
+# CodeMetricsConfig.txt : CA1501: 0 / CA1502: 1 / CA1505: 101 / CA1506(Type): 1 / CA1506(Method): 1
+# .editorconfig : dotnet_diagnostic.CA150x.severity = warning (x = 1, 2, 5, 6)
+# FixIt.API.csproj (copie) : <AdditionalFiles Include="CodeMetricsConfig.txt" />
+dotnet build --no-incremental
+```
+
+Sortie brute archivée : `build-complet.txt` et `roslyn-regles.csv` (421 lignes, toutes situées dans les 14 fichiers sources).
+
+### Résultats au niveau classe
+
+Valeur de type = ligne dont le symbole porte le nom de la classe déclarée dans le fichier. CBO = nombre de types couplés (et d'espaces de noms). Indice de maintenabilité : 0 à 100, une valeur basse est moins bonne.
+
+| Classe | CBO (types / espaces de noms) | Indice de maintenabilité | Héritage (CA1501) |
+|---|---|---|---|
+| `SignalementsController` | **55** / 21 | **50** | 1 |
+| `Program` | 48 / 32 | **37** | non signalé |
+| `UtilisateursController` | 39 / 19 | 60 | 1 |
+| `AuthController` | 34 / 15 | 61 | 1 |
+| `NotificationsController` | 30 / 16 | 65 | 1 |
+| `AuthService` | 26 / 10 | 62 | non signalé |
+| `DbSeeder` | 22 / 14 | **45** | non signalé |
+| `FixItDbContext` | 19 / 8 | 71 | 1 |
+| `FixItJwtAuthenticationHandler` | 18 / 12 | 65 | 1 |
+| Modèles (`Signalement`, `Commentaire`, `Notification`, `Utilisateur`) | 2 à 5 | 92 à 100 | non signalé |
+| DTOs | 2 à 3 | 73 à 100 | non signalé |
+
+### Méthodes les plus faibles
+
+| Méthode | Indice de maintenabilité | CBO | CCN Roslyn | CCN Lizard |
+|---|---|---|---|---|
+| `DbSeeder.InitialiserAsync` | 36 | 21 | 14 | 17 |
+| `SignalementsController.GetSignalements` | 39 | 22 | 14 | 15 |
+| `SignalementsController.GetStatistiques` | 41 | 25 | 11 | 9 |
+| `SignalementsController.ChangerStatut` | 42 | 28 | 15 | 16 |
+| `SignalementsController.AffecterTechnicien` | 43 | 24 | 13 | 13 |
+| `SignalementsController.AjouterCommentaire` | 46 | 27 | 12 | 12 |
+| `SignalementsController.CreateSignalement` | 48 | 23 | 9 | 8 |
+| `AuthService.ValiderTokenJwt` | 48 | 16 | 9 | 10 |
+
+### Interprétation
+
+1. **Trois mesures convergent sur `SignalementsController`** : couplage le plus élevé des classes (55 types), indice de maintenabilité de 50, et 5 méthodes parmi les 6 de CCN ≥ 10 selon Roslyn. Le point chaud est confirmé par Lizard et par Roslyn.
+2. **Concordance Lizard / Roslyn sur la CCN.** Les deux outils trouvent 6 méthodes à CCN ≥ 10, et 5 sont communes (`ChangerStatut`, `InitialiserAsync`, `GetSignalements`, `AffecterTechnicien`, `AjouterCommentaire`). La sixième diffère : `GetStatistiques` (11) pour Roslyn, `ValiderTokenJwt` (10) pour Lizard. Les écarts de ±1 à 3 s'expliquent par des règles de comptage différentes ; chaque outil est comparé à lui-même entre v0 et v1.
+3. **`Program.cs` et `DbSeeder`** ont les indices les plus bas après les méthodes du contrôleur, mais ce sont des fichiers de composition et d'initialisation (injection de dépendances, configuration, données de démonstration) : un fort couplage y est attendu. La décision de les traiter ou de les laisser en l'état est prise en phase Analyze.
+4. **Aucun symbole ne descend sous un indice de 36** (minimum : `InitialiserAsync`), et la profondeur d'héritage reste à 1 pour tous les types signalés : le seuil de 2 visé dans le plan est respecté dès l'état zéro.
+5. **Modèles et DTOs** sont sains (couplage ≤ 5, indice ≥ 73) : aucun effort de refactoring à y prévoir.
+
+### Limites
+
+- Les seuils artificiels (`CA1505: 101`, etc.) servent uniquement à lister les valeurs. Les 311 lignes CA1505 incluent de nombreux accesseurs de propriétés à 100 : elles ne sont pas des défauts.
+- Le CBO de Roslyn compte aussi les types du framework (ASP.NET, EF Core) : un couplage élevé des contrôleurs est en partie structurel.
+- CA1501 (héritage) : le message brut (`build-complet.txt`) indique, par exemple, « `AuthController` has an object hierarchy '1' levels deep », avec `ControllerBase` pour classe de base. La première valeur est donc bien la profondeur d'héritage (1) ; la seconde (« below '1' ») est le seuil appliqué par la règle, pas une mesure. Seuls les types ayant une classe de base sont signalés ; l'outil compte la hiérarchie à sa manière, la valeur n'est comparée qu'à elle-même entre v0 et v1.
+- La méthode devra être rejouée à l'identique sur `v1-final` (SDK 10.0.404, mêmes règles et mêmes seuils).
 
 ## 4. LCOM
 
@@ -80,7 +144,7 @@ Les fichiers `.spec.ts` sont exclus du frontend pour que la re-mesure ne soit pa
 
 ## 5. État des tests et couverture initiale (M6)
 
-> À compléter avec la sortie de `npm test` exécutée sur `v0-baseline` et le constat backend (0 projet de test, 0 `[Fact]` / `[Theory]`, couverture 0 %).
+Voir `tests-v0.md` : backend sans aucun test (couverture 0 %), suite Angular qui ne compile pas (`TS2693`), 0 test exécuté.
 
 ## 6. Fichiers bruts
 
