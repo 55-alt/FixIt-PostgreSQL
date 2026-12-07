@@ -28,7 +28,7 @@
 }
 
 .logo {
-    color: #0284C7;
+    color: #0369a1;
     font-size: 32px;
     margin: 0;
     letter-spacing: -1px;
@@ -54,7 +54,7 @@
 }
 
 .btn-primary {
-    background-color: #0284C7;
+    background-color: #0369a1;
     color: #FFFFFF;
     text-decoration: none;
     padding: 11px 22px;
@@ -63,7 +63,7 @@
     font-weight: bold;
     transition: 0.25s;
     display: inline-block;
-    border: 1px solid #0284C7;
+    border: 1px solid #0369a1;
 }
 
 .btn-primary:hover {
@@ -73,7 +73,7 @@
 
 .btn-outline {
     background-color: #FFFFFF;
-    color: #0284C7;
+    color: #0369a1;
     text-decoration: none;
     padding: 11px 20px;
     border-radius: 9px;
@@ -280,7 +280,7 @@
     height: 48px;
     border-radius: 12px;
     background-color: #E0F2FE;
-    color: #0284C7;
+    color: #0369a1;
     display: flex;
     align-items: center;
     justify-content: center;
