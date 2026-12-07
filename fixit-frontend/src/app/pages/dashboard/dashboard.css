@@ -26,7 +26,7 @@
 }
 
 .logo {
-    color: #0284C7;
+    color: #0369a1;
     font-size: 32px;
     margin-bottom: 50px;
     letter-spacing: -1px;
@@ -37,7 +37,7 @@
 }
 
 .menu-title {
-    color: #64829E;
+    color: #506d89;
     font-size: 13px;
     font-weight: bold;
     margin-bottom: 22px;
@@ -63,18 +63,18 @@
 
 .menu-link span {
     font-size: 19px;
-    color: #0284C7;
+    color: #0369a1;
 }
 
 .menu-link:hover,
 .menu-link.active {
     background-color: #E0F2FE;
-    color: #0284C7;
+    color: #0369a1;
 }
 
 .sidebar-footer {
     margin-top: auto;
-    color: #64829E;
+    color: #506d89;
     font-size: 13px;
 }
 
@@ -106,7 +106,7 @@
 }
 
 .topbar p {
-    color: #64829E;
+    color: #506d89;
     margin: 0;
     font-size: 15px;
 }
@@ -146,7 +146,7 @@
     position: absolute;
     top: -4px;
     right: -4px;
-    background-color: #0284C7;
+    background-color: #0369a1;
     color: #FFFFFF;
     font-size: 11px;
     font-weight: bold;
@@ -183,7 +183,7 @@
 .mark-read-btn {
     background: none;
     border: none;
-    color: #0284C7;
+    color: #0369a1;
     font-size: 12px;
     font-weight: bold;
     cursor: pointer;
@@ -215,7 +215,7 @@
 
 .notif-item.unread {
     background-color: #E6F4FE;
-    border-left: 3px solid #0284C7;
+    border-left: 3px solid #0369a1;
 }
 
 .notif-item p {
@@ -227,11 +227,11 @@
 
 .notif-item small {
     font-size: 11px;
-    color: #64829E;
+    color: #506d89;
 }
 
 .primary-button {
-    background-color: #0284C7;
+    background-color: #0369a1;
     color: #FFFFFF;
     text-decoration: none;
     padding: 11px 18px;
@@ -291,7 +291,7 @@
     height: 42px;
     border-radius: 10px;
     background-color: #E0F2FE;
-    color: #0284C7;
+    color: #0369a1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -305,13 +305,13 @@
 }
 
 .stat-card h2 {
-    color: #0284C7;
+    color: #0369a1;
     font-size: 34px;
     margin: 17px 0;
 }
 
 .stat-card span {
-    color: #64829E;
+    color: #506d89;
     font-size: 14px;
 }
 
@@ -343,7 +343,7 @@
 }
 
 .cat-chip strong {
-    color: #0284C7;
+    color: #0369a1;
 }
 
 /* =====================================
@@ -373,7 +373,7 @@
 }
 
 .section-header p {
-    color: #64829E;
+    color: #506d89;
     font-size: 14px;
     margin: 0;
 }
@@ -486,7 +486,7 @@ td {
 }
 
 th {
-    color: #64829E;
+    color: #506d89;
     font-size: 14px;
     font-weight: bold;
 }
@@ -497,7 +497,7 @@ td {
 }
 
 .id-cell {
-    color: #0284C7;
+    color: #0369a1;
     font-weight: bold;
     width: 50px;
 }
@@ -512,7 +512,7 @@ td {
 }
 
 .problem-title-link:hover {
-    color: #0284C7;
+    color: #0369a1;
     text-decoration: underline;
 }
 
@@ -543,7 +543,7 @@ td {
 }
 
 .tech-unassigned {
-    color: #64829E;
+    color: #506d89;
     font-style: italic;
     font-size: 13px;
 }
@@ -556,7 +556,7 @@ td {
 .detail-btn {
     display: inline-block;
     background-color: #E0F2FE;
-    color: #0284C7;
+    color: #0369a1;
     text-decoration: none;
     padding: 7px 12px;
     border-radius: 8px;
@@ -567,7 +567,7 @@ td {
 }
 
 .detail-btn:hover {
-    background-color: #0284C7;
+    background-color: #0369a1;
     color: #FFFFFF;
 }
 
@@ -679,7 +679,7 @@ tbody tr:hover {
 
 .role-badge {
     font-size: 12px;
-    color: #0284C7;
+    color: #0369a1;
     font-weight: bold;
 }
 
