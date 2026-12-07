@@ -1,0 +1,8 @@
+﻿a26290d | 2026-11-27 22:56:56 +0100 | Nour Khemissi | chore: initialiser la configuration du depot Full Stack (.NET 10 + Angular 20)
+91a9725 | 2026-11-27 22:56:57 +0100 | Nour Khemissi | feat(db): configurer les entites relationnelles et FixItDbContext avec PostgreSQL (Npgsql)
+1d7ec7a | 2026-11-27 22:56:58 +0100 | Nour Khemissi | feat(auth): implementer l'authentification JWT HS256 et le hachage PBKDF2-SHA256
+1f4654e | 2026-11-27 22:56:59 +0100 | Nour Khemissi | feat(api): ajouter le CRUD complet des signalements, l'administration RBAC et les notifications
+779f793 | 2026-11-27 22:57:00 +0100 | Nour Khemissi | feat(frontend): configurer l'architecture Angular 20, services HTTP, guards RBAC et intercepteur JWT
+5976a6f | 2026-11-27 22:57:01 +0100 | Nour Khemissi | feat(ui): integrer les interfaces Login, Register, Dashboard, DetailSignalement et Utilisateurs
+5dc9d67 | 2026-11-27 22:57:02 +0100 | Nour Khemissi | docs: ajouter le README technique, la documentation d'architecture PostgreSQL et le journal
+dde70f7 | 2026-12-05 14:15:16 +0100 | Nour Khemissi | fix(api): supprimer les DTOs dupliques et recharger les relations apres modification/statut
