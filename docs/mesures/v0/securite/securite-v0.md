@@ -73,7 +73,7 @@ docker run --rm --volume "C:\work\fixit-v0:/src" --volume "${PWD}\docs\mesures\v
 | 6 | Confidentialité | Failles de l'image Docker (Trivy) | **Pas d'image** (aucun Dockerfile). `trivy fs` : 0 faille dans `fixit-frontend/package-lock.json`, le seul fichier de dépendances qu'il lit | 0 (avec correctif disponible) | `trivy-fs-v0.txt` |
 | 7 | Authenticité | Mots de passe faibles refusés à l'inscription | **Non respecté** : la seule règle est `MinLength(6)` (lecture du code, voir section 4) | 100 % refusés | lignes 16 et 63 de `FixIt.API/DTOs/AuthDtos.cs` |
 | 8 | Intégrité | Failles de code, Semgrep `p/owasp-top-ten` | **0 finding**, 0 erreur, 78 fichiers analysés (dont 5 fichiers générés de `FixIt.API/obj/`) | 0 finding bloquant | `semgrep-owasp-top-ten-v0.json` |
-| 9 | Intégrité | Note de sécurité et *Security Hotspots* (SonarCloud) | Voir `sonarqube-iso5055-v0.md` (mesure M3, Nour) | Note A | `sonarqube-iso5055-v0.md` |
+| 9 | Intégrité | Note de sécurité et *Security Hotspots* (SonarCloud) | **Note C** : 1 vulnérabilité (mot de passe écrit en dur dans `appsettings.json`, ligne 3) ; 0 *Security Hotspot* | Note A | `docs/mesures/v0/sonarqube-iso5055-v0.md` (mesure M3, Nour) |
 
 ---
 
@@ -102,8 +102,8 @@ Les 4 commits concernés (`91a9725`, `1f4654e`, `5dc9d67`, `1d7ec7a`) font tous 
 
 1. **Les dépendances de production sont saines.** .NET et npm production donnent 0 faille. `trivy fs` ne lit que le fichier de dépendances npm et y trouve 0 faille : il ne regarde pas le projet .NET, déjà couvert par `dotnet list` (ligne 1).
 2. **Les 20 failles npm sont dans les outils de développement** (Angular CLI, Karma, tar...) : l'audit de production n'en trouve aucune, donc elles ne sont pas livrées avec l'application. Le seuil du contrat (0 critique ou haute) n'est tout de même pas atteint sur l'audit complet : 1 critique (`cross-spawn`) et 4 hautes. Le rapport annonce un correctif simple pour `cross-spawn`, `engine.io`, `tar` et `ws`, à tester sur une branche en `I9`. Les 15 failles modérées demandent `npm audit fix --force`, qui change de version majeure d'Angular CLI : cette commande **n'est pas utilisée**.
-3. **Le défaut principal est la gestion des secrets.** Les règles par défaut de Gitleaks ne trouvent rien (0), alors que les règles du projet en trouvent 6. Si la valeur de `AuthService.cs` ligne 20 sert bien de clé, quiconque la connaît peut fabriquer un faux jeton de connexion.
-4. **Semgrep ne trouve rien alors que des secrets sont écrits en clair.** Une analyse du code seule ne suffit donc pas : il faut aussi une recherche de secrets avec des règles adaptées au projet (Gitleaks, prévu en `I9`).
+3. **Le défaut principal est la gestion des secrets.** Les règles par défaut de Gitleaks ne trouvent rien (0), alors que les règles du projet en trouvent 6. SonarCloud (mesure M3, Nour) n'en signale qu'une : le mot de passe de `appsettings.json` ligne 3. Si la valeur de `AuthService.cs` ligne 20 sert bien de clé, quiconque la connaît peut fabriquer un faux jeton de connexion.
+4. **Semgrep ne trouve rien, et SonarCloud presque rien, alors que des secrets sont écrits en clair.** Une analyse du code seule ne suffit donc pas : il faut aussi une recherche de secrets avec des règles adaptées au projet (Gitleaks, prévu en `I9`).
 5. **La politique de mot de passe est trop faible.** Le code n'exige que 6 caractères, sans autre règle : `123456` est accepté. Le stockage du mot de passe est correct (haché avec un sel). Cette mesure vient de la lecture du code ; le test xUnit de `I14` la rendra automatique.
 6. **Périmètre à fixer pour le tableau de bord.** La ligne « Vulnérabilités critiques » vaut 0 en production et 1 sur l'audit complet : le périmètre retenu sera écrit dans `docs/tableau-de-bord.md`.
 
