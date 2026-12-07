@@ -24,7 +24,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
 
 jobs:
   # =========================================================================
@@ -60,7 +59,7 @@ jobs:
 
       - name: Installer les dépendances Angular
         working-directory: fixit-frontend
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Compiler le Frontend (fixit-frontend)
         working-directory: fixit-frontend
@@ -212,7 +211,7 @@ jobs:
       - name: Construire le bundle Frontend (fixit-frontend)
         working-directory: fixit-frontend
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run build
 
       - name: Publier l'artefact Backend (.NET 10)
