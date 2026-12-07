@@ -19,7 +19,7 @@
 }
 
 .logo {
-    color: #0284C7;
+    color: #0369a1;
     font-size: 32px;
     margin-bottom: 50px;
     letter-spacing: -1px;
@@ -30,7 +30,7 @@
 }
 
 .menu-title {
-    color: #64829E;
+    color: #506d89;
     font-size: 13px;
     font-weight: bold;
     margin-bottom: 22px;
@@ -56,18 +56,18 @@
 
 .menu-link span {
     font-size: 19px;
-    color: #0284C7;
+    color: #0369a1;
 }
 
 .menu-link:hover,
 .menu-link.active {
     background-color: #E0F2FE;
-    color: #0284C7;
+    color: #0369a1;
 }
 
 .sidebar-footer {
     margin-top: auto;
-    color: #64829E;
+    color: #506d89;
     font-size: 13px;
 }
 
@@ -113,7 +113,7 @@
 }
 
 .topbar p {
-    color: #64829E;
+    color: #506d89;
     margin: 0;
 }
 
@@ -149,7 +149,7 @@
 
 .role-badge {
     font-size: 12px;
-    color: #0284C7;
+    color: #0369a1;
     font-weight: bold;
 }
 
@@ -174,7 +174,7 @@
     height: 40px;
     border-radius: 10px;
     background-color: #E0F2FE;
-    color: #0284C7;
+    color: #0369a1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -188,13 +188,13 @@
 }
 
 .stat-card h2 {
-    color: #0284C7;
+    color: #0369a1;
     font-size: 30px;
     margin: 12px 0;
 }
 
 .stat-card span {
-    color: #64829E;
+    color: #506d89;
     font-size: 13px;
 }
 
@@ -214,7 +214,7 @@
 }
 
 .subtitle {
-    color: #64829E;
+    color: #506d89;
     margin: 0 0 20px;
     font-size: 14px;
 }
@@ -259,7 +259,7 @@ select {
 }
 
 .primary-button {
-    background-color: #0284C7;
+    background-color: #0369a1;
     color: #FFFFFF;
     border: none;
     padding: 11px 18px;
@@ -316,7 +316,7 @@ td {
 }
 
 th {
-    color: #64829E;
+    color: #506d89;
     font-size: 14px;
 }
 
@@ -331,7 +331,7 @@ th {
     height: 36px;
     border-radius: 50%;
     background-color: #E0F2FE;
-    color: #0284C7;
+    color: #0369a1;
     display: flex;
     align-items: center;
     justify-content: center;

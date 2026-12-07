@@ -28,7 +28,7 @@
 
 .back-link {
     display: inline-block;
-    color: #0284C7;
+    color: #0369a1;
     text-decoration: none;
     font-size: 14px;
     font-weight: bold;
@@ -46,7 +46,7 @@
 }
 
 .page-header p {
-    color: #64829E;
+    color: #506d89;
     font-size: 15px;
     margin: 0;
 }
@@ -73,7 +73,7 @@
 }
 
 .form-description {
-    color: #64829E;
+    color: #506d89;
     font-size: 15px;
     margin-bottom: 25px;
 }
@@ -145,7 +145,7 @@
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: #0284C7;
+    border-color: #0369a1;
     box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.10);
 }
 
@@ -189,9 +189,9 @@
 }
 
 .submit-button {
-    background-color: #0284C7;
+    background-color: #0369a1;
     color: #FFFFFF;
-    border: 1px solid #0284C7;
+    border: 1px solid #0369a1;
 }
 
 .submit-button:hover:not(:disabled) {
