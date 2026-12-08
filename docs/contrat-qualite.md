@@ -91,11 +91,11 @@ Ces deux sous-caractéristiques supposent un journal d'audit, absent à l'état 
 
 | Sous-caractéristique | Mesure | Outil et commande | Valeur v0 | Seuil visé |
 |---|---|---|---|---|
-| Confidentialité | Secrets oubliés dans le dépôt et son historique | Gitleaks : `gitleaks detect --source . --log-opts="--all"` | à mesurer en M8 | **0** |
-| Confidentialité | Dépendances (back et front) avec une faille critique ou haute | `dotnet list package --vulnerable --include-transitive` ; `npm audit --audit-level=high` | à mesurer en M8 | **0** |
-| Confidentialité | Failles critiques ou hautes de l'image Docker | Trivy : `trivy fs .` à v0 ; `trivy image --ignore-unfixed --severity HIGH,CRITICAL <image>` à v1 | v0 : pas d'image (aucun Dockerfile) | **0** (failles avec correctif disponible) |
-| Authenticité | Mots de passe faibles refusés à l'inscription | Test automatisé xUnit sur un jeu de mots de passe faibles | un mot de passe trivial est accepté (à reproduire en M8) | **100 % refusés** |
-| Intégrité | Failles de code (accès, injection, configuration) | Semgrep : `semgrep scan --config p/owasp-top-ten` ; SonarCloud : note de sécurité et *Security Hotspots* | à mesurer en M8 | **0 finding bloquant, note A** |
+| Confidentialité | Secrets oubliés dans le dépôt et son historique | Gitleaks : `gitleaks detect --source . --log-opts="--all"` | **0** avec les règles par défaut (faux négatif) ; **6** avec les règles FixIt (`scripts/mesure-securite/gitleaks.toml`), mesuré sur `v0-baseline` (voir `securite-v0.md`, section 6) | **0** |
+| Confidentialité | Dépendances (back et front) avec une faille critique ou haute | `dotnet list package --vulnerable --include-transitive` ; `npm audit --audit-level=high` | **0** en production (.NET transitives comprises, npm `--omit=dev`) ; **20** avec les outils de développement (1 critique, 4 hautes, 15 modérées) | **0** |
+| Confidentialité | Failles critiques ou hautes de l'image Docker | Trivy : `trivy fs .` à v0 ; `trivy image --ignore-unfixed --severity HIGH,CRITICAL <image>` à v1 | v0 : pas d'image (aucun Dockerfile) ; `trivy fs` : **0** vulnérabilité (seule cible analysée : `package-lock.json`) | **0** (failles avec correctif disponible) |
+| Authenticité | Mots de passe faibles refusés à l'inscription | Test automatisé xUnit sur un jeu de mots de passe faibles | **Non respecté** : la seule règle est `MinLength(6)` (preuve statique, `AuthDtos.cs` lignes 16 et 63) ; test xUnit en I14 | **100 % refusés** |
+| Intégrité | Failles de code (accès, injection, configuration) | Semgrep : `semgrep scan --config p/owasp-top-ten` ; SonarCloud : note de sécurité et *Security Hotspots* | Semgrep : **0** finding (108 règles, 78 fichiers) ; SonarCloud : **note C**, 1 vulnérabilité (mot de passe écrit en dur dans `appsettings.json`, ligne 3), 0 *Security Hotspot* (voir `sonarqube-iso5055-v0.md`) | **0 finding bloquant, note A** |
 
 **Pourquoi ces choix.** Un secret commité reste dans l'historique Git même après suppression (action I8). Les failles de l'image sans correctif disponible sont exclues pour que le seuil soit tenable. Le test de mot de passe répond directement au constat du questionnaire (A1).
 
