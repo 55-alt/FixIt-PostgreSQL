@@ -11,3 +11,12 @@
 - Variabilité observée : jusqu'à 11 points de performance et 426 ms de TBT sur une même page et un même code.
 - Bundle : 440,53 kB (état zéro) contre 440,75 kB (+0,05 %).
 - Limite : mesures faites sur un poste personnel Windows.
+## Chargement différé des pages (branche refactor/chargement-differe-routes)
+
+| Mesure | Version mesurée | Fichiers |
+|---|---|---|
+| chargement-differe | Construction de production avec chargement différé des 8 pages, mesurée le 08/12/2026 | lighthouse-chargement-differe.*, bundle-apres-2.txt |
+
+- JavaScript initial : 440,75 kB → 297,51 kB (−32,5 %) ; transfert : 108,24 → 83,97 kB (−22 %). Mesure déterministe.
+- Lighthouse, comparé à la re-mesure de l'état zéro : performance 85 à 94, TBT du dashboard 608 ms contre 650 ms. Les écarts restent dans la variabilité observée : aucun gain de performance Lighthouse n'est démontré.
+- Hypothèse : le coût principal du chargement est le calcul des styles et les polyfills, pas le téléchargement du JavaScript sur un serveur local.
