@@ -26,7 +26,7 @@
 }
 
 .logo {
-    color: #0369a1;
+    color: var(--color-primary);
     font-size: 32px;
     margin-bottom: 50px;
     letter-spacing: -1px;
@@ -37,7 +37,7 @@
 }
 
 .menu-title {
-    color: #506d89;
+    color: var(--color-muted);
     font-size: 13px;
     font-weight: bold;
     margin-bottom: 22px;
@@ -63,18 +63,18 @@
 
 .menu-link span {
     font-size: 19px;
-    color: #0369a1;
+    color: var(--color-primary);
 }
 
 .menu-link:hover,
 .menu-link.active {
     background-color: #E0F2FE;
-    color: #0369a1;
+    color: var(--color-primary);
 }
 
 .sidebar-footer {
     margin-top: auto;
-    color: #506d89;
+    color: var(--color-muted);
     font-size: 13px;
 }
 
@@ -106,7 +106,7 @@
 }
 
 .topbar p {
-    color: #506d89;
+    color: var(--color-muted);
     margin: 0;
     font-size: 15px;
 }
@@ -146,7 +146,7 @@
     position: absolute;
     top: -4px;
     right: -4px;
-    background-color: #0369a1;
+    background-color: var(--color-primary);
     color: #FFFFFF;
     font-size: 11px;
     font-weight: bold;
@@ -183,7 +183,7 @@
 .mark-read-btn {
     background: none;
     border: none;
-    color: #0369a1;
+    color: var(--color-primary);
     font-size: 12px;
     font-weight: bold;
     cursor: pointer;
@@ -215,7 +215,7 @@
 
 .notif-item.unread {
     background-color: #E6F4FE;
-    border-left: 3px solid #0369a1;
+    border-left: 3px solid var(--color-primary);
 }
 
 .notif-item p {
@@ -227,11 +227,11 @@
 
 .notif-item small {
     font-size: 11px;
-    color: #506d89;
+    color: var(--color-muted);
 }
 
 .primary-button {
-    background-color: #0369a1;
+    background-color: var(--color-primary);
     color: #FFFFFF;
     text-decoration: none;
     padding: 11px 18px;
@@ -245,7 +245,7 @@
 }
 
 .primary-button:hover {
-    background-color: #0369A1;
+    background-color: var(--color-primary);
 }
 
 .avatar {
@@ -291,7 +291,7 @@
     height: 42px;
     border-radius: 10px;
     background-color: #E0F2FE;
-    color: #0369a1;
+    color: var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -305,13 +305,13 @@
 }
 
 .stat-card h2 {
-    color: #0369a1;
+    color: var(--color-primary);
     font-size: 34px;
     margin: 17px 0;
 }
 
 .stat-card span {
-    color: #506d89;
+    color: var(--color-muted);
     font-size: 14px;
 }
 
@@ -343,7 +343,7 @@
 }
 
 .cat-chip strong {
-    color: #0369a1;
+    color: var(--color-primary);
 }
 
 /* =====================================
@@ -373,7 +373,7 @@
 }
 
 .section-header p {
-    color: #506d89;
+    color: var(--color-muted);
     font-size: 14px;
     margin: 0;
 }
@@ -411,7 +411,7 @@
 
 .reset-filter-btn {
     background-color: #E0F2FE;
-    color: #0369A1;
+    color: var(--color-primary);
     border: 1px solid #BAE6FD;
     padding: 10px 14px;
     border-radius: 8px;
@@ -426,7 +426,7 @@
 
 .secondary-button {
     background-color: #E0F2FE;
-    color: #0369A1;
+    color: var(--color-primary);
     border: 1px solid #BAE6FD;
     padding: 12px 18px;
     border-radius: 8px;
@@ -486,7 +486,7 @@ td {
 }
 
 th {
-    color: #506d89;
+    color: var(--color-muted);
     font-size: 14px;
     font-weight: bold;
 }
@@ -497,7 +497,7 @@ td {
 }
 
 .id-cell {
-    color: #0369a1;
+    color: var(--color-primary);
     font-weight: bold;
     width: 50px;
 }
@@ -512,7 +512,7 @@ td {
 }
 
 .problem-title-link:hover {
-    color: #0369a1;
+    color: var(--color-primary);
     text-decoration: underline;
 }
 
@@ -530,7 +530,7 @@ td {
     margin-top: 5px;
     font-size: 11px;
     background-color: #E0F2FE;
-    color: #0369A1;
+    color: var(--color-primary);
     padding: 2px 8px;
     border-radius: 10px;
     font-weight: bold;
@@ -543,7 +543,7 @@ td {
 }
 
 .tech-unassigned {
-    color: #506d89;
+    color: var(--color-muted);
     font-style: italic;
     font-size: 13px;
 }
@@ -556,7 +556,7 @@ td {
 .detail-btn {
     display: inline-block;
     background-color: #E0F2FE;
-    color: #0369a1;
+    color: var(--color-primary);
     text-decoration: none;
     padding: 7px 12px;
     border-radius: 8px;
@@ -567,7 +567,7 @@ td {
 }
 
 .detail-btn:hover {
-    background-color: #0369a1;
+    background-color: var(--color-primary);
     color: #FFFFFF;
 }
 
@@ -591,7 +591,7 @@ tbody tr:hover {
 
 .high {
     background-color: #E0F2FE;
-    color: #0369A1;
+    color: var(--color-primary);
 }
 
 .medium {
@@ -601,7 +601,7 @@ tbody tr:hover {
 
 .low {
     background-color: #E0F2FE;
-    color: #0369A1;
+    color: var(--color-primary);
 }
 
 .pending {
@@ -679,14 +679,14 @@ tbody tr:hover {
 
 .role-badge {
     font-size: 12px;
-    color: #0369a1;
+    color: var(--color-primary);
     font-weight: bold;
 }
 
 .logout-button {
     width: 100%;
     background-color: #F0F7FF;
-    color: #0369A1;
+    color: var(--color-primary);
     border: 1px solid #BAE6FD;
     padding: 11px 14px;
     border-radius: 9px;

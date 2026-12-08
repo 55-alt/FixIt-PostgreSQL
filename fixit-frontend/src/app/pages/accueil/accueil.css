@@ -28,7 +28,7 @@
 }
 
 .logo {
-    color: #0369a1;
+    color: var(--color-primary);
     font-size: 32px;
     margin: 0;
     letter-spacing: -1px;
@@ -40,7 +40,7 @@
 
 .brand-tag {
     background-color: #E0F2FE;
-    color: #0369A1;
+    color: var(--color-primary);
     padding: 5px 12px;
     border-radius: 20px;
     font-size: 12px;
@@ -54,7 +54,7 @@
 }
 
 .btn-primary {
-    background-color: #0369a1;
+    background-color: var(--color-primary);
     color: #FFFFFF;
     text-decoration: none;
     padding: 11px 22px;
@@ -63,17 +63,17 @@
     font-weight: bold;
     transition: 0.25s;
     display: inline-block;
-    border: 1px solid #0369a1;
+    border: 1px solid var(--color-primary);
 }
 
 .btn-primary:hover {
-    background-color: #0369A1;
-    border-color: #0369A1;
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
 }
 
 .btn-outline {
     background-color: #FFFFFF;
-    color: #0369a1;
+    color: var(--color-primary);
     text-decoration: none;
     padding: 11px 20px;
     border-radius: 9px;
@@ -90,7 +90,7 @@
 
 .btn-secondary {
     background-color: #E0F2FE;
-    color: #0369A1;
+    color: var(--color-primary);
     text-decoration: none;
     padding: 11px 22px;
     border-radius: 9px;
@@ -127,7 +127,7 @@
 .hero-badge {
     display: inline-block;
     background-color: #E0F2FE;
-    color: #0369A1;
+    color: var(--color-primary);
     border: 1px solid #BAE6FD;
     padding: 7px 15px;
     border-radius: 20px;
@@ -220,7 +220,7 @@
 
 .status-progress {
     background-color: #E0F2FE;
-    color: #0369A1;
+    color: var(--color-primary);
 }
 
 .status-pending {
@@ -280,7 +280,7 @@
     height: 48px;
     border-radius: 12px;
     background-color: #E0F2FE;
-    color: #0369a1;
+    color: var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;

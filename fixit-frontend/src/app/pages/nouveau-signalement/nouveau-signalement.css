@@ -28,7 +28,7 @@
 
 .back-link {
     display: inline-block;
-    color: #0369a1;
+    color: var(--color-primary);
     text-decoration: none;
     font-size: 14px;
     font-weight: bold;
@@ -46,7 +46,7 @@
 }
 
 .page-header p {
-    color: #506d89;
+    color: var(--color-muted);
     font-size: 15px;
     margin: 0;
 }
@@ -73,7 +73,7 @@
 }
 
 .form-description {
-    color: #506d89;
+    color: var(--color-muted);
     font-size: 15px;
     margin-bottom: 25px;
 }
@@ -104,7 +104,7 @@
 }
 
 .error-message {
-    color: #0369A1;
+    color: var(--color-primary);
     font-size: 13px;
     margin-top: 6px;
 }
@@ -145,7 +145,7 @@
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: #0369a1;
+    border-color: var(--color-primary);
     box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.10);
 }
 
@@ -180,7 +180,7 @@
 
 .cancel-button {
     background-color: #FFFFFF;
-    color: #0369A1;
+    color: var(--color-primary);
     border: 1px solid #BAE6FD;
 }
 
@@ -189,13 +189,13 @@
 }
 
 .submit-button {
-    background-color: #0369a1;
+    background-color: var(--color-primary);
     color: #FFFFFF;
-    border: 1px solid #0369a1;
+    border: 1px solid var(--color-primary);
 }
 
 .submit-button:hover:not(:disabled) {
-    background-color: #0369A1;
+    background-color: var(--color-primary);
 }
 
 .submit-button:disabled {
