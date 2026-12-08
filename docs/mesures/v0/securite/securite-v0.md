@@ -28,7 +28,15 @@
 | Trivy (scanner de failles) | série 0.77, image identifiée par son empreinte `sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36` |
 | Semgrep (analyse du code) | 1.187.0, image identifiée par son empreinte `sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062` |
 
-*L'empreinte (`sha256:...`) désigne la version exacte de l'image Docker : sans elle, `:latest` peut changer et la mesure ne serait plus rejouable.*
+### Pourquoi Trivy et Semgrep passent par Docker
+
+Gitleaks, `dotnet` et `npm` sont lancés directement sur le poste. Trivy et Semgrep sont lancés dans une image Docker, pour trois raisons :
+
+- **Même version pour tout le monde.** L'empreinte `sha256` fixe la version exacte de l'outil. Sans elle, une mise à jour peut changer les résultats et la mesure ne serait plus rejouable.
+- **Pas d'installation sur le poste.** Trivy pourrait être installé directement, mais Docker évite que chaque membre de l'équipe installe et mette à jour l'outil. Semgrep, lui, s'installe mal sous Windows.
+- **Préparation de M9.** Le service `docker compose run analyse` doit rejouer les mesures sur un poste vierge : des outils déjà dans des images Docker s'y intègrent directement.
+
+Le seul prérequis est donc Docker Desktop démarré avant de lancer les commandes 6 et 7.
 
 Les commandes se lancent depuis la racine du dépôt `FixIt-PostgreSQL`.
 
