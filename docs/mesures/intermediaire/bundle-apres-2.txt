@@ -1,0 +1,31 @@
+
+> fixit-frontend@0.0.0 build
+> ng build
+
+[33mÔØ»[39m Building...
+[32mÔ£ö[39m Building...
+[1mInitial chunk files[22m  [2m | [22m[1mNames[22m              [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mchunk-EJC4ANEB.js[39m    [2m | [22m[2m-[22m                  [2m | [22m[36m259.01 kB[39m[2m | [22m               [36m71.11 kB[39m
+[32mpolyfills-5CFQRCPP.js[39m[2m | [22m[2mpolyfills[22m          [2m | [22m [36m34.59 kB[39m[2m | [22m               [36m11.33 kB[39m
+[32mchunk-37YT3XXV.js[39m    [2m | [22m[2m-[22m                  [2m | [22m  [36m1.98 kB[39m[2m | [22m              [36m692 bytes[39m
+[32mmain-PLYD36G7.js[39m     [2m | [22m[2mmain[22m               [2m | [22m  [36m1.93 kB[39m[2m | [22m              [36m835 bytes[39m
+[32mstyles-5INURTSO.css[39m  [2m | [22m[2mstyles[22m             [2m | [22m  [36m0 bytes[39m[2m | [22m                [36m0 bytes[39m
+
+[1m [22m                    [2m | [22m[1mInitial total[22m      [2m | [22m[1m297.51 kB[22m[2m | [22m               [1m83.97 kB[22m
+
+[1mLazy chunk files[22m     [2m | [22m[1mNames[22m              [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mchunk-LUBBQBMK.js[39m    [2m | [22m[2m-[22m                  [2m | [22m [36m37.38 kB[39m[2m | [22m                [36m8.02 kB[39m
+[32mchunk-R6FOEMQ3.js[39m    [2m | [22m[2mdashboard[22m          [2m | [22m [36m28.68 kB[39m[2m | [22m                [36m6.85 kB[39m
+[32mchunk-J44EQTW6.js[39m    [2m | [22m[2mdetail-signalement[22m [2m | [22m [36m28.49 kB[39m[2m | [22m                [36m6.87 kB[39m
+[32mchunk-A5GQAJ52.js[39m    [2m | [22m[2mutilisateurs[22m       [2m | [22m [36m18.25 kB[39m[2m | [22m                [36m4.90 kB[39m
+[32mchunk-M3YW5UQH.js[39m    [2m | [22m[2maccueil[22m            [2m | [22m  [36m9.45 kB[39m[2m | [22m                [36m2.71 kB[39m
+[32mchunk-VQPVIDFQ.js[39m    [2m | [22m[2mnouveau-signalement[22m[2m | [22m  [36m8.91 kB[39m[2m | [22m                [36m2.58 kB[39m
+[32mchunk-7FW2S5OG.js[39m    [2m | [22m[2mregister[22m           [2m | [22m  [36m7.26 kB[39m[2m | [22m                [36m2.34 kB[39m
+[32mchunk-WORV26D2.js[39m    [2m | [22m[2mlogin[22m              [2m | [22m  [36m6.94 kB[39m[2m | [22m                [36m2.28 kB[39m
+[32mchunk-TPNO2PKA.js[39m    [2m | [22m[2m-[22m                  [2m | [22m  [36m1.09 kB[39m[2m | [22m              [36m436 bytes[39m
+[32mchunk-JN73YHN3.js[39m    [2m | [22m[2m-[22m                  [2m | [22m[36m609 bytes[39m[2m | [22m              [36m609 bytes[39m
+
+Application bundle generation complete. [3.915 seconds] - 2026-12-08T09:07:38.203Z
+
+Output location: C:\Users\21693\FixIt-PostgreSQL\fixit-frontend\dist\fixit-frontend
+
