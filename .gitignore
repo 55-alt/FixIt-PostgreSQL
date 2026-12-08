@@ -35,3 +35,4 @@ yarn-error.log*
 Thumbs.db
 
 docs/mesures/*/brut/
+docs/mesures/test/
