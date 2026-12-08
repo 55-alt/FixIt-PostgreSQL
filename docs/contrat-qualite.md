@@ -115,11 +115,10 @@ Ces deux sous-caractéristiques supposent un journal d'audit, absent à l'état 
 
 | Sous-caractéristique | Mesure | Famille | Outil et commande | Valeur v0 | Seuil visé | Justification |
 |---|---|---|---|---|---|---|
-| Comportement temporel | Score Performance (profil mobile) | Application web | Script scripts/mesure-lighthouse (voir son README) ; médiane de 3 exécutions | 77 (dashboard, page la moins bonne ; 88 à 90 ailleurs) | ≥ 80 | Seuil « bon » de Lighthouse ; 74 % des répondants ne jugent pas FixIt rapide (action A2). |
+| Comportement temporel | Score Performance (profil mobile) | Application web | Script scripts/mesure-lighthouse (voir son README) ; médiane de 3 exécutions | 77 (dashboard, 1ʳᵉ mesure) ; 84 à la re-mesure ; seuil ≥ 80 inchangé | ≥ 80 | Seuil « bon » de Lighthouse ; 74 % des répondants ne jugent pas FixIt rapide (action A2). |
 | Comportement temporel | Largest Contentful Paint (LCP) | Application web | Lighthouse (même commande) | 2,0 s (détail ; 0,8 s ailleurs) | ≤ 2,5 s | Seuil « bon » de Google, cohérent avec la tolérance médiane de 3 s du questionnaire. |
-| Comportement temporel | Total Blocking Time (TBT) | Application web | Lighthouse (même commande) | 1 076 ms (dashboard ; 399 à 842 ms ailleurs) | ≤ 600 ms (ambition : ≤ 200 ms) | Seuil recalibré après la mesure de l'état zéro : 200 ms est le seuil "bon" de Lighthouse, mais la mesure part de 1 076 ms ; viser −45 % est réaliste et vérifiable. À resserrer si la première optimisation le permet. |
-| Utilisation des ressources | Taille du bundle Angular de production | Application web | `npm run build` (taille des fichiers générés) | 440,53 kB (108,19 kB transférés), voir bundle-v0.txt | ≤ 440,53 kB | Les gains de performance ne doivent pas venir d'un frontend plus lourd. |
-| Comportement temporel (option) | Temps de réponse de l'API, p95 sous 10 utilisateurs virtuels | Exécution | k6 (bonus, seulement si le socle est terminé) | à mesurer | ≤ 500 ms | Complète Lighthouse, qui ne mesure pas l'API sous charge. |
+| Comportement temporel | Total Blocking Time (TBT) | Application web | Lighthouse (même commande) | 1 076 ms (1ʳᵉ mesure) ; 650 ms à la re-mesure (dashboard) | ≤ 400 ms (ambition : ≤ 200 ms) | Seuil « bon » de Lighthouse : 200 ms. Recalibré après la mesure de contrôle : le même code donne 650 ms et non 1 076 ms ; 400 ms représente −40 % |
+| Utilisation des ressources | Taille du bundle Angular de production | Application web | `npm run build` (taille des fichiers générés) | 440,53 kB (108,19 kB transférés), voir bundle-v0.txt | ≤ 445 kB (+1 %) | Les gains de performance ne doivent pas venir d'un frontend plus lourd. Tolérance de 1 % : le balisage d'accessibilité ajoute 0,22 kB |
 
 **Mesures web complémentaires (famille « Applications web »), liées à la Satisfaction :**
 
@@ -393,3 +392,4 @@ git ls-files FixIt.API/appsettings.json
 | 06/12/2026 | Takoua | Ajout des sections Efficacité de performance (3.4) et Satisfaction (4.3), seuil Lighthouse du Quality Gate (6) et annexe C, audit DevOps (déploiement et workflow Git) | Phase Define (D4, D5, D6) |
 | 06/12/2026 | Youssef | Ajout de la qualité à l'utilisation, Liberté vis-à-vis du risque (4.4), et de l'annexe D, audit DevOps (conteneurisation, gestion des secrets) | Phase Define (D5, D6) |
 | 07/12/2026 | Nour | Complétion des valeurs réelles `v0` de Maintenabilité (3.2) issues de l'analyse SonarCloud sur `v0-baseline` (`docs/mesures/v0/sonarqube-iso5055-v0.md`) | Phase Measure (M3) |
+| 07/12/2026 | Takoua | Recalibrage des cibles de performance (section 3.4) : TBT ≤ 400 ms (ambition 200 ms), bundle ≤ 445 kB (+1 %), valeurs v0 de performance données en deux mesures | Mesure de contrôle de l'état zéro (docs/mesures/intermediaire) : le même code donne 650 ms de TBT et non 1 076 ms |
