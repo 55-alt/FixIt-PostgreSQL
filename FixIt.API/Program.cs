@@ -84,4 +84,4 @@ app.UseAuthorization();
 app.MapControllers();
 
 // 13. Démarrage du Backend
-app.Run();
+await app.RunAsync();

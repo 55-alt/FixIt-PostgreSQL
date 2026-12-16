@@ -101,23 +101,23 @@
             <form [formGroup]="nouveauCompteForm" (ngSubmit)="creerCompte()" class="admin-create-form">
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>Nom complet *</label>
-                        <input type="text" formControlName="nomComplet" placeholder="Ex : Yassine Trabelsi">
+                        <label for="user-nom-complet">Nom complet *</label>
+                        <input id="user-nom-complet" type="text" formControlName="nomComplet" placeholder="Ex : Yassine Trabelsi">
                     </div>
 
                     <div class="form-group">
-                        <label>Adresse email *</label>
-                        <input type="email" formControlName="email" placeholder="Ex : yassine.tech@fixit.com">
+                        <label for="user-email">Adresse email *</label>
+                        <input id="user-email" type="email" formControlName="email" placeholder="Ex : yassine.tech@fixit.com">
                     </div>
 
                     <div class="form-group">
-                        <label>Mot de passe initial *</label>
-                        <input type="password" formControlName="motDePasse" placeholder="Minimum 6 caractères">
+                        <label for="user-mot-de-passe">Mot de passe initial *</label>
+                        <input id="user-mot-de-passe" type="password" formControlName="motDePasse" placeholder="Minimum 6 caractères">
                     </div>
 
                     <div class="form-group">
-                        <label>Rôle *</label>
-                        <select formControlName="role">
+                        <label for="user-role">Rôle *</label>
+                        <select id="user-role" formControlName="role">
                             <option value="Technician">Technicien</option>
                             <option value="User">Utilisateur / Demandeur</option>
                             <option value="Admin">Administrateur</option>
@@ -125,8 +125,8 @@
                     </div>
 
                     <div class="form-group full-col">
-                        <label>Fonction / Département / Spécialité</label>
-                        <input type="text" formControlName="specialite"
+                        <label for="user-specialite">Fonction / Département / Spécialité</label>
+                        <input id="user-specialite" type="text" formControlName="specialite"
                             placeholder="Ex : Étudiante Génie Logiciel, Service Comptabilité, Réseau & Cybersécurité...">
                     </div>
                 </div>
