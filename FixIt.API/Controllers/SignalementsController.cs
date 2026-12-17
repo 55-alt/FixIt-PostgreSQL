@@ -42,82 +42,91 @@ public class SignalementsController : ControllerBase
 
     // GET : api/Signalements?search=...&recherche=...&categorie=...&priorite=...&statut=...&date=...
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Signalement>>> GetSignalements(
-        [FromQuery] string? search = null,
-        [FromQuery] string? recherche = null,
-        [FromQuery] string? categorie = null,
-        [FromQuery] string? priorite = null,
-        [FromQuery] string? statut = null,
-        [FromQuery] string? date = null,
-        [FromQuery] bool mesSignalementsSeulement = false)
+    [HttpGet]
+public async Task<ActionResult<IEnumerable<Signalement>>> GetSignalements(
+    [FromQuery] string? search = null,
+    [FromQuery] string? recherche = null,
+    [FromQuery] string? categorie = null,
+    [FromQuery] string? priorite = null,
+    [FromQuery] string? statut = null,
+    [FromQuery] string? date = null,
+    [FromQuery] bool mesSignalementsSeulement = false)
+{
+    var (userId, role, _) = GetInfosUtilisateurConnecte();
+
+    var query = _context.Signalements
+        .Include(s => s.Createur)
+        .Include(s => s.Technicien)
+        .Include(s => s.Commentaires)
+        .AsQueryable();
+
+    query = AppliquerFiltreRole(query, userId, role, mesSignalementsSeulement);
+    query = AppliquerFiltresRecherche(query, search, recherche, categorie, priorite, statut, date);
+
+    return await query
+        .OrderByDescending(s => s.DateCreation)
+        .ToListAsync();
+}
+
+private static IQueryable<Signalement> AppliquerFiltreRole(
+    IQueryable<Signalement> query, int? userId, string role, bool mesSignalementsSeulement)
+{
+    if (!userId.HasValue)
+        return query;
+
+    if (role == "User" || mesSignalementsSeulement)
+        return query.Where(s => s.CreateurId == userId.Value);
+
+    if (role == "Technician")
+        return query.Where(s => s.TechnicienId == userId.Value);
+
+    return query;
+}
+
+private static IQueryable<Signalement> AppliquerFiltresRecherche(
+    IQueryable<Signalement> query,
+    string? search, string? recherche,
+    string? categorie, string? priorite, string? statut, string? date)
+{
+    string? termeRecherche = !string.IsNullOrWhiteSpace(search) ? search : recherche;
+    if (!string.IsNullOrWhiteSpace(termeRecherche))
     {
-        var (userId, role, _) = GetInfosUtilisateurConnecte();
-
-        var query = _context.Signalements
-            .Include(s => s.Createur)
-            .Include(s => s.Technicien)
-            .Include(s => s.Commentaires)
-            .AsQueryable();
-
-        // Filtrage automatique par rôle :
-        // - Un Demandeur ("User") ne voit que ses propres signalements
-        // - Un Technicien ("Technician") ne voit QUE les signalements qui lui sont attribués
-        // - Un Admin voit tous les signalements
-        if (userId.HasValue)
-        {
-            if (role == "User" || mesSignalementsSeulement)
-            {
-                query = query.Where(s => s.CreateurId == userId.Value);
-            }
-            else if (role == "Technician")
-            {
-                query = query.Where(s => s.TechnicienId == userId.Value);
-            }
-        }
-
-        // Recherche par titre ou description
-        string? termeRecherche = !string.IsNullOrWhiteSpace(search) ? search : recherche;
-        if (!string.IsNullOrWhiteSpace(termeRecherche))
-        {
-            string terme = termeRecherche.Trim().ToLower();
-            query = query.Where(s =>
-                s.Titre.ToLower().Contains(terme) ||
-                s.Description.ToLower().Contains(terme));
-        }
-
-        // Filtre par catégorie
-        if (!string.IsNullOrWhiteSpace(categorie))
-        {
-            string cat = categorie.Trim().ToLower();
-            query = query.Where(s => s.Categorie.ToLower() == cat);
-        }
-
-        // Filtre par priorité
-        if (!string.IsNullOrWhiteSpace(priorite))
-        {
-            string prio = priorite.Trim().ToLower();
-            query = query.Where(s => s.Priorite.ToLower() == prio);
-        }
-
-        // Filtre par statut
-        if (!string.IsNullOrWhiteSpace(statut))
-        {
-            string st = statut.Trim().ToLower();
-            query = query.Where(s => s.Statut.ToLower() == st);
-        }
-
-        // Filtre par date (format YYYY-MM-DD)
-        if (!string.IsNullOrWhiteSpace(date) && DateTime.TryParse(date, out DateTime dateFiltre))
-        {
-            var debutJour = dateFiltre.Date;
-            var finJour = debutJour.AddDays(1);
-            query = query.Where(s => s.DateCreation >= debutJour && s.DateCreation < finJour);
-        }
-
-        return await query
-            .OrderByDescending(s => s.DateCreation)
-            .ToListAsync();
+        string terme = termeRecherche.Trim().ToLower();
+        query = query.Where(s =>
+            s.Titre.ToLower().Contains(terme) ||
+            s.Description.ToLower().Contains(terme));
     }
+
+    if (!string.IsNullOrWhiteSpace(categorie))
+    {
+        string cat = NormaliserCategorie(categorie).ToLowerInvariant();
+        query = query.Where(s => s.Categorie.ToLower() == cat);
+    }
+
+    if (!string.IsNullOrWhiteSpace(priorite))
+    {
+        string prio = priorite.Trim().ToLower();
+        query = query.Where(s => s.Priorite.ToLower() == prio);
+    }
+
+    if (!string.IsNullOrWhiteSpace(statut))
+    {
+        string st = statut.Trim().ToLower();
+        query = query.Where(s => s.Statut.ToLower() == st);
+    }
+
+    return AppliquerFiltreDate(query, date);
+}
+
+private static IQueryable<Signalement> AppliquerFiltreDate(IQueryable<Signalement> query, string? date)
+{
+    if (string.IsNullOrWhiteSpace(date) || !DateTime.TryParse(date, out DateTime dateFiltre))
+        return query;
+
+    var debutJour = dateFiltre.Date;
+    var finJour = debutJour.AddDays(1);
+    return query.Where(s => s.DateCreation >= debutJour && s.DateCreation < finJour);
+}
 
     // GET : api/Signalements/stats (Statistiques réelles adaptées au rôle)
     [HttpGet("stats")]
@@ -337,97 +346,103 @@ public class SignalementsController : ControllerBase
     }
 
     // PUT : api/Signalements/5/statut (Faire évoluer le statut + commentaire de résolution)
+    // PUT : api/Signalements/5/statut (Faire évoluer le statut + commentaire de résolution)
     [Authorize]
     [HttpPut("{id}/statut")]
-    public async Task<ActionResult<Signalement>> ChangerStatut(int id, SignalementStatutDto dto)
+    
+public async Task<ActionResult<Signalement>> ChangerStatut(int id, SignalementStatutDto dto)
+{
+    var signalement = await _context.Signalements
+        .Include(s => s.Createur)
+        .Include(s => s.Technicien)
+        .FirstOrDefaultAsync(s => s.Id == id);
+
+    if (signalement == null)
+        return NotFound(new { message = $"Le signalement #{id} est introuvable." });
+
+    var (userId, role, nomActeur) = GetInfosUtilisateurConnecte();
+
+    var statutNormalise = ValiderStatut(dto.Statut);
+    if (statutNormalise == null)
+        return BadRequest(new { message = $"Le statut « {dto.Statut} » n'est pas valide." });
+
+    var erreur = VerifierDroitsEtAffecterStatut(signalement, userId, role, ref statutNormalise);
+    if (erreur != null)
+        return erreur;
+
+    string ancienStatut = signalement.Statut;
+    signalement.Statut = statutNormalise;
+    signalement.DateMiseAJour = DateTime.Now;
+
+    AjouterCommentaireEtNotification(signalement, userId, nomActeur, ancienStatut, statutNormalise, dto.CommentaireResolution);
+
+    await _context.SaveChangesAsync();
+    return await GetSignalement(id);
+}
+
+private static string? ValiderStatut(string statut)
+{
+    return StatutsValides.FirstOrDefault(
+        s => s.Equals(statut.Trim(), StringComparison.OrdinalIgnoreCase));
+}
+
+private ActionResult? VerifierDroitsEtAffecterStatut(
+    Signalement signalement, int? userId, string role, ref string statutNormalise)
+{
+    if (role == "User")
     {
-        var signalement = await _context.Signalements
-            .Include(s => s.Createur)
-            .Include(s => s.Technicien)
-            .FirstOrDefaultAsync(s => s.Id == id);
+        if (signalement.CreateurId != userId)
+            return StatusCode(403, new { message = "Vous ne pouvez ajouter une note que sur vos propres signalements." });
 
-        if (signalement == null)
+        statutNormalise = signalement.Statut;
+    }
+
+    if (role == "Technician")
+    {
+        if (signalement.TechnicienId == null && userId.HasValue)
+            signalement.TechnicienId = userId.Value;
+        else if (signalement.TechnicienId != userId)
+            return StatusCode(403, new { message = "Ce signalement est attribué à un autre technicien." });
+    }
+
+    return null;
+}
+
+private void AjouterCommentaireEtNotification(
+    Signalement signalement, int? userId, string nomActeur,
+    string ancienStatut, string statutNormalise, string? commentaireResolution)
+{
+    if (!string.IsNullOrWhiteSpace(commentaireResolution))
+    {
+        signalement.CommentaireResolution = commentaireResolution.Trim();
+
+        if (userId.HasValue)
         {
-            return NotFound(new { message = $"Le signalement #{id} est introuvable." });
-        }
-
-        var (userId, role, nomActeur) = GetInfosUtilisateurConnecte();
-
-        // Vérifier que le statut demandé fait partie des statuts officiels
-        string? statutNormalise = StatutsValides.FirstOrDefault(
-            s => s.Equals(dto.Statut.Trim(), StringComparison.OrdinalIgnoreCase));
-
-        if (statutNormalise == null)
-        {
-            return BadRequest(new { message = $"Le statut « {dto.Statut} » n'est pas valide." });
-        }
-
-        // Contrôle des droits selon le rôle :
-        if (role == "User")
-        {
-            if (signalement.CreateurId != userId)
+            _context.Commentaires.Add(new Commentaire
             {
-                return StatusCode(403, new { message = "Vous ne pouvez ajouter une note que sur vos propres signalements." });
-            }
-            // Le demandeur peut enregistrer ou compléter la note technique, sans modifier le statut de traitement
-            statutNormalise = signalement.Statut;
-        }
-
-        if (role == "Technician")
-        {
-            // Un technicien ne peut pas rejeter définitivement un ticket s'il ne lui appartient pas,
-            // mais s'il prend en charge un ticket non affecté, il devient automatiquement le technicien affecté
-            if (signalement.TechnicienId == null && userId.HasValue)
-            {
-                signalement.TechnicienId = userId.Value;
-            }
-            else if (signalement.TechnicienId != userId)
-            {
-                return StatusCode(403, new { message = "Ce signalement est attribué à un autre technicien." });
-            }
-        }
-
-        string ancienStatut = signalement.Statut;
-        signalement.Statut = statutNormalise;
-        signalement.DateMiseAJour = DateTime.Now;
-
-        if (!string.IsNullOrWhiteSpace(dto.CommentaireResolution))
-        {
-            signalement.CommentaireResolution = dto.CommentaireResolution.Trim();
-
-            // Ajouter également une trace dans les commentaires du ticket
-            if (userId.HasValue)
-            {
-                _context.Commentaires.Add(new Commentaire
-                {
-                    SignalementId = signalement.Id,
-                    AuteurId = userId.Value,
-                    Contenu = $"[Statut → {statutNormalise}] {dto.CommentaireResolution.Trim()}",
-                    DateCreation = DateTime.Now
-                });
-            }
-        }
-
-        // Création automatique d'une notification pour le demandeur
-        if (signalement.CreateurId.HasValue && signalement.CreateurId != userId)
-        {
-            string typeNotif = (statutNormalise == "Résolu" || statutNormalise == "Fermé") ? "Resolution" : "Statut";
-            _context.Notifications.Add(new Notification
-            {
-                UtilisateurId = signalement.CreateurId.Value,
                 SignalementId = signalement.Id,
-                Message = $"Le statut de votre signalement « {signalement.Titre} » est passé de « {ancienStatut} » à « {statutNormalise} » (par {nomActeur}).",
-                Type = typeNotif,
+                AuteurId = userId.Value,
+                Contenu = $"[Statut → {statutNormalise}] {commentaireResolution.Trim()}",
                 DateCreation = DateTime.Now
             });
         }
-
-        await _context.SaveChangesAsync();
-
-        return await GetSignalement(id);
     }
 
-    // PUT : api/Signalements/5/affecter (et alias /assign - Affecter un technicien par l'Admin ou prise en charge par un Technicien)
+    if (signalement.CreateurId.HasValue && signalement.CreateurId != userId)
+    {
+        string typeNotif = (statutNormalise == "Résolu" || statutNormalise == "Fermé") ? "Resolution" : "Statut";
+        _context.Notifications.Add(new Notification
+        {
+            UtilisateurId = signalement.CreateurId.Value,
+            SignalementId = signalement.Id,
+            Message = $"Le statut de votre signalement « {signalement.Titre} » est passé de « {ancienStatut} » à « {statutNormalise} » (par {nomActeur}).",
+            Type = typeNotif,
+            DateCreation = DateTime.Now
+        });
+    }
+}
+
+        // PUT : api/Signalements/5/affecter (et alias /assign - Affecter un technicien par l'Admin ou prise en charge par un Technicien)
     [Authorize(Roles = "Admin,Technician")]
     [HttpPut("{id}/affecter")]
     [HttpPut("{id}/assign")]
@@ -439,101 +454,92 @@ public class SignalementsController : ControllerBase
             .FirstOrDefaultAsync(s => s.Id == id);
 
         if (signalement == null)
-        {
             return NotFound(new { message = $"Le signalement #{id} est introuvable." });
-        }
 
         var (userId, role, _) = GetInfosUtilisateurConnecte();
 
-        // Un technicien ne peut s'affecter un ticket qu'à lui-même
         if (role == "Technician" && dto.TechnicienId != userId)
-        {
             return StatusCode(403, new { message = "Un technicien ne peut attribuer un signalement qu'à lui-même." });
-        }
 
         if (!string.IsNullOrWhiteSpace(dto.Priorite))
-        {
             signalement.Priorite = NormaliserPriorite(dto.Priorite);
-        }
 
         if (dto.TechnicienId.HasValue)
         {
-            var technicien = await _context.Utilisateurs
-                .FirstOrDefaultAsync(u => u.Id == dto.TechnicienId.Value && (u.Role == "Technician" || u.Role == "Admin"));
-
+            var technicien = await TrouverTechnicienValide(dto.TechnicienId.Value);
             if (technicien == null)
-            {
                 return BadRequest(new { message = "Le technicien sélectionné est introuvable." });
-            }
 
-            signalement.TechnicienId = technicien.Id;
-            signalement.DateMiseAJour = DateTime.Now;
-
-            // Si le ticket était "En attente", le passer automatiquement "En cours" lors de l'affectation
-            if (signalement.Statut == "En attente")
-            {
-                signalement.Statut = "En cours";
-            }
-
-            // Notification pour le technicien affecté (si affecté par l'Admin)
-            if (technicien.Id != userId)
-            {
-                _context.Notifications.Add(new Notification
-                {
-                    UtilisateurId = technicien.Id,
-                    SignalementId = signalement.Id,
-                    Message = $"Le signalement #{signalement.Id} (« {signalement.Titre} ») vous a été affecté par l'administrateur.",
-                    Type = "Affectation",
-                    DateCreation = DateTime.Now
-                });
-            }
-
-            // Notification pour le demandeur
-            if (signalement.CreateurId.HasValue && signalement.CreateurId != userId)
-            {
-                _context.Notifications.Add(new Notification
-                {
-                    UtilisateurId = signalement.CreateurId.Value,
-                    SignalementId = signalement.Id,
-                    Message = $"Votre signalement « {signalement.Titre} » a été pris en charge par le technicien {technicien.NomComplet}.",
-                    Type = "Affectation",
-                    DateCreation = DateTime.Now
-                });
-            }
+            AppliquerAffectation(signalement, technicien);
+            NotifierAffectation(signalement, technicien, userId);
         }
         else
         {
-            // Désaffectation par l'Admin
             signalement.TechnicienId = null;
             signalement.DateMiseAJour = DateTime.Now;
         }
 
         await _context.SaveChangesAsync();
-
         return await GetSignalement(id);
     }
 
-    // POST : api/Signalements/5/commentaires (Ajouter un commentaire de suivi)
+    private async Task<Utilisateur?> TrouverTechnicienValide(int technicienId)
+    {
+        return await _context.Utilisateurs
+            .FirstOrDefaultAsync(u => u.Id == technicienId && (u.Role == "Technician" || u.Role == "Admin"));
+    }
+
+    private static void AppliquerAffectation(Signalement signalement, Utilisateur technicien)
+    {
+        signalement.TechnicienId = technicien.Id;
+        signalement.DateMiseAJour = DateTime.Now;
+
+        if (signalement.Statut == "En attente")
+            signalement.Statut = "En cours";
+    }
+
+    private void NotifierAffectation(Signalement signalement, Utilisateur technicien, int? userId)
+    {
+        if (technicien.Id != userId)
+        {
+            _context.Notifications.Add(new Notification
+            {
+                UtilisateurId = technicien.Id,
+                SignalementId = signalement.Id,
+                Message = $"Le signalement #{signalement.Id} (« {signalement.Titre} ») vous a été affecté par l'administrateur.",
+                Type = "Affectation",
+                DateCreation = DateTime.Now
+            });
+        }
+
+        if (signalement.CreateurId.HasValue && signalement.CreateurId != userId)
+        {
+            _context.Notifications.Add(new Notification
+            {
+                UtilisateurId = signalement.CreateurId.Value,
+                SignalementId = signalement.Id,
+                Message = $"Votre signalement « {signalement.Titre} » a été pris en charge par le technicien {technicien.NomComplet}.",
+                Type = "Affectation",
+                DateCreation = DateTime.Now
+            });
+        }
+    }
+
+        // POST : api/Signalements/5/commentaires (Ajouter un commentaire de suivi)
     [Authorize]
     [HttpPost("{id}/commentaires")]
     public async Task<ActionResult<Commentaire>> AjouterCommentaire(int id, CommentaireCreateDto dto)
     {
         var signalement = await _context.Signalements.FindAsync(id);
         if (signalement == null)
-        {
             return NotFound(new { message = $"Le signalement #{id} est introuvable." });
-        }
 
         var (userId, role, nomAuteur) = GetInfosUtilisateurConnecte();
         if (!userId.HasValue)
-        {
             return Unauthorized(new { message = "Utilisateur non authentifié." });
-        }
 
         if (role == "User" && signalement.CreateurId != userId.Value)
-        {
             return StatusCode(403, new { message = "Vous ne pouvez commenter que vos propres signalements." });
-        }
 
         var commentaire = new Commentaire
         {
@@ -543,16 +549,30 @@ public class SignalementsController : ControllerBase
             DateCreation = DateTime.Now
         };
 
-        // Si le signalement était "En attente d'information" et que le demandeur répond, le repasser "En cours"
-        if (role == "User" && signalement.Statut == "En attente d'information")
-        {
-            signalement.Statut = "En cours";
-        }
+        ReactiverSiAttenteInformation(signalement, role);
 
         signalement.DateMiseAJour = DateTime.Now;
         _context.Commentaires.Add(commentaire);
 
-        // Notifier l'autre partie (le demandeur si c'est le technicien/admin qui écrit, ou le technicien si c'est le demandeur)
+        NotifierNouveauCommentaire(signalement, userId.Value, role, nomAuteur);
+
+        await _context.SaveChangesAsync();
+
+        var commentaireComplet = await _context.Commentaires
+            .Include(c => c.Auteur)
+            .FirstAsync(c => c.Id == commentaire.Id);
+
+        return Ok(commentaireComplet);
+    }
+
+    private static void ReactiverSiAttenteInformation(Signalement signalement, string role)
+    {
+        if (role == "User" && signalement.Statut == "En attente d'information")
+            signalement.Statut = "En cours";
+    }
+
+    private void NotifierNouveauCommentaire(Signalement signalement, int userId, string role, string nomAuteur)
+    {
         if (role == "User" && signalement.TechnicienId.HasValue)
         {
             _context.Notifications.Add(new Notification
@@ -564,7 +584,7 @@ public class SignalementsController : ControllerBase
                 DateCreation = DateTime.Now
             });
         }
-        else if (role != "User" && signalement.CreateurId.HasValue && signalement.CreateurId.Value != userId.Value)
+        else if (role != "User" && signalement.CreateurId.HasValue && signalement.CreateurId.Value != userId)
         {
             _context.Notifications.Add(new Notification
             {
@@ -575,16 +595,8 @@ public class SignalementsController : ControllerBase
                 DateCreation = DateTime.Now
             });
         }
-
-        await _context.SaveChangesAsync();
-
-        var commentaireComplet = await _context.Commentaires
-            .Include(c => c.Auteur)
-            .FirstAsync(c => c.Id == commentaire.Id);
-
-        return Ok(commentaireComplet);
     }
-
+    
     // DELETE : api/Signalements/5 (Supprimer ou annuler un signalement)
     [Authorize]
     [HttpDelete("{id}")]
