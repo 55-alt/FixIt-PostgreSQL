@@ -26,7 +26,7 @@
 }
 
 .logo {
-    color: var(--color-primary);
+    color: #0284C7;
     font-size: 36px;
     margin: 0 0 12px;
     letter-spacing: -1px;
@@ -83,19 +83,19 @@
 }
 
 .form-group input:focus {
-    border-color: var(--color-primary);
+    border-color: #0284C7;
     box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
 }
 
 .error-message {
-    color: var(--color-primary);
+    color: #0369A1;
     font-size: 12px;
     margin-top: 6px;
 }
 
 .submit-button {
     width: 100%;
-    background-color: var(--color-primary);
+    background-color: #0284C7;
     color: #FFFFFF;
     border: none;
     padding: 14px;
@@ -108,7 +108,7 @@
 }
 
 .submit-button:hover:not(:disabled) {
-    background-color: var(--color-primary);
+    background-color: #0369A1;
 }
 
 .submit-button:disabled {
@@ -124,7 +124,7 @@
 }
 
 .auth-footer a {
-    color: var(--color-primary);
+    color: #0284C7;
     font-weight: bold;
     text-decoration: none;
 }
@@ -142,7 +142,7 @@
 
 .back-home-link {
     display: inline-block;
-    color: var(--color-primary);
+    color: #0284C7;
     text-decoration: none;
     font-size: 13px;
     font-weight: bold;
