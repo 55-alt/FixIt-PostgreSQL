@@ -147,14 +147,14 @@
 
                     <form [formGroup]="editionForm" (ngSubmit)="enregistrerModifications()" class="edit-form">
                         <div class="form-group">
-                            <label>Titre du problème *</label>
-                            <input type="text" formControlName="titre">
+                            <label for="edit-titre">Titre du problème *</label>
+                            <input id="edit-titre" type="text" formControlName="titre">
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label>Catégorie *</label>
-                                <select formControlName="categorie">
+                                <label for="edit-categorie">Catégorie *</label>
+                                <select id="edit-categorie" formControlName="categorie">
                                     <option value="Matériel">Matériel</option>
                                     <option value="Réseau">Réseau</option>
                                     <option value="Logiciel">Logiciel</option>
@@ -163,8 +163,8 @@
                             </div>
 
                             <div class="form-group">
-                                <label>Priorité *</label>
-                                <select formControlName="priorite">
+                                <label for="edit-priorite">Priorité *</label>
+                                <select id="edit-priorite" formControlName="priorite">
                                     <option value="Basse">Basse</option>
                                     <option value="Moyenne">Moyenne</option>
                                     <option value="Haute">Haute</option>
@@ -174,8 +174,8 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Description *</label>
-                            <textarea rows="4" formControlName="description"></textarea>
+                            <label for="edit-description">Description *</label>
+                            <textarea id="edit-description" rows="4" formControlName="description"></textarea>
                         </div>
 
                         <div class="owner-actions">
@@ -244,8 +244,8 @@
                     <p class="subtitle">Attribuez ce problème au technicien compétent.</p>
 
                     <div class="form-group">
-                        <label>Technicien responsable</label>
-                        <select [(ngModel)]="technicienSelectionneId">
+                        <label for="assign-technicien">Technicien responsable</label>
+                        <select id="assign-technicien" [(ngModel)]="technicienSelectionneId">
                             <option [ngValue]="null">-- Non attribué --</option>
                             @for (t of techniciens; track t.id) {
                             <option [ngValue]="t.id">
@@ -297,8 +297,8 @@
 
                     @if (peutGererTicket()) {
                     <div class="form-group">
-                        <label>Statut du signalement</label>
-                        <select [(ngModel)]="statutSelectionne">
+                        <label for="detail-statut">Statut du signalement</label>
+                        <select id="detail-statut" [(ngModel)]="statutSelectionne">
                             <option value="En attente">En attente</option>
                             <option value="En cours">En cours</option>
                             <option value="En attente d'information">En attente d'information</option>
@@ -312,8 +312,8 @@
                     }
 
                     <div class="form-group">
-                        <label>Note de résolution / Observation technique</label>
-                        <textarea rows="4" [(ngModel)]="noteResolution"
+                        <label for="detail-note-resolution">Note de résolution / Observation technique</label>
+                        <textarea id="detail-note-resolution" rows="4" [(ngModel)]="noteResolution"
                             placeholder="Expliquez l'intervention réalisée, le diagnostic ou une observation technique..."></textarea>
                     </div>
 

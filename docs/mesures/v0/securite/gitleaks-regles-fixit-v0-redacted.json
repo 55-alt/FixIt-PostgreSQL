@@ -1,0 +1,74 @@
+﻿[
+    {
+        "RuleID":  "fixit-mot-de-passe-chaine-connexion",
+        "Description":  "Mot de passe Ã©crit dans une chaÃ®ne de connexion",
+        "StartLine":  3,
+        "EndLine":  3,
+        "StartColumn":  89,
+        "EndColumn":  105,
+        "File":  "FixIt.API/appsettings.json",
+        "Commit":  "91a97254522fe8f7e2303f76f3afbe5776230772",
+        "Entropy":  3.3815806,
+        "Fingerprint":  "91a97254522fe8f7e2303f76f3afbe5776230772:FixIt.API/appsettings.json:fixit-mot-de-passe-chaine-connexion:3"
+    },
+    {
+        "RuleID":  "fixit-mot-de-passe-chaine-connexion",
+        "Description":  "Mot de passe Ã©crit dans une chaÃ®ne de connexion",
+        "StartLine":  13,
+        "EndLine":  13,
+        "StartColumn":  71,
+        "EndColumn":  87,
+        "File":  "FixIt.API/Program.cs",
+        "Commit":  "1f4654ed4a3d3916e5591d717ff38559fb0e6f47",
+        "Entropy":  3.3815806,
+        "Fingerprint":  "1f4654ed4a3d3916e5591d717ff38559fb0e6f47:FixIt.API/Program.cs:fixit-mot-de-passe-chaine-connexion:13"
+    },
+    {
+        "RuleID":  "fixit-secret-de-secours-en-dur",
+        "Description":  "Secret de secours Ã©crit en dur aprÃ¨s l\u0027opÃ©rateur ??",
+        "StartLine":  13,
+        "EndLine":  13,
+        "StartColumn":  6,
+        "EndColumn":  88,
+        "File":  "FixIt.API/Program.cs",
+        "Commit":  "1f4654ed4a3d3916e5591d717ff38559fb0e6f47",
+        "Entropy":  4.581534,
+        "Fingerprint":  "1f4654ed4a3d3916e5591d717ff38559fb0e6f47:FixIt.API/Program.cs:fixit-secret-de-secours-en-dur:13"
+    },
+    {
+        "RuleID":  "fixit-mot-de-passe-chaine-connexion",
+        "Description":  "Mot de passe Ã©crit dans une chaÃ®ne de connexion",
+        "StartLine":  113,
+        "EndLine":  113,
+        "StartColumn":  87,
+        "EndColumn":  103,
+        "File":  "README.md",
+        "Commit":  "5dc9d6709deef9897ea7b72947ea1385a972833b",
+        "Entropy":  3.3815806,
+        "Fingerprint":  "5dc9d6709deef9897ea7b72947ea1385a972833b:README.md:fixit-mot-de-passe-chaine-connexion:113"
+    },
+    {
+        "RuleID":  "fixit-secret-de-secours-en-dur",
+        "Description":  "Secret de secours Ã©crit en dur aprÃ¨s l\u0027opÃ©rateur ??",
+        "StartLine":  20,
+        "EndLine":  20,
+        "StartColumn":  14,
+        "EndColumn":  96,
+        "File":  "FixIt.API/Services/AuthService.cs",
+        "Commit":  "1d7ec7a95ef611b73a49e8f41bccbd878cd0fc13",
+        "Entropy":  4.7666063,
+        "Fingerprint":  "1d7ec7a95ef611b73a49e8f41bccbd878cd0fc13:FixIt.API/Services/AuthService.cs:fixit-secret-de-secours-en-dur:20"
+    },
+    {
+        "RuleID":  "fixit-mot-de-passe-chaine-connexion",
+        "Description":  "Mot de passe Ã©crit dans une chaÃ®ne de connexion",
+        "StartLine":  477,
+        "EndLine":  477,
+        "StartColumn":  141,
+        "EndColumn":  159,
+        "File":  "JOURNAL_DEVELOPPEMENT.md",
+        "Commit":  "5dc9d6709deef9897ea7b72947ea1385a972833b",
+        "Entropy":  3.6163485,
+        "Fingerprint":  "5dc9d6709deef9897ea7b72947ea1385a972833b:JOURNAL_DEVELOPPEMENT.md:fixit-mot-de-passe-chaine-connexion:477"
+    }
+]

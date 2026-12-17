@@ -1,53 +1,48 @@
 import { Routes } from "@angular/router";
 
-import { Accueil } from "./pages/accueil/accueil";
-import { Dashboard } from "./pages/dashboard/dashboard";
-import { NouveauSignalement } from "./pages/nouveau-signalement/nouveau-signalement";
-import { DetailSignalement } from "./pages/detail-signalement/detail-signalement";
-import { Utilisateurs } from "./pages/utilisateurs/utilisateurs";
-import { Login } from "./pages/login/login";
-import { Register } from "./pages/register/register";
 import { authGuard, guestGuard } from "./guards/auth.guard";
 
 export const routes: Routes = [
   {
     path: "",
-    component: Accueil,
+    loadComponent: () => import("./pages/accueil/accueil").then((m) => m.Accueil),
     pathMatch: "full",
   },
   {
     path: "accueil",
-    component: Accueil,
+    loadComponent: () => import("./pages/accueil/accueil").then((m) => m.Accueil),
   },
   {
     path: "login",
-    component: Login,
+    loadComponent: () => import("./pages/login/login").then((m) => m.Login),
     canActivate: [guestGuard],
   },
   {
     path: "register",
-    component: Register,
+    loadComponent: () => import("./pages/register/register").then((m) => m.Register),
     canActivate: [guestGuard],
   },
   {
     path: "dashboard",
-    component: Dashboard,
+    loadComponent: () => import("./pages/dashboard/dashboard").then((m) => m.Dashboard),
     canActivate: [authGuard],
   },
   {
     path: "nouveau-signalement",
-    component: NouveauSignalement,
+    loadComponent: () =>
+      import("./pages/nouveau-signalement/nouveau-signalement").then((m) => m.NouveauSignalement),
     canActivate: [authGuard],
     data: { roles: ["User", "Admin"] },
   },
   {
     path: "signalements/:id",
-    component: DetailSignalement,
+    loadComponent: () =>
+      import("./pages/detail-signalement/detail-signalement").then((m) => m.DetailSignalement),
     canActivate: [authGuard],
   },
   {
     path: "utilisateurs",
-    component: Utilisateurs,
+    loadComponent: () => import("./pages/utilisateurs/utilisateurs").then((m) => m.Utilisateurs),
     canActivate: [authGuard],
     data: { roles: ["Admin"] },
   },

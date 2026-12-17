@@ -182,7 +182,7 @@
                         placeholder="🔍 Rechercher par titre, description, demandeur ou technicien...">
                 </div>
 
-                <select [(ngModel)]="filtreCategorie">
+                <select [(ngModel)]="filtreCategorie" aria-label="Filtrer par catégorie">
                     <option value="">Toutes les catégories</option>
                     <option value="Matériel">Matériel</option>
                     <option value="Réseau">Réseau</option>
@@ -190,7 +190,7 @@
                     <option value="Autre">Autre</option>
                 </select>
 
-                <select [(ngModel)]="filtrePriorite">
+                <select [(ngModel)]="filtrePriorite" aria-label="Filtrer par priorité">
                     <option value="">Toutes les priorités</option>
                     <option value="Basse">Basse</option>
                     <option value="Moyenne">Moyenne</option>
@@ -198,7 +198,7 @@
                     <option value="Critique">Critique</option>
                 </select>
 
-                <select [(ngModel)]="filtreStatut">
+                <select [(ngModel)]="filtreStatut" aria-label="Filtrer par statut">
                     <option value="">Tous les statuts</option>
                     <option value="En attente">En attente</option>
                     <option value="En cours">En cours</option>
