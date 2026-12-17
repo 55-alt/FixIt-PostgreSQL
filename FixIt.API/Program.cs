@@ -41,8 +41,14 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services.AddHealthChecks()
+    .AddNpgSql(
+        builder.Configuration.GetConnectionString("DefaultConnection")!,
+        name: "postgresql",
+        tags: new[] { "db", "ready" });
 // 6. Construction de l'application
 var app = builder.Build();
+app.MapHealthChecks("/health");
 
 // 7. Initialisation automatique du schéma PostgreSQL et des données de démonstration
 using (var scope = app.Services.CreateScope())
