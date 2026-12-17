@@ -1,0 +1,14 @@
+{
+  "name": "fixit-mesure-lighthouse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mesure Lighthouse reproductible de FixIt (profil mobile, 3 executions, mediane)",
+  "scripts": {
+    "mesure": "node mesure-lighthouse.mjs"
+  },
+  "dependencies": {
+    "lighthouse": "13.7.0",
+    "puppeteer-core": "^24.0.0"
+  }
+}

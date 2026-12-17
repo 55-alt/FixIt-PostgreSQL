@@ -1,0 +1,387 @@
+{
+  "meta": {
+    "label": "v0-controle",
+    "runs": 3,
+    "base": "http://localhost:4200",
+    "date": "2026-12-07T12:31:58.369Z",
+    "commit": "6a15fd5",
+    "lighthouse": "13.7.0",
+    "chrome": "Chrome/158.0.8127.108",
+    "node": "v26.14.0",
+    "os": "Windows_NT 10.0.22631"
+  },
+  "resultats": [
+    {
+      "page": "accueil",
+      "chemin": "/accueil",
+      "protegee": false,
+      "redirigee": false,
+      "runs": [
+        {
+          "performance": 88,
+          "accessibilite": 81,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.7893179,
+          "tbt_ms": 472,
+          "cls": 0
+        },
+        {
+          "performance": 85,
+          "accessibilite": 81,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.7787076999999999,
+          "tbt_ms": 596.14615,
+          "cls": 0
+        },
+        {
+          "performance": 89,
+          "accessibilite": 81,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.7670383999999999,
+          "tbt_ms": 459,
+          "cls": 0
+        }
+      ],
+      "mediane": {
+        "performance": 88,
+        "accessibilite": 81,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.7787076999999999,
+        "tbt_ms": 472,
+        "cls": 0
+      },
+      "min": {
+        "performance": 85,
+        "accessibilite": 81,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.7670383999999999,
+        "tbt_ms": 459,
+        "cls": 0
+      },
+      "max": {
+        "performance": 89,
+        "accessibilite": 81,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.7893179,
+        "tbt_ms": 596.14615,
+        "cls": 0
+      }
+    },
+    {
+      "page": "login",
+      "chemin": "/login",
+      "protegee": false,
+      "redirigee": false,
+      "runs": [
+        {
+          "performance": 86,
+          "accessibilite": 89,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.7692085999999999,
+          "tbt_ms": 550,
+          "cls": 0
+        },
+        {
+          "performance": 85,
+          "accessibilite": 89,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.7739115,
+          "tbt_ms": 602.0442500000001,
+          "cls": 0
+        },
+        {
+          "performance": 91,
+          "accessibilite": 89,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.7709719,
+          "tbt_ms": 378.51405,
+          "cls": 0
+        }
+      ],
+      "mediane": {
+        "performance": 86,
+        "accessibilite": 89,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.7709719,
+        "tbt_ms": 550,
+        "cls": 0
+      },
+      "min": {
+        "performance": 85,
+        "accessibilite": 89,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.7692085999999999,
+        "tbt_ms": 378.51405,
+        "cls": 0
+      },
+      "max": {
+        "performance": 91,
+        "accessibilite": 89,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.7739115,
+        "tbt_ms": 602.0442500000001,
+        "cls": 0
+      }
+    },
+    {
+      "page": "register",
+      "chemin": "/register",
+      "protegee": false,
+      "redirigee": false,
+      "runs": [
+        {
+          "performance": 96,
+          "accessibilite": 89,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.7703409999999999,
+          "tbt_ms": 220.5,
+          "cls": 0
+        },
+        {
+          "performance": 92,
+          "accessibilite": 89,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.7693024,
+          "tbt_ms": 340,
+          "cls": 0
+        },
+        {
+          "performance": 94,
+          "accessibilite": 89,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.7668282,
+          "tbt_ms": 297.5,
+          "cls": 0
+        }
+      ],
+      "mediane": {
+        "performance": 94,
+        "accessibilite": 89,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.7693024,
+        "tbt_ms": 297.5,
+        "cls": 0
+      },
+      "min": {
+        "performance": 92,
+        "accessibilite": 89,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.7668282,
+        "tbt_ms": 220.5,
+        "cls": 0
+      },
+      "max": {
+        "performance": 96,
+        "accessibilite": 89,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.7703409999999999,
+        "tbt_ms": 340,
+        "cls": 0
+      }
+    },
+    {
+      "page": "dashboard",
+      "chemin": "/dashboard",
+      "protegee": true,
+      "redirigee": false,
+      "runs": [
+        {
+          "performance": 84,
+          "accessibilite": 84,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.7606110000000001,
+          "tbt_ms": 615.5,
+          "cls": 0
+        },
+        {
+          "performance": 83,
+          "accessibilite": 84,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.7585224,
+          "tbt_ms": 675.5,
+          "cls": 0
+        },
+        {
+          "performance": 84,
+          "accessibilite": 84,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.758727,
+          "tbt_ms": 650.5,
+          "cls": 0
+        }
+      ],
+      "mediane": {
+        "performance": 84,
+        "accessibilite": 84,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.758727,
+        "tbt_ms": 650.5,
+        "cls": 0
+      },
+      "min": {
+        "performance": 83,
+        "accessibilite": 84,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.7585224,
+        "tbt_ms": 615.5,
+        "cls": 0
+      },
+      "max": {
+        "performance": 84,
+        "accessibilite": 84,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.7606110000000001,
+        "tbt_ms": 675.5,
+        "cls": 0
+      }
+    },
+    {
+      "page": "nouveau-signalement",
+      "chemin": "/nouveau-signalement",
+      "protegee": true,
+      "redirigee": false,
+      "runs": [
+        {
+          "performance": 96,
+          "accessibilite": 90,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.7619889000000001,
+          "tbt_ms": 241.5,
+          "cls": 0
+        },
+        {
+          "performance": 95,
+          "accessibilite": 90,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.7577995000000001,
+          "tbt_ms": 254,
+          "cls": 0
+        },
+        {
+          "performance": 91,
+          "accessibilite": 90,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 0.9067730999999999,
+          "tbt_ms": 389.61345000000006,
+          "cls": 0
+        }
+      ],
+      "mediane": {
+        "performance": 95,
+        "accessibilite": 90,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.7619889000000001,
+        "tbt_ms": 254,
+        "cls": 0
+      },
+      "min": {
+        "performance": 91,
+        "accessibilite": 90,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.7577995000000001,
+        "tbt_ms": 241.5,
+        "cls": 0
+      },
+      "max": {
+        "performance": 96,
+        "accessibilite": 90,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 0.9067730999999999,
+        "tbt_ms": 389.61345000000006,
+        "cls": 0
+      }
+    },
+    {
+      "page": "detail-signalement",
+      "chemin": "/signalements/1",
+      "protegee": true,
+      "redirigee": false,
+      "runs": [
+        {
+          "performance": 86,
+          "accessibilite": 93,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 1.6960623000000001,
+          "tbt_ms": 488.5298,
+          "cls": 0.06865717420283358
+        },
+        {
+          "performance": 85,
+          "accessibilite": 93,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 1.7643901999999998,
+          "tbt_ms": 533.61945,
+          "cls": 0.06865717420283358
+        },
+        {
+          "performance": 85,
+          "accessibilite": 93,
+          "bonnesPratiques": 100,
+          "seo": 82,
+          "lcp_s": 1.7248891000000002,
+          "tbt_ms": 534,
+          "cls": 0.06865717420283358
+        }
+      ],
+      "mediane": {
+        "performance": 85,
+        "accessibilite": 93,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 1.7248891000000002,
+        "tbt_ms": 533.61945,
+        "cls": 0.06865717420283358
+      },
+      "min": {
+        "performance": 85,
+        "accessibilite": 93,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 1.6960623000000001,
+        "tbt_ms": 488.5298,
+        "cls": 0.06865717420283358
+      },
+      "max": {
+        "performance": 86,
+        "accessibilite": 93,
+        "bonnesPratiques": 100,
+        "seo": 82,
+        "lcp_s": 1.7643901999999998,
+        "tbt_ms": 534,
+        "cls": 0.06865717420283358
+      }
+    }
+  ]
+}
