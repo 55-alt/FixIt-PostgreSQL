@@ -1,0 +1,136 @@
+﻿{
+    "component":  {
+                      "id":  "AaJQy1ztl6mJFJzVn4E-",
+                      "key":  "55-alt_FixIt-PostgreSQL",
+                      "name":  "FixIt-PostgreSQL",
+                      "qualifier":  "TRK",
+                      "measures":  [
+                                       {
+                                           "metric":  "complexity",
+                                           "value":  "721"
+                                       },
+                                       {
+                                           "metric":  "duplicated_lines_density",
+                                           "value":  "0.0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "duplicated_lines",
+                                           "value":  "0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "functions",
+                                           "value":  "383"
+                                       },
+                                       {
+                                           "metric":  "classes",
+                                           "value":  "39"
+                                       },
+                                       {
+                                           "metric":  "security_hotspots_reviewed",
+                                           "value":  "100.0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "statements",
+                                           "value":  "882"
+                                       },
+                                       {
+                                           "metric":  "sqale_index",
+                                           "value":  "67",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "sqale_rating",
+                                           "value":  "1.0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "bugs",
+                                           "value":  "21",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "duplicated_files",
+                                           "value":  "0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "ncloc",
+                                           "value":  "6193"
+                                       },
+                                       {
+                                           "metric":  "coverage",
+                                           "value":  "0.0",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "reliability_rating",
+                                           "value":  "3.0",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "ncloc_language_distribution",
+                                           "value":  "cs=1557;css=2208;ts=1383;web=1045"
+                                       },
+                                       {
+                                           "metric":  "code_smells",
+                                           "value":  "22",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "security_rating",
+                                           "value":  "3.0",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "sqale_debt_ratio",
+                                           "value":  "0.0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "comment_lines_density",
+                                           "value":  "4.4",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "security_review_rating",
+                                           "value":  "1.0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "security_hotspots",
+                                           "value":  "0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "alert_status",
+                                           "value":  "OK"
+                                       },
+                                       {
+                                           "metric":  "comment_lines",
+                                           "value":  "288"
+                                       },
+                                       {
+                                           "metric":  "cognitive_complexity",
+                                           "value":  "252",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "duplicated_blocks",
+                                           "value":  "0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "vulnerabilities",
+                                           "value":  "1",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "files",
+                                           "value":  "50"
+                                       }
+                                   ]
+                  }
+}

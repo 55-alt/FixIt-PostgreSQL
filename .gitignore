@@ -13,7 +13,11 @@
 *.db
 *.db-shm
 *.db-wal
-
+# Coverage (Coverlet + ReportGenerator)
+TestResults/
+coverage-report/
+*.cobertura.xml
+*.opencover.xml
 # ==========================================
 # Angular / Node.js (fixit-frontend)
 # ==========================================
@@ -33,3 +37,6 @@ yarn-error.log*
 .env.local
 .DS_Store
 Thumbs.db
+
+docs/mesures/*/brut/
+docs/mesures/test/

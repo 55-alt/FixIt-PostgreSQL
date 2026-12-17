@@ -1,0 +1,82 @@
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+       5      1     18      2       5 AuthController::AuthController@19-23@FixIt.API\Controllers\AuthController.cs
+      37      3    221      1      45 AuthController::Register@27-71@FixIt.API\Controllers\AuthController.cs
+      21      4    137      1      26 AuthController::Login@75-100@FixIt.API\Controllers\AuthController.cs
+      14      4     90      0      16 AuthController::GetCurrentUser@105-120@FixIt.API\Controllers\AuthController.cs
+      13      1     54      1      13 AuthController::MapperUtilisateur@122-134@FixIt.API\Controllers\AuthController.cs
+       4      1     11      1       4 NotificationsController::NotificationsController@17-20@FixIt.API\Controllers\NotificationsController.cs
+       5      2     33      0       5 NotificationsController::GetUserId@22-26@FixIt.API\Controllers\NotificationsController.cs
+      13      2     63      0      14 NotificationsController::GetMesNotifications@30-43@FixIt.API\Controllers\NotificationsController.cs
+      14      4     91      1      18 NotificationsController::MarquerCommeLue@48-65@FixIt.API\Controllers\NotificationsController.cs
+      14      3     87      0      18 NotificationsController::ToutMarquerCommeLu@70-87@FixIt.API\Controllers\NotificationsController.cs
+       4      1     11      1       4 SignalementsController::SignalementsController@28-31@FixIt.API\Controllers\SignalementsController.cs
+       8      5     72      0       8 SignalementsController::GetInfosUtilisateurConnecte@34-41@FixIt.API\Controllers\SignalementsController.cs
+      59     15    464      7      76 SignalementsController::GetSignalements@45-120@FixIt.API\Controllers\SignalementsController.cs
+      63      9    565      0      74 SignalementsController::GetStatistiques@124-197@FixIt.API\Controllers\SignalementsController.cs
+      23      9    179      1      27 SignalementsController::GetSignalement@201-227@FixIt.API\Controllers\SignalementsController.cs
+      58      8    313      1      68 SignalementsController::CreateSignalement@231-298@FixIt.API\Controllers\SignalementsController.cs
+      27      6    182      2      35 SignalementsController::UpdateSignalement@303-337@FixIt.API\Controllers\SignalementsController.cs
+      68     16    395      2      87 SignalementsController::ChangerStatut@342-428@FixIt.API\Controllers\SignalementsController.cs
+      64     13    365      2      81 SignalementsController::AffecterTechnicien@434-514@FixIt.API\Controllers\SignalementsController.cs
+      57     12    337      2      68 SignalementsController::AjouterCommentaire@519-586@FixIt.API\Controllers\SignalementsController.cs
+      27      6    154      1      37 SignalementsController::DeleteSignalement@591-627@FixIt.API\Controllers\SignalementsController.cs
+      10      1     40      1      10 SignalementsController::NormaliserCategorie@629-638@FixIt.API\Controllers\SignalementsController.cs
+      10      1     36      1      10 SignalementsController::NormaliserPriorite@640-649@FixIt.API\Controllers\SignalementsController.cs
+       5      1     18      2       5 UtilisateursController::UtilisateursController@23-27@FixIt.API\Controllers\UtilisateursController.cs
+      18      2     98      0      19 UtilisateursController::GetTechniciens@31-49@FixIt.API\Controllers\UtilisateursController.cs
+      17      1     83      0      18 UtilisateursController::GetUtilisateurs@54-71@FixIt.API\Controllers\UtilisateursController.cs
+      44      4    261      1      51 UtilisateursController::CreerUtilisateur@76-126@FixIt.API\Controllers\UtilisateursController.cs
+      32      4    187      2      37 UtilisateursController::ModifierRole@131-167@FixIt.API\Controllers\UtilisateursController.cs
+      25      5    154      2      28 UtilisateursController::ModifierStatut@172-199@FixIt.API\Controllers\UtilisateursController.cs
+     165     17    984      2     187 DbSeeder::InitialiserAsync@9-195@FixIt.API\Data\DbSeeder.cs
+      53      1    130      1      54 DbSeeder::AssurerSchemaPostgresAsync@197-250@FixIt.API\Data\DbSeeder.cs
+       4      1     15      1       4 FixItDbContext::FixItDbContext@8-11@FixIt.API\Data\FixItDbContext.cs
+      32      1    231      1      44 FixItDbContext::OnModelCreating@18-61@FixIt.API\Data\FixItDbContext.cs
+       6      2     28      1       6 AuthService::AuthService@17-22@FixIt.API\Services\AuthService.cs
+      12      1     58      1      13 AuthService::HacherMotDePasse@25-37@FixIt.API\Services\AuthService.cs
+      22      3    115      2      25 AuthService::VerifierMotDePasse@40-64@FixIt.API\Services\AuthService.cs
+      23      1    189      1      27 AuthService::GenererTokenJwt@67-93@FixIt.API\Services\AuthService.cs
+      46     10    323      1      53 AuthService::ValiderTokenJwt@96-148@FixIt.API\Services\AuthService.cs
+       7      1     36      1       7 AuthService::Base64UrlEncode@150-156@FixIt.API\Services\AuthService.cs
+      10      3     62      1      10 AuthService::Base64UrlDecode@158-167@FixIt.API\Services\AuthService.cs
+       9      1     32      4       9 FixItJwtAuthenticationHandler::FixItJwtAuthenticationHandler@175-183@FixIt.API\Services\AuthService.cs
+      24      5    168      0      28 FixItJwtAuthenticationHandler::HandleAuthenticateAsync@185-212@FixIt.API\Services\AuthService.cs
+      15      2     98      1      15 using@48-62@FixIt.API\Program.cs
+       4      1     18      1       4 if@65-68@FixIt.API\Program.cs
+       4      1     19      1       4 if@74-77@FixIt.API\Program.cs
+14 file analyzed.
+==============================================================
+NLOC    Avg.NLOC  AvgCCN  Avg.token  function_cnt    file
+--------------------------------------------------------------
+    110      18.0     2.6      104.0         5     FixIt.API\Controllers\AuthController.cs
+     69      10.0     2.4       57.0         5     FixIt.API\Controllers\NotificationsController.cs
+    516      36.8     7.8      239.5        13     FixIt.API\Controllers\SignalementsController.cs
+    169      23.5     2.8      133.5         6     FixIt.API\Controllers\UtilisateursController.cs
+    225     109.0     9.0      557.0         2     FixIt.API\Data\DbSeeder.cs
+     46      18.0     1.0      123.0         2     FixIt.API\Data\FixItDbContext.cs
+     64       0.0     0.0        0.0         0     FixIt.API\DTOs\AuthDtos.cs
+     70       0.0     0.0        0.0         0     FixIt.API\DTOs\SignalementDtos.cs
+     13       0.0     0.0        0.0         0     FixIt.API\Models\Commentaire.cs
+     12       0.0     0.0        0.0         0     FixIt.API\Models\Notification.cs
+     18       0.0     0.0        0.0         0     FixIt.API\Models\Signalement.cs
+     14       0.0     0.0        0.0         0     FixIt.API\Models\Utilisateur.cs
+    176      17.7     3.0      112.3         9     FixIt.API\Services\AuthService.cs
+     55       7.7     1.3       45.0         3     FixIt.API\Program.cs
+
+==========================================================================================================
+!!!! Warnings (cyclomatic_complexity > 9 or length > 1000 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+      59     15    464      7      76 SignalementsController::GetSignalements@45-120@FixIt.API\Controllers\SignalementsController.cs
+      68     16    395      2      87 SignalementsController::ChangerStatut@342-428@FixIt.API\Controllers\SignalementsController.cs
+      64     13    365      2      81 SignalementsController::AffecterTechnicien@434-514@FixIt.API\Controllers\SignalementsController.cs
+      57     12    337      2      68 SignalementsController::AjouterCommentaire@519-586@FixIt.API\Controllers\SignalementsController.cs
+     165     17    984      2     187 DbSeeder::InitialiserAsync@9-195@FixIt.API\Data\DbSeeder.cs
+      46     10    323      1      53 AuthService::ValiderTokenJwt@96-148@FixIt.API\Services\AuthService.cs
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+      1557      26.6     4.3      160.6       45            6      0.13    0.38

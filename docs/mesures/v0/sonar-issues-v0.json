@@ -1,0 +1,2141 @@
+﻿{
+    "total":  44,
+    "p":  1,
+    "ps":  500,
+    "paging":  {
+                   "pageIndex":  1,
+                   "pageSize":  500,
+                   "total":  44
+               },
+    "effortTotal":  202,
+    "debtTotal":  202,
+    "issues":  [
+                   {
+                       "key":  "AaJQy9kz85XLVqc204uV",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/dashboard/dashboard.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  181,
+                       "hash":  "eb9134a34474e674593fde32d9ad2e91",
+                       "textRange":  {
+                                         "startLine":  181,
+                                         "endLine":  182,
+                                         "startOffset":  20,
+                                         "endOffset":  103
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9kz85XLVqc204uW",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/dashboard/dashboard.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  185,
+                       "hash":  "9fdd97d9c3368a1a2fe33c1b82b4c599",
+                       "textRange":  {
+                                         "startLine":  185,
+                                         "endLine":  185,
+                                         "startOffset":  16,
+                                         "endOffset":  54
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9kz85XLVqc204uX",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/dashboard/dashboard.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  193,
+                       "hash":  "5930c042672d5ba2a28a7d0da65d2bce",
+                       "textRange":  {
+                                         "startLine":  193,
+                                         "endLine":  193,
+                                         "startOffset":  16,
+                                         "endOffset":  53
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9kz85XLVqc204uY",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/dashboard/dashboard.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  201,
+                       "hash":  "4ba1c4b8afd4dbaacd95bd2547069c6f",
+                       "textRange":  {
+                                         "startLine":  201,
+                                         "endLine":  201,
+                                         "startOffset":  16,
+                                         "endOffset":  51
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204uo",
+                       "rule":  "Web:S6853",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  150,
+                       "hash":  "c9f189ef77c1ecec7123d756f5f3359e",
+                       "textRange":  {
+                                         "startLine":  150,
+                                         "endLine":  150,
+                                         "startOffset":  28,
+                                         "endOffset":  35
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "A form label must be associated with a control and have accessible text.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204up",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  151,
+                       "hash":  "a9d197976afaf8c00cdc4abc776bac7b",
+                       "textRange":  {
+                                         "startLine":  151,
+                                         "endLine":  151,
+                                         "startOffset":  28,
+                                         "endOffset":  71
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204uq",
+                       "rule":  "Web:S6853",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  156,
+                       "hash":  "3e61bbfe40b97d14cb9990ee634647a1",
+                       "textRange":  {
+                                         "startLine":  156,
+                                         "endLine":  156,
+                                         "startOffset":  32,
+                                         "endOffset":  39
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "A form label must be associated with a control and have accessible text.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204ur",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  157,
+                       "hash":  "8b0b7ac12d9c51e0cb4eb22d32157936",
+                       "textRange":  {
+                                         "startLine":  157,
+                                         "endLine":  157,
+                                         "startOffset":  32,
+                                         "endOffset":  68
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204us",
+                       "rule":  "Web:S6853",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  166,
+                       "hash":  "f3f904b8ffe2a39bbdf2b21bfcf4a97c",
+                       "textRange":  {
+                                         "startLine":  166,
+                                         "endLine":  166,
+                                         "startOffset":  32,
+                                         "endOffset":  39
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "A form label must be associated with a control and have accessible text.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204ut",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  167,
+                       "hash":  "d3158686d5f57260c59165a79d78422f",
+                       "textRange":  {
+                                         "startLine":  167,
+                                         "endLine":  167,
+                                         "startOffset":  32,
+                                         "endOffset":  67
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204uu",
+                       "rule":  "Web:S6853",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  177,
+                       "hash":  "72aa02ac4a56867f874f7a21fa08c1aa",
+                       "textRange":  {
+                                         "startLine":  177,
+                                         "endLine":  177,
+                                         "startOffset":  28,
+                                         "endOffset":  35
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "A form label must be associated with a control and have accessible text.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204uv",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  178,
+                       "hash":  "b51d07ed5d285e640aaa48121e4a1ae3",
+                       "textRange":  {
+                                         "startLine":  178,
+                                         "endLine":  178,
+                                         "startOffset":  28,
+                                         "endOffset":  77
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204uw",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  224,
+                       "hash":  "b36cbe1cae92ff1985718bc670304f04",
+                       "textRange":  {
+                                         "startLine":  224,
+                                         "endLine":  225,
+                                         "startOffset":  24,
+                                         "endOffset":  112
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204ux",
+                       "rule":  "Web:S6853",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  247,
+                       "hash":  "d57f06f7849278f1b6a0cf69afb7e700",
+                       "textRange":  {
+                                         "startLine":  247,
+                                         "endLine":  247,
+                                         "startOffset":  24,
+                                         "endOffset":  31
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "A form label must be associated with a control and have accessible text.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204uy",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  248,
+                       "hash":  "f7541263e048833c8ada99ffbe945437",
+                       "textRange":  {
+                                         "startLine":  248,
+                                         "endLine":  248,
+                                         "startOffset":  24,
+                                         "endOffset":  70
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204uz",
+                       "rule":  "Web:S6853",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  300,
+                       "hash":  "bd6c71dbfbb6c6b9785b2b39816c8d43",
+                       "textRange":  {
+                                         "startLine":  300,
+                                         "endLine":  300,
+                                         "startOffset":  24,
+                                         "endOffset":  31
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "A form label must be associated with a control and have accessible text.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204u0",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  301,
+                       "hash":  "d9b3b440e2d0c15769cfa7e40df31f39",
+                       "textRange":  {
+                                         "startLine":  301,
+                                         "endLine":  301,
+                                         "startOffset":  24,
+                                         "endOffset":  64
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204u1",
+                       "rule":  "Web:S6853",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  315,
+                       "hash":  "68165e775f66e2fa65fb6357d727ec71",
+                       "textRange":  {
+                                         "startLine":  315,
+                                         "endLine":  315,
+                                         "startOffset":  24,
+                                         "endOffset":  31
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "A form label must be associated with a control and have accessible text.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mJ85XLVqc204u2",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  316,
+                       "hash":  "3579c56ed90db06afc5c831e268a0df2",
+                       "textRange":  {
+                                         "startLine":  316,
+                                         "endLine":  317,
+                                         "startOffset":  24,
+                                         "endOffset":  123
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mH85XLVqc204un",
+                       "rule":  "typescript:S7773",
+                       "severity":  "MINOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.ts",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  75,
+                       "hash":  "6496d428dd49ee5762bf35552acee6e6",
+                       "textRange":  {
+                                         "startLine":  75,
+                                         "endLine":  75,
+                                         "startOffset":  15,
+                                         "endOffset":  20
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Prefer `Number.isNaN` over `isNaN`.",
+                       "effort":  "2min",
+                       "debt":  "2min",
+                       "tags":  [
+                                    "convention",
+                                    "editable-source",
+                                    "es2015"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       },
+                                       {
+                                           "softwareQuality":  "MAINTAINABILITY",
+                                           "severity":  "LOW"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204uZ",
+                       "rule":  "Web:S6853",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  104,
+                       "hash":  "57e7275ab80ae5d0906d966e780f34ce",
+                       "textRange":  {
+                                         "startLine":  104,
+                                         "endLine":  104,
+                                         "startOffset":  24,
+                                         "endOffset":  31
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "A form label must be associated with a control and have accessible text.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204ua",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  105,
+                       "hash":  "44b219c5a67e7108aa57f9a20d6adfab",
+                       "textRange":  {
+                                         "startLine":  105,
+                                         "endLine":  105,
+                                         "startOffset":  24,
+                                         "endOffset":  108
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204ub",
+                       "rule":  "Web:S6853",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  109,
+                       "hash":  "573233847ea8b04675a9387d3c30eec9",
+                       "textRange":  {
+                                         "startLine":  109,
+                                         "endLine":  109,
+                                         "startOffset":  24,
+                                         "endOffset":  31
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "A form label must be associated with a control and have accessible text.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204uc",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  110,
+                       "hash":  "2115424652ee3680c1ec83ea08fde82f",
+                       "textRange":  {
+                                         "startLine":  110,
+                                         "endLine":  110,
+                                         "startOffset":  24,
+                                         "endOffset":  110
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204ud",
+                       "rule":  "Web:S6853",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  114,
+                       "hash":  "96441171b33a82a3217f10e0d9809dcd",
+                       "textRange":  {
+                                         "startLine":  114,
+                                         "endLine":  114,
+                                         "startOffset":  24,
+                                         "endOffset":  31
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "A form label must be associated with a control and have accessible text.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204ue",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  115,
+                       "hash":  "89ec0b8f174e74d913f572f0aa9ce6e3",
+                       "textRange":  {
+                                         "startLine":  115,
+                                         "endLine":  115,
+                                         "startOffset":  24,
+                                         "endOffset":  111
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204uf",
+                       "rule":  "Web:S6853",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  119,
+                       "hash":  "90b6f71db55c7013ef3e2844674c5a22",
+                       "textRange":  {
+                                         "startLine":  119,
+                                         "endLine":  119,
+                                         "startOffset":  24,
+                                         "endOffset":  31
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "A form label must be associated with a control and have accessible text.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204ug",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  120,
+                       "hash":  "c91dc8bded6acc95f0e5fbc2076158b1",
+                       "textRange":  {
+                                         "startLine":  120,
+                                         "endLine":  120,
+                                         "startOffset":  24,
+                                         "endOffset":  55
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204uh",
+                       "rule":  "Web:S6853",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  128,
+                       "hash":  "f866b004873964f5f986f73e5c5e7b57",
+                       "textRange":  {
+                                         "startLine":  128,
+                                         "endLine":  128,
+                                         "startOffset":  24,
+                                         "endOffset":  31
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "A form label must be associated with a control and have accessible text.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "LOGICAL",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204ui",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  129,
+                       "hash":  "4969be78714f57ffe2b2c5808d677894",
+                       "textRange":  {
+                                         "startLine":  129,
+                                         "endLine":  130,
+                                         "startOffset":  24,
+                                         "endOffset":  121
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204uj",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  150,
+                       "hash":  "178e8826c4abee26f2efa24301ffeff0",
+                       "textRange":  {
+                                         "startLine":  150,
+                                         "endLine":  151,
+                                         "startOffset":  20,
+                                         "endOffset":  84
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204uk",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  155,
+                       "hash":  "dd7ac0eececa5b9768227fdd84d57c6d",
+                       "textRange":  {
+                                         "startLine":  155,
+                                         "endLine":  155,
+                                         "startOffset":  20,
+                                         "endOffset":  53
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204ul",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  195,
+                       "hash":  "090e48c5df91c47d14ff0a688c10e41b",
+                       "textRange":  {
+                                         "startLine":  195,
+                                         "endLine":  195,
+                                         "startOffset":  28,
+                                         "endOffset":  79
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJQy9mD85XLVqc204um",
+                       "rule":  "Web:InputWithoutLabelCheck",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  203,
+                       "hash":  "1bdc23151850944c493f9317d269b7b5",
+                       "textRange":  {
+                                         "startLine":  203,
+                                         "endLine":  204,
+                                         "startOffset":  28,
+                                         "endOffset":  79
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Add an \"id\" attribute to this input field and associate it with a label.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "accessibility",
+                                    "wcag2-a"
+                                ],
+                       "creationDate":  "2026-11-27T21:57:01+0000",
+                       "updateDate":  "2026-12-07T13:57:23+0000",
+                       "type":  "BUG",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJScN5zkeVm8kh4yY5A",
+                       "rule":  "external_roslyn:CA1862",
+                       "severity":  "INFO",
+                       "component":  "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/SignalementsController.cs",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  84,
+                       "hash":  "57cfed14481b23369e3acd61129188a6",
+                       "textRange":  {
+                                         "startLine":  84,
+                                         "endLine":  84,
+                                         "startOffset":  16,
+                                         "endOffset":  49
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Prefer the string comparison method overload of \u0027string.Contains(string)\u0027 that takes a \u0027StringComparison\u0027 enum value to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using \u0027StringComparison.OrdinalIgnoreCase\u0027",
+                       "effort":  "0min",
+                       "debt":  "0min",
+                       "tags":  [
+
+                                ],
+                       "creationDate":  "2026-11-27T21:56:59+0000",
+                       "updateDate":  "2026-12-07T21:37:06+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "externalRuleEngine":  "roslyn",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "MAINTAINABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "78d92692-dee6-4b6d-91d1-3a4235eed8c9",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJScN5zkeVm8kh4yY5B",
+                       "rule":  "external_roslyn:CA1862",
+                       "severity":  "INFO",
+                       "component":  "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/SignalementsController.cs",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  85,
+                       "hash":  "5190e7088d91bbd4b75135bc27add345",
+                       "textRange":  {
+                                         "startLine":  85,
+                                         "endLine":  85,
+                                         "startOffset":  16,
+                                         "endOffset":  55
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Prefer the string comparison method overload of \u0027string.Contains(string)\u0027 that takes a \u0027StringComparison\u0027 enum value to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using \u0027StringComparison.OrdinalIgnoreCase\u0027",
+                       "effort":  "0min",
+                       "debt":  "0min",
+                       "tags":  [
+
+                                ],
+                       "creationDate":  "2026-11-27T21:56:59+0000",
+                       "updateDate":  "2026-12-07T21:37:06+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "externalRuleEngine":  "roslyn",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "MAINTAINABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "78d92692-dee6-4b6d-91d1-3a4235eed8c9",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJScN5zkeVm8kh4yY5C",
+                       "rule":  "external_roslyn:CA1862",
+                       "severity":  "INFO",
+                       "component":  "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/SignalementsController.cs",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  92,
+                       "hash":  "82b620c271803485257a0053ae6fa15c",
+                       "textRange":  {
+                                         "startLine":  92,
+                                         "endLine":  92,
+                                         "startOffset":  37,
+                                         "endOffset":  65
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Prefer using \u0027string.Equals(string, StringComparison)\u0027 to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using \u0027StringComparison.OrdinalIgnoreCase\u0027",
+                       "effort":  "0min",
+                       "debt":  "0min",
+                       "tags":  [
+
+                                ],
+                       "creationDate":  "2026-11-27T21:56:59+0000",
+                       "updateDate":  "2026-12-07T21:37:06+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "externalRuleEngine":  "roslyn",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "MAINTAINABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "78d92692-dee6-4b6d-91d1-3a4235eed8c9",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJScN5zkeVm8kh4yY5D",
+                       "rule":  "external_roslyn:CA1862",
+                       "severity":  "INFO",
+                       "component":  "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/SignalementsController.cs",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  99,
+                       "hash":  "15cda5e7223ff9dc84f5ff7d7a16170a",
+                       "textRange":  {
+                                         "startLine":  99,
+                                         "endLine":  99,
+                                         "startOffset":  37,
+                                         "endOffset":  65
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Prefer using \u0027string.Equals(string, StringComparison)\u0027 to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using \u0027StringComparison.OrdinalIgnoreCase\u0027",
+                       "effort":  "0min",
+                       "debt":  "0min",
+                       "tags":  [
+
+                                ],
+                       "creationDate":  "2026-11-27T21:56:59+0000",
+                       "updateDate":  "2026-12-07T21:37:06+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "externalRuleEngine":  "roslyn",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "MAINTAINABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "78d92692-dee6-4b6d-91d1-3a4235eed8c9",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJScN5zkeVm8kh4yY5E",
+                       "rule":  "external_roslyn:CA1862",
+                       "severity":  "INFO",
+                       "component":  "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/SignalementsController.cs",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  106,
+                       "hash":  "1b269658d21edd356a88d36387460450",
+                       "textRange":  {
+                                         "startLine":  106,
+                                         "endLine":  106,
+                                         "startOffset":  37,
+                                         "endOffset":  61
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Prefer using \u0027string.Equals(string, StringComparison)\u0027 to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using \u0027StringComparison.OrdinalIgnoreCase\u0027",
+                       "effort":  "0min",
+                       "debt":  "0min",
+                       "tags":  [
+
+                                ],
+                       "creationDate":  "2026-11-27T21:56:59+0000",
+                       "updateDate":  "2026-12-07T21:37:06+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "externalRuleEngine":  "roslyn",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "MAINTAINABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "78d92692-dee6-4b6d-91d1-3a4235eed8c9",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJScN5ukeVm8kh4yY4_",
+                       "rule":  "external_roslyn:CA1862",
+                       "severity":  "INFO",
+                       "component":  "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/UtilisateursController.cs",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  86,
+                       "hash":  "43fb08bf49182282959741ffbe804fc3",
+                       "textRange":  {
+                                         "startLine":  86,
+                                         "endLine":  86,
+                                         "startOffset":  27,
+                                         "endOffset":  62
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Prefer using \u0027string.Equals(string, StringComparison)\u0027 to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using \u0027StringComparison.OrdinalIgnoreCase\u0027",
+                       "effort":  "0min",
+                       "debt":  "0min",
+                       "tags":  [
+
+                                ],
+                       "creationDate":  "2026-11-27T21:56:59+0000",
+                       "updateDate":  "2026-12-07T21:37:06+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "externalRuleEngine":  "roslyn",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "MAINTAINABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "78d92692-dee6-4b6d-91d1-3a4235eed8c9",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJScN52keVm8kh4yY5F",
+                       "rule":  "csharpsquid:S6966",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:FixIt.API/Program.cs",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  87,
+                       "hash":  "2c00f42b764b8134043380893434076b",
+                       "textRange":  {
+                                         "startLine":  87,
+                                         "endLine":  87,
+                                         "startOffset":  0,
+                                         "endOffset":  9
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Await RunAsync instead.",
+                       "effort":  "5min",
+                       "debt":  "5min",
+                       "tags":  [
+                                    "async-await"
+                                ],
+                       "creationDate":  "2026-11-27T21:56:59+0000",
+                       "updateDate":  "2026-12-07T21:37:06+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "COMPLETE",
+                       "cleanCodeAttributeCategory":  "INTENTIONAL",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "RELIABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "78d92692-dee6-4b6d-91d1-3a4235eed8c9",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJScN5rkeVm8kh4yY4-",
+                       "rule":  "external_roslyn:CA1862",
+                       "severity":  "INFO",
+                       "component":  "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/AuthController.cs",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  32,
+                       "hash":  "43fb08bf49182282959741ffbe804fc3",
+                       "textRange":  {
+                                         "startLine":  32,
+                                         "endLine":  32,
+                                         "startOffset":  27,
+                                         "endOffset":  62
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Prefer using \u0027string.Equals(string, StringComparison)\u0027 to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using \u0027StringComparison.OrdinalIgnoreCase\u0027",
+                       "effort":  "0min",
+                       "debt":  "0min",
+                       "tags":  [
+
+                                ],
+                       "creationDate":  "2026-11-27T21:56:58+0000",
+                       "updateDate":  "2026-12-07T21:37:06+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "externalRuleEngine":  "roslyn",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "MAINTAINABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "78d92692-dee6-4b6d-91d1-3a4235eed8c9",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJScN5rkeVm8kh4yY49",
+                       "rule":  "external_roslyn:CA1862",
+                       "severity":  "INFO",
+                       "component":  "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/AuthController.cs",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  80,
+                       "hash":  "d36316b84eba2aa92a3ec756f0ec9529",
+                       "textRange":  {
+                                         "startLine":  80,
+                                         "endLine":  80,
+                                         "startOffset":  38,
+                                         "endOffset":  73
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "Prefer using \u0027string.Equals(string, StringComparison)\u0027 to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using \u0027StringComparison.OrdinalIgnoreCase\u0027",
+                       "effort":  "0min",
+                       "debt":  "0min",
+                       "tags":  [
+
+                                ],
+                       "creationDate":  "2026-11-27T21:56:58+0000",
+                       "updateDate":  "2026-12-07T21:37:06+0000",
+                       "type":  "CODE_SMELL",
+                       "organization":  "55-alt",
+                       "externalRuleEngine":  "roslyn",
+                       "cleanCodeAttribute":  "CONVENTIONAL",
+                       "cleanCodeAttributeCategory":  "CONSISTENT",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "MAINTAINABILITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "78d92692-dee6-4b6d-91d1-3a4235eed8c9",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   },
+                   {
+                       "key":  "AaJScN4HkeVm8kh4yY48",
+                       "rule":  "csharpsquid:S2068",
+                       "severity":  "MAJOR",
+                       "component":  "55-alt_FixIt-PostgreSQL:FixIt.API/appsettings.json",
+                       "project":  "55-alt_FixIt-PostgreSQL",
+                       "line":  3,
+                       "hash":  "d11d6c53c2a6fff18b639391212ecd80",
+                       "textRange":  {
+                                         "startLine":  3,
+                                         "endLine":  3,
+                                         "startOffset":  26,
+                                         "endOffset":  104
+                                     },
+                       "flows":  [
+
+                                 ],
+                       "status":  "OPEN",
+                       "message":  "\"password\" detected here, make sure this is not a hard-coded credential.",
+                       "effort":  "30min",
+                       "debt":  "30min",
+                       "tags":  [
+                                    "cwe",
+                                    "former-hotspot",
+                                    "secret"
+                                ],
+                       "creationDate":  "2026-11-27T21:56:57+0000",
+                       "updateDate":  "2026-12-07T21:37:06+0000",
+                       "type":  "VULNERABILITY",
+                       "organization":  "55-alt",
+                       "cleanCodeAttribute":  "TRUSTWORTHY",
+                       "cleanCodeAttributeCategory":  "RESPONSIBLE",
+                       "impacts":  [
+                                       {
+                                           "softwareQuality":  "SECURITY",
+                                           "severity":  "MEDIUM"
+                                       }
+                                   ],
+                       "issueStatus":  "OPEN",
+                       "projectName":  "FixIt-PostgreSQL",
+                       "internalTags":  [
+
+                                        ],
+                       "lastChangeAnalysisUuid":  "78d92692-dee6-4b6d-91d1-3a4235eed8c9",
+                       "lastChangeSource":  "ANALYSIS",
+                       "producer":  "SCANNER"
+                   }
+               ],
+    "components":  [
+                       {
+                           "organization":  "55-alt",
+                           "key":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                           "uuid":  "AaJQy9cN85XLVqc204t_",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "detail-signalement.html",
+                           "longName":  "fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html",
+                           "path":  "fixit-frontend/src/app/pages/detail-signalement/detail-signalement.html"
+                       },
+                       {
+                           "organization":  "55-alt",
+                           "key":  "55-alt_FixIt-PostgreSQL",
+                           "uuid":  "AaJQy1ztl6mJFJzVn4E-",
+                           "enabled":  true,
+                           "qualifier":  "TRK",
+                           "name":  "FixIt-PostgreSQL",
+                           "longName":  "FixIt-PostgreSQL"
+                       },
+                       {
+                           "organization":  "55-alt",
+                           "key":  "55-alt_FixIt-PostgreSQL:FixIt.API/appsettings.json",
+                           "uuid":  "AaJScNtwkeVm8kh4yY4s",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "appsettings.json",
+                           "longName":  "FixIt.API/appsettings.json",
+                           "path":  "FixIt.API/appsettings.json"
+                       },
+                       {
+                           "organization":  "55-alt",
+                           "key":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.ts",
+                           "uuid":  "AaJQy9cN85XLVqc204t-",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "detail-signalement.ts",
+                           "longName":  "fixit-frontend/src/app/pages/detail-signalement/detail-signalement.ts",
+                           "path":  "fixit-frontend/src/app/pages/detail-signalement/detail-signalement.ts"
+                       },
+                       {
+                           "organization":  "55-alt",
+                           "key":  "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/AuthController.cs",
+                           "uuid":  "AaJScNtwkeVm8kh4yY4t",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "AuthController.cs",
+                           "longName":  "FixIt.API/Controllers/AuthController.cs",
+                           "path":  "FixIt.API/Controllers/AuthController.cs"
+                       },
+                       {
+                           "organization":  "55-alt",
+                           "key":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/dashboard/dashboard.html",
+                           "uuid":  "AaJQy9cM85XLVqc204to",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "dashboard.html",
+                           "longName":  "fixit-frontend/src/app/pages/dashboard/dashboard.html",
+                           "path":  "fixit-frontend/src/app/pages/dashboard/dashboard.html"
+                       },
+                       {
+                           "organization":  "55-alt",
+                           "key":  "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/SignalementsController.cs",
+                           "uuid":  "AaJScNtwkeVm8kh4yY4w",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "SignalementsController.cs",
+                           "longName":  "FixIt.API/Controllers/SignalementsController.cs",
+                           "path":  "FixIt.API/Controllers/SignalementsController.cs"
+                       },
+                       {
+                           "organization":  "55-alt",
+                           "key":  "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/UtilisateursController.cs",
+                           "uuid":  "AaJScNtwkeVm8kh4yY4u",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "UtilisateursController.cs",
+                           "longName":  "FixIt.API/Controllers/UtilisateursController.cs",
+                           "path":  "FixIt.API/Controllers/UtilisateursController.cs"
+                       },
+                       {
+                           "organization":  "55-alt",
+                           "key":  "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                           "uuid":  "AaJQy9cN85XLVqc204tw",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "utilisateurs.html",
+                           "longName":  "fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html",
+                           "path":  "fixit-frontend/src/app/pages/utilisateurs/utilisateurs.html"
+                       },
+                       {
+                           "organization":  "55-alt",
+                           "key":  "55-alt_FixIt-PostgreSQL:FixIt.API/Program.cs",
+                           "uuid":  "AaJScNtwkeVm8kh4yY4y",
+                           "enabled":  true,
+                           "qualifier":  "FIL",
+                           "name":  "Program.cs",
+                           "longName":  "FixIt.API/Program.cs",
+                           "path":  "FixIt.API/Program.cs"
+                       }
+                   ],
+    "organizations":  [
+                          {
+                              "key":  "55-alt",
+                              "name":  "Nour_Kh"
+                          }
+                      ],
+    "facets":  [
+
+               ]
+}
