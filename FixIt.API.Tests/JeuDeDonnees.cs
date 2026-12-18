@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using FixIt.API.DTOs;
+using FixIt.API.Services;
 
 namespace FixIt.API.Tests;
 
@@ -76,7 +77,8 @@ public static class JeuDeDonnees
         }
 
         var utilisateur = new ClaimsPrincipal(new ClaimsIdentity(claims, "Test"));
-        return new SignalementsController(contexte)
+        var service = new SignalementService(contexte, new NotificationService(contexte));
+        return new SignalementsController(service)
         {
             ControllerContext = new ControllerContext
             {
