@@ -91,3 +91,4 @@ app.MapControllers();
 
 // 13. Démarrage du Backend
 await app.RunAsync();
+public partial class Program { }
