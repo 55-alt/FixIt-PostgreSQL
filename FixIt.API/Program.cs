@@ -15,8 +15,10 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<FixItDbContext>(options =>
     options.UseNpgsql(connectionString));
 
-// 2. Enregistrement du service d'authentification et du schéma JWT
+// 2. Enregistrement des services métier, d'authentification et du schéma JWT
 builder.Services.AddSingleton<AuthService>();
+builder.Services.AddScoped<NotificationService>();
+builder.Services.AddScoped<SignalementService>();
 
 builder.Services.AddAuthentication("FixItJwt")
     .AddScheme<AuthenticationSchemeOptions, FixItJwtAuthenticationHandler>("FixItJwt", null);
