@@ -64,6 +64,7 @@ echo "=== Analyse SonarCloud de $REF (commit $SHA) -> $OUT ==="
     /d:sonar.host.url="$SONAR_HOST_URL" \
     /d:sonar.token="$SONAR_TOKEN" \
     /d:sonar.exclusions="**/bin/**,**/obj/**,**/node_modules/**,**/dist/**,**/*.spec.ts,docs/**,scripts/**" \
+    /d:sonar.coverage.exclusions="**/Program.cs,**/Data/DbSeeder.cs,**/Migrations/**" \
     /d:sonar.scanner.scanAll=true
 
   dotnet build FixIt.API/FixIt.API.csproj --no-incremental
