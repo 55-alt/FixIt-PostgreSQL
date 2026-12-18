@@ -132,7 +132,84 @@ npm start
 L'application web est accessible sur `http://localhost:4200`.
 
 ---
+---
 
+## Base de données
+
+Base PostgreSQL `fixit_db`, schéma géré par EF Core via `FixItDbContext`
+(`FixIt.API/Data/FixItDbContext.cs`) et initialisé au démarrage de l'API par
+`DbSeeder.InitialiserAsync` (`FixIt.API/Data/DbSeeder.cs`).
+
+### Tables
+
+#### `Utilisateurs`
+
+| Colonne | Type | Contraintes | Description |
+| :--- | :--- | :--- | :--- |
+| `Id` | integer | PK, identity | Identifiant |
+| `NomComplet` | text | NOT NULL | Nom affiché |
+| `Email` | text | NOT NULL, UNIQUE | Identifiant de connexion (index unique `IX_Utilisateurs_Email`) |
+| `MotDePasseHash` | text | NOT NULL | Hachage PBKDF2-SHA256 (jamais de mot de passe en clair) |
+| `Role` | text | NOT NULL, défaut `User` | `User`, `Technician`, `Admin` |
+| `Specialite` | text | NULL | Spécialité (techniciens) |
+| `DateInscription` | timestamp | NOT NULL | Date de création du compte |
+| `Actif` | boolean | NOT NULL, défaut `true` | Compte activé |
+
+#### `Signalements`
+
+| Colonne | Type | Contraintes | Description |
+| :--- | :--- | :--- | :--- |
+| `Id` | integer | PK, identity | Identifiant |
+| `Titre` | text | NOT NULL | Titre court |
+| `Categorie` | text | NOT NULL | `Matériel`, `Réseau`, `Logiciel`, `Autre` |
+| `Priorite` | text | NOT NULL | `Critique`, `Haute`, `Moyenne`, `Basse` |
+| `Description` | text | NOT NULL | Description détaillée |
+| `Statut` | text | NOT NULL, défaut `En attente` | `En attente`, `En cours`, `En attente d'information`, `Résolu`, `Fermé`, `Rejeté` |
+| `DateCreation` | timestamp | NOT NULL | Date de déclaration |
+| `DateMiseAJour` | timestamp | NULL | Dernière modification |
+| `CommentaireResolution` | text | NULL | Note de résolution |
+| `CreateurId` | integer | FK → `Utilisateurs.Id`, ON DELETE SET NULL, nullable | Demandeur |
+| `TechnicienId` | integer | FK → `Utilisateurs.Id`, ON DELETE SET NULL, nullable | Technicien affecté |
+
+#### `Commentaires`
+
+| Colonne | Type | Contraintes | Description |
+| :--- | :--- | :--- | :--- |
+| `Id` | integer | PK, identity | Identifiant |
+| `Contenu` | text | NOT NULL | Texte du commentaire |
+| `DateCreation` | timestamp | NOT NULL | Date |
+| `SignalementId` | integer | FK → `Signalements.Id`, ON DELETE CASCADE | Ticket concerné |
+| `AuteurId` | integer | FK → `Utilisateurs.Id`, ON DELETE CASCADE | Auteur |
+
+#### `Notifications`
+
+| Colonne | Type | Contraintes | Description |
+| :--- | :--- | :--- | :--- |
+| `Id` | integer | PK, identity | Identifiant |
+| `Message` | text | NOT NULL | Texte de la notification |
+| `Type` | text | NOT NULL, défaut `Info` | `Creation`, `Affectation`, `Statut`, `Resolution`, `Commentaire` |
+| `EstLue` | boolean | NOT NULL, défaut `false` | État de lecture |
+| `DateCreation` | timestamp | NOT NULL | Date d'émission |
+| `UtilisateurId` | integer | FK → `Utilisateurs.Id`, ON DELETE CASCADE | Destinataire |
+| `SignalementId` | integer | NULL (lien logique, sans FK déclarée dans `FixItDbContext`) | Ticket concerné |
+
+### Relations
+
+- Un **Utilisateur** peut créer plusieurs **Signalements** (`CreateurId`) et en traiter plusieurs (`TechnicienId`) — suppression d'un utilisateur → `SET NULL` sur les signalements.
+- Un **Signalement** possède plusieurs **Commentaires** (suppression en cascade).
+- Un **Commentaire** appartient à un **Signalement** et a un **Auteur** (suppression en cascade).
+- Un **Utilisateur** reçoit plusieurs **Notifications** (suppression en cascade).
+- Un **Signalement** est référencé par plusieurs **Notifications** via `SignalementId` (lien logique, sans contrainte FK déclarée dans le contexte).
+
+### Initialisation
+
+Au démarrage (`FixIt.API/Program.cs`, section « Initialisation automatique du schéma »), l'API appelle `DbSeeder.InitialiserAsync(dbContext, authService)` qui :
+1. crée les tables si elles n'existent pas (`CREATE TABLE IF NOT EXISTS`),
+2. insère les 4 comptes de démonstration (`admin@fixit.com`, `tech@fixit.com`, `sophie.tech@fixit.com`, `user@fixit.com`) et quelques signalements d'exemple.
+
+### Supervision
+
+L'API expose `GET /health` (I6) qui vérifie la connexion PostgreSQL via `AspNetCore.HealthChecks.NpgSql`. Cet endpoint est utilisé par le smoke test post-déploiement (I12).
 ## Comptes de Démonstration
 
 | Rôle | Email | Mot de passe | Spécialité / Périmètre |
