@@ -218,3 +218,35 @@ L'API expose `GET /health` (I6) qui vérifie la connexion PostgreSQL via `AspNet
 | **Technicien 1** | `tech@fixit.com` | `Tech123!` | Réseau & Infrastructure |
 | **Technicien 2** | `sophie.tech@fixit.com` | `Tech123!` | Matériel & Postes de travail |
 | **Demandeur (`User`)** | `user@fixit.com` | `User123!` | Utilisateur déclarant |
+
+
+## Intégration Continue (CI) & Quality Gate
+
+> Section maintenue par **Nour Khemissi** (Maintenabilité, Efficience, CI & Quality Gate — tâches `I3`, `M10`, `C1`, `C8`).
+
+Le dépôt intègre un pipeline d'Intégration Continue GitHub Actions (`.github/workflows/ci.yml`) déclenché automatiquement sur chaque `push` et `pull_request` vers `develop` et `main` :
+
+1. **Build :** compilation du backend (`FixIt.API`, .NET 10) et du frontend (`fixit-frontend`, Angular 20).
+2. **Tests automatisés & Couverture :** exécution automatique de `FixIt.API.Tests` (xUnit) avec génération du rapport de couverture OpenCover (Coverlet).
+3. **Analyse statique SonarCloud (ISO/IEC 5055) :** scan complet C# / TypeScript / HTML / CSS avec exclusions de couverture sur les fichiers techniques (`Program.cs`, `DbSeeder.cs`, `Migrations`) et attente du verdict (`sonar.qualitygate.wait=true`).
+4. **Publication des artefacts :** génération des livrables compilés (`fixit-api-release` et `fixit-frontend-dist`).
+
+### Quality Gate bloquant
+
+Les branches **`develop`** et **`main`** sont protégées (GitHub *Branch protection rules*) : toute modification doit passer par une Pull Request et valider **4 contrôles obligatoires (`Required`)** avant le Merge :
+- `1. Build (Backend .NET 10 & Frontend Angular 20)`
+- `2. Tests automatisés & Couverture`
+- `3. Analyse statique SonarCloud (ISO 5055)`
+- `SonarCloud Code Analysis` (Quality Gate officiel **`Sonar way`** : Note A en Maintenabilité/Fiabilité/Sécurité, duplication < 3 %, couverture sur le nouveau code ≥ 80 %)
+
+- **Tableau de bord SonarCloud :** https://sonarcloud.io/project/overview?id=55-alt_FixIt-PostgreSQL
+
+### Commandes locales de vérification
+
+```bash
+# Lancer la suite de tests backend (.NET 10 / xUnit)
+dotnet test FixIt.API.Tests/FixIt.API.Tests.csproj
+
+# Rejouer l'analyse SonarCloud sur un tag donné (ex: v0-baseline ou v1-final)
+SONAR_TOKEN=<votre_token> scripts/mesure-sonar.sh v0-baseline v0
+```
