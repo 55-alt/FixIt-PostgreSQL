@@ -4,7 +4,8 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Testcontainers.PostgreSql;
-
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Configuration;
 namespace FixIt.API.Tests.Integration;
 
 /// <summary>
@@ -21,23 +22,45 @@ public class FixItApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         .WithPassword("test")
         .Build();
 
-    protected override void ConfigureWebHost(IWebHostBuilder builder)
+
+
+protected override void ConfigureWebHost(IWebHostBuilder builder)
+{
+    builder.UseEnvironment("Testing");
+
+    builder.ConfigureAppConfiguration((ctx, config) =>
     {
-        builder.UseEnvironment("Testing");
-
-        builder.ConfigureServices(services =>
+        config.AddInMemoryCollection(new Dictionary<string, string?>
         {
-            // Retire le DbContext configuré pour la production
-            var descriptor = services.SingleOrDefault(
-                d => d.ServiceType == typeof(DbContextOptions<FixItDbContext>));
-            if (descriptor != null)
-                services.Remove(descriptor);
-
-            // Rebranche le DbContext sur le conteneur PostgreSQL éphémère
-            services.AddDbContext<FixItDbContext>(options =>
-                options.UseNpgsql(_postgres.GetConnectionString()));
+            ["ConnectionStrings:DefaultConnection"] = _postgres.GetConnectionString()
         });
-    }
+    });
+
+    builder.ConfigureServices(services =>
+    {
+        // 1. Remplacer le DbContext
+        var descriptor = services.SingleOrDefault(
+            d => d.ServiceType == typeof(DbContextOptions<FixItDbContext>));
+        if (descriptor != null)
+            services.Remove(descriptor);
+
+        services.AddDbContext<FixItDbContext>(options =>
+            options.UseNpgsql(_postgres.GetConnectionString()));
+
+        // 2. Vider les health checks enregistrés par Program.cs
+        services.Configure<HealthCheckServiceOptions>(options =>
+        {
+            options.Registrations.Clear();
+        });
+
+        // 3. Ré-enregistrer le health check Npgsql avec la chaîne Testcontainers
+        services.AddHealthChecks()
+            .AddNpgSql(
+                _postgres.GetConnectionString(),
+                name: "postgresql",
+                tags: new[] { "db", "ready" });
+    });
+}
 
     public async Task InitializeAsync()
     {
