@@ -41,3 +41,42 @@ L'IA a accéléré la génération du squelette des tests, des jeux de données 
 - Couverture : **98,4 % lignes / 92,9 % branches / 100 % méthodes** (I2)
 - `lizard FixIt.API/Controllers/SignalementsController.cs -l csharp -C 9` → **No thresholds exceeded** (I5)
 - `curl http://localhost:5012/health` → **Healthy** (I6)
+
+
+---
+
+## Nour — M10, I3, A5/A6, I4, I14
+
+### Outils utilisés
+- **Antigravity** (assistant de développement et de relecture technique)
+
+### Tâches réalisées avec l'appui de l'IA
+- **I3 & M10** (PR #9) : aide à la structuration du pipeline CI (`.github/workflows/ci.yml`) et du script de mesure reproductible SonarCloud (`scripts/mesure-sonar.sh`).
+- **Phase 3 Analyse** (PR #20) : aide à la mise en forme des diagrammes d'Ishikawa (Modularité, Modifiabilité, Efficience) et à la structuration du plan d'action (`docs/analyse/plan-action-nour.md`) à partir des mesures `v0`.
+- **I4** (PR #21 & PR #29) : appui au plan de refactoring de `SignalementsController.cs` (extraction de `SignalementService.cs`, `NotificationService.cs` et `SignalementResultat.cs`) et à la correction des 13 Code Smells majeurs (`Program.cs`, `utilisateurs.html`, `detail-signalement.html`).
+- **I14** (PR #29) : aide à la rédaction du squelette de mes tests unitaires dans `FixIt.API.Tests/SignalementServiceTests.cs`.
+
+### Ce qui a été conservé
+- Le pipeline CI en 4 étapes (Build, Tests/Couverture, SonarCloud, Artefacts) et le script d'export JSON `scripts/mesure-sonar.sh`.
+- La séparation Controller / Service (`SignalementsController.cs` ramené de 650 à 135 lignes, 0 appel direct à `FixItDbContext`) sans modifier aucune route HTTP ni aucun contrat JSON.
+- Les 13 corrections de Code Smells majeurs (`csharpsquid:S6966` et `Web:S6853`) et les 13 cas de tests unitaires dans `SignalementServiceTests.cs`.
+
+### Ce qui a été modifié
+- Les diagrammes d'Ishikawa initiaux, adaptés à **3 catégories prouvées dans le projet** au lieu d'un découpage 5M générique.
+- Le plan d'action recentré strictement sur mes axes Qualité (Modularité, Modifiabilité, Efficience) sans mélanger les actions DevOps.
+- La résolution du conflit Git avec la PR #26 de Raja lors de la PR #29, afin de conserver intégralement son endpoint `/health` (`Program.cs`, `FixIt.API.csproj`) et `docs/IA.md`.
+- L'adaptation d'une ligne dans `FixIt.API.Tests/JeuDeDonnees.cs` pour injecter `SignalementService` dans `SignalementsController`.
+
+### Ce qui a été rejeté
+- Les causes génériques ou non prouvées dans l'analyse (ex. considérer l'absence de Pull Requests sur `v0` comme un défaut alors que la base initiale a été développée individuellement, ou la pression temporelle sans preuve factuelle).
+- La modification automatique des 8 alertes `INFO` `CA1862` (`.ToLower()` dans les requêtes LINQ) : rejetée car EF Core / PostgreSQL ne traduit pas `StringComparison.OrdinalIgnoreCase` à l'identique en SQL.
+- Toute modification hors de mon périmètre (duplication CSS déjà traitée par Takoua en PR #16, bugs HTML de Fiabilité de Raja, secrets `appsettings.json` de Youssef).
+
+### Analyse critique
+L'assistant a été utile pour structurer le plan de refactoring, formater la documentation et accélérer l'écriture de code répétitif, mais il a nécessité un contrôle constant : plusieurs suggestions initiales étaient trop génériques (catégories 5M non fondées), dépassaient mon périmètre ou risquaient de modifier le comportement SQL. Chaque fichier a été relu, vérifié contre le code réel, compilé et validé par les tests avant d'être intégré.
+
+### Vérification
+- `dotnet build FixIt.API/FixIt.API.csproj` → **0 erreur, 0 avertissement**
+- `npm --prefix fixit-frontend run build` → **0 erreur** (PR #21)
+- `dotnet test FixIt.API.Tests/FixIt.API.Tests.csproj` → **117/117 réussis** (104 tests de non-régression + 13 cas unitaires `SignalementServiceTests`)
+- Pipeline CI + SonarCloud sur la PR #29 → **5 checks passed**, **Quality Gate passed ✅**, **96,1 % Coverage on New Code**, **0,0 % Duplication**
