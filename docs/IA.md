@@ -80,3 +80,50 @@ L'assistant a été utile pour structurer le plan de refactoring, formater la do
 - `npm --prefix fixit-frontend run build` → **0 erreur** (PR #21)
 - `dotnet test FixIt.API.Tests/FixIt.API.Tests.csproj` → **117/117 réussis** (104 tests de non-régression + 13 cas unitaires `SignalementServiceTests`)
 - Pipeline CI + SonarCloud sur la PR #29 → **5 checks passed**, **Quality Gate passed ✅**, **96,1 % Coverage on New Code**, **0,0 % Duplication**
+
+
+---
+
+## Youssef — I8, I10
+
+### Outils utilisés
+- **DeepSeek** (assistant de code et de rédaction technique)
+- **Claude AI** (assistant de code)
+
+### Tâches réalisées avec l'appui de l'IA
+- **I8** : retrait des secrets du code (clé JWT de secours dans `AuthService.cs`, chaîne de connexion dans `Program.cs` et `appsettings.json`, exemples dans `README.md` et `JOURNAL_DEVELOPPEMENT.md`), verrouillage de configuration, `.env.example`, politique de mot de passe (`MotDePasseFortAttribute`), alignement frontend sur 8 caractères (`register.ts`, `register.html`, `utilisateurs.ts`, `utilisateurs.html`), tests xUnit `PolitiqueMotDePasseTests`.
+- **I10** : `Dockerfile` multi-stage pour l'API (.NET 10, étape `sdk:10.0.404` puis `aspnet:10.0.15`, utilisateur non-root `app`), `compose.yaml` (API + PostgreSQL 16 + volume `pgdata` + healthchecks + verrouillage par `${VARIABLE:?message}`), `.dockerignore`, mesure de taille avant / après (`docs/mesures/intermediaire/i10-taille-image.md`), section « Lancer avec Docker Compose » dans le README.
+
+### Ce qui a été conservé
+- La lecture de `Jwt:Key` et de `ConnectionStrings:DefaultConnection` dans `IConfiguration`, sans valeur de secours ; exception si la clé est absente ou < 32 caractères.
+- La vérification de `Jwt:Key` **en tête** de `Program.cs`, avant le `try/catch` de démarrage (l'erreur doit être fatale, pas avalée).
+- L'attribut `MotDePasseFort` (8 caractères, lettre + chiffre, mots de passe courants refusés) et les 9 cas xUnit.
+- Le multi-stage Docker : `sdk:10.0.404` pour compiler, `aspnet:10.0.15` pour exécuter, `curl` installé pour le healthcheck puis `USER app`.
+- `depends_on: condition: service_healthy` pour ordonner le démarrage base → API.
+- Les variables en `${VARIABLE:?message}` pour échouer clairement si le `.env` est incomplet.
+
+### Ce qui a été modifié
+- `FixIt.API.Tests/Integration/FixItApiFactory.cs` (fichier de Raja) : ajout de `UseSetting("ConnectionStrings:DefaultConnection", …)` et `UseSetting("Jwt:Key", clé aléatoire par test via `RandomNumberGenerator`), car l'API n'a plus de valeur de secours et le test doit fournir sa propre configuration.
+- Ligne 477 de `JOURNAL_DEVELOPPEMENT.md` : reformulée pour retirer l'exemple de chaîne de connexion.
+- Bloc « Configuration de PostgreSQL » du README : pointait vers `appsettings.json`, redirigé vers `dotnet user-secrets`.
+- Port PostgreSQL exposé sur `5433:5432` (et non `5432:5432`) pour éviter le conflit avec le service Windows PostgreSQL déjà lancé sur le poste.
+- Port API exposé sur `8080:5012` pour ne pas entrer en conflit avec `dotnet run` local.
+
+### Ce qui a été rejeté
+- L'ajout d'un symbole obligatoire dans le mot de passe : non retenu (NIST privilégie la longueur ; un symbole obligatoire pousse à `Azerty1!`).
+- L'exposition de PostgreSQL sur `5432:5432` dans `compose.yaml` : conflit garanti avec le service Windows local.
+- L'image `alpine` pour l'API : gain marginal, l'image `aspnet:10.0.15` suffit largement (371 MB contre 1,79 GB pour l'image simple).
+- Une règle de mot de passe miroir côté frontend (lettre + chiffre en `Validators.pattern`) : hors périmètre, le backend reste l'autorité.
+
+### Analyse critique
+L'IA a accéléré l'écriture du `Dockerfile` multi-stage, du `compose.yaml` et de l'attribut de validation, mais elle a nécessité un contrôle constant : c'est le test du verrou I8 (API lancée sans clé) qui a révélé que l'erreur était **avalée** par le `try/catch` de démarrage de `Program.cs` — la première proposition ne suffisait pas. La correction (vérification en tête de `Program.cs`) n'est venue qu'après avoir vu le comportement réel. De même, c'est `docker compose up` qui a montré que `addInMemoryCollection` dans `FixItApiFactory.cs` arrivait trop tard par rapport à la lecture de `ConnectionStrings` dans `Program.cs` : la correction (`UseSetting`) a été dictée par le comportement observé, pas par la première suggestion. Chaque fichier a été relu, compilé, exécuté et mesuré avant d'être conservé ; les ports hôte (8080, 5433) et les images de base ont été choisis après vérification des versions locales (`dotnet --list-runtimes`, `Get-Service *postgres*`).
+
+### Vérification
+- `dotnet test FixIt.API.Tests/FixIt.API.Tests.csproj` → **128/128 réussis**, 0 échec (dont 9 cas `PolitiqueMotDePasseTests`, 2 tests d'intégration `Testcontainers.PostgreSql`)
+- `npm --prefix fixit-frontend run build` → **OK** (après alignement 8 caractères)
+- Test du verrou I8 : sans `Jwt:Key`, `dotnet run --project FixIt.API` → `Unhandled exception. System.InvalidOperationException : Jwt__Key est absente ou trop courte (32 caractères minimum).`, aucun `Now listening`
+- `docker compose up --build -d` → **2 services `healthy`** (`db`, `api`) ; `Invoke-WebRequest http://localhost:8080/health` → **200**
+- `docker compose down` puis `up -d` → volume `pgdata` conservé, les deux services reviennent `healthy`
+- `docker compose down -v` → volume supprimé, base vierge au prochain démarrage
+- Sans `.env` : `docker compose up -d` → **4 erreurs d'interpolation** (`POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `ConnectionStrings__DefaultConnection`), aucun conteneur démarré
+- Taille image API : **1,79 GB** (mono-étape) → **371 MB** (multi-stage), soit **−79 %**
