@@ -49,7 +49,7 @@ export class Utilisateurs implements OnInit {
     email: new FormControl("", [Validators.required, Validators.email]),
     motDePasse: new FormControl("", [
       Validators.required,
-      Validators.minLength(6),
+      Validators.minLength(8),
     ]),
     role: new FormControl("Technician", [Validators.required]),
     specialite: new FormControl(""),

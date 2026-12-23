@@ -31,7 +31,7 @@ export class Register {
     specialite: new FormControl(""),
     motDePasse: new FormControl("", [
       Validators.required,
-      Validators.minLength(6),
+      Validators.minLength(8),
     ]),
     confirmationMotDePasse: new FormControl("", [Validators.required]),
   });
