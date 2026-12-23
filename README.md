@@ -162,6 +162,74 @@ L'application web est accessible sur `http://localhost:4200`.
 
 ---
 ---
+## Lancer avec Docker Compose
+
+L'application complète (API + PostgreSQL) démarre avec Docker Compose, sans installation locale de .NET ni de PostgreSQL. Seul Docker Desktop est nécessaire.
+
+### Prérequis
+
+- Docker Desktop lancé (Docker 29+ avec Compose v2)
+
+### Configuration
+
+Copier le modèle `.env.example` en `.env` à la racine, puis renseigner les valeurs :
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Variables attendues :
+
+| Variable | Rôle | Obligatoire |
+|---|---|---|
+| `POSTGRES_DB` | Nom de la base créée par PostgreSQL (ex. `fixit_db`) | oui |
+| `POSTGRES_USER` | Utilisateur PostgreSQL (ex. `fixit`) | oui |
+| `POSTGRES_PASSWORD` | Mot de passe de cet utilisateur (mot de passe fort) | oui |
+| `Jwt__Key` | Clé de signature des jetons JWT, 32 caractères minimum | oui |
+| `ConnectionStrings__DefaultConnection` | Chaîne de connexion complète, avec `Host=db` (nom du service Compose, pas `localhost`) | oui |
+
+Aucune valeur réelle n'est versionnée : `.env` est ignoré par Git (`.gitignore`).
+
+### Démarrer
+
+```powershell
+docker compose up --build -d
+```
+
+- L'API écoute sur `http://localhost:8080` (port hôte 8080 → conteneur 5012).
+- PostgreSQL écoute sur `localhost:5433` (port hôte 5433 → conteneur 5432 ; 5432 reste libre pour un PostgreSQL local).
+- L'ordre de démarrage est géré : l'API attend que la base soit `healthy`.
+
+Vérifier :
+
+```powershell
+docker compose ps
+Invoke-WebRequest http://localhost:8080/health | Select-Object StatusCode
+```
+
+Attendu : les deux services `healthy`, `StatusCode` 200.
+
+### Arrêter
+
+```powershell
+docker compose down
+```
+
+Le volume `pgdata` est conservé : les données de la base survivent. Pour repartir d'une base vierge :
+
+```powershell
+docker compose down -v
+```
+
+⚠️ `-v` supprime le volume, donc toutes les données. À réserver au développement.
+
+### Verrou de configuration
+
+L'API refuse de démarrer si `Jwt__Key` ou `ConnectionStrings__DefaultConnection` manquent. Le `compose.yaml` déclare chaque variable en `${VARIABLE:?message}` : si le `.env` est incomplet, `docker compose up` échoue avec un message clair avant même de créer un conteneur.
+
+### Taille de l'image
+
+L'image de l'API est construite en multi-stage : `sdk:10.0.404` pour compiler, `aspnet:10.0.15` pour exécuter, utilisateur `app` (non-root). Voir `docs/mesures/intermediaire/i10-taille-image.md` (mesure avant / après : 1,79 GB → 371 MB, soit −79 %).
 
 ## Base de données
 
