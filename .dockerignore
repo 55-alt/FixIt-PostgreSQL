@@ -1,0 +1,11 @@
+﻿# Contexte Docker : on exclut ce qui n'est pas nécessaire à l'API.
+.git
+**/bin
+**/obj
+**/node_modules
+fixit-frontend/dist
+FixIt.API.Tests
+docs
+.env
+.vs
+.vscode

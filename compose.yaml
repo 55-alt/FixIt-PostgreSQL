@@ -1,0 +1,47 @@
+﻿# compose.yaml — I10 (Youssef)
+# Sources :
+# - https://docs.docker.com/compose/compose-file/
+# - https://hub.docker.com/_/postgres (variables POSTGRES_*)
+# - https://docs.docker.com/compose/how-tos/startup-order/ (depends_on + healthcheck)
+# Variables lues dans .env (jamais commité), modèle dans .env.example.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB est requis dans .env}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER est requis dans .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD est requis dans .env}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5012
+      ConnectionStrings__DefaultConnection: ${ConnectionStrings__DefaultConnection:?ConnectionStrings__DefaultConnection est requise dans .env}
+      Jwt__Key: ${Jwt__Key:?Jwt__Key est requise dans .env (32 caracteres minimum)}
+    ports:
+      - "8080:5012"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:5012/health > /dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
