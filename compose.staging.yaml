@@ -1,0 +1,19 @@
+# compose.staging.yaml : environnement de STAGING (I11, Youssef)
+# Différences avec le développement :
+#   - l'image n'est pas construite : elle vient du registre (GHCR) avec un tag versionné ;
+#   - le port de la base n'est PAS publié (seule l'API est joignable) ;
+#   - ASPNETCORE_ENVIRONMENT vaut Staging ;
+#   - toutes les valeurs viennent d'un fichier .env.staging, jamais commité.
+#
+# Lancement (compose.override.yaml n'est PAS chargé quand on passe -f) :
+#   docker compose --env-file .env.staging -f compose.yaml -f compose.staging.yaml up -d --no-build --pull always
+#
+# Prérequis : docker login ghcr.io si l'image est privée (jeton fourni par la CI, jamais écrit ici).
+# Source : https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/
+services:
+  api:
+    image: "${IMAGE_NAME:?IMAGE_NAME est requis dans .env.staging, par exemple ghcr.io/organisation/fixit-api}:${IMAGE_TAG:?IMAGE_TAG est requis dans .env.staging, tag versionne}"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Staging
+    ports:
+      - "${API_PORT:-8080}:5012"

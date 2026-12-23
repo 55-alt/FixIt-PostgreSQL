@@ -1,0 +1,13 @@
+# compose.override.yaml : environnement de DÉVELOPPEMENT (I11, Youssef)
+# Docker Compose charge ce fichier automatiquement avec compose.yaml :
+#   docker compose up --build
+# Il publie les ports pour travailler en local. Le staging ne l'utilise pas
+# (il appelle compose.yaml + compose.staging.yaml explicitement).
+# Source : https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/
+services:
+  db:
+    ports:
+      - "5433:5432"   # accès direct à la base depuis le poste (psql, DBeaver)
+  api:
+    ports:
+      - "8080:5012"

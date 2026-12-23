@@ -1,6 +1,10 @@
-﻿# compose.yaml — I10 (Youssef)
+﻿# compose.yaml : socle commun à tous les environnements (I10 puis I11, Youssef)
+# Ce fichier ne contient ni port publié ni valeur propre à un environnement.
+#   - développement : compose.override.yaml, chargé automatiquement par `docker compose up`
+#   - staging       : compose.staging.yaml, à appeler explicitement (voir README)
 # Sources :
 # - https://docs.docker.com/compose/compose-file/
+# - https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/ (fusion de fichiers)
 # - https://hub.docker.com/_/postgres (variables POSTGRES_*)
 # - https://docs.docker.com/compose/how-tos/startup-order/ (depends_on + healthcheck)
 # Variables lues dans .env (jamais commité), modèle dans .env.example.
@@ -12,8 +16,6 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB est requis dans .env}
       POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER est requis dans .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD est requis dans .env}
-    ports:
-      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -23,6 +25,9 @@ services:
       retries: 10
 
   api:
+    # En développement l'image est construite localement (section build) ;
+    # en staging elle est tirée du registre avec un tag versionné (compose.staging.yaml).
+    image: ${IMAGE_NAME:-fixit-api}:${IMAGE_TAG:-dev}
     build:
       context: .
       dockerfile: Dockerfile
@@ -31,12 +36,10 @@ services:
       db:
         condition: service_healthy
     environment:
-      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
       ASPNETCORE_URLS: http://+:5012
       ConnectionStrings__DefaultConnection: ${ConnectionStrings__DefaultConnection:?ConnectionStrings__DefaultConnection est requise dans .env}
       Jwt__Key: ${Jwt__Key:?Jwt__Key est requise dans .env (32 caracteres minimum)}
-    ports:
-      - "8080:5012"
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:5012/health > /dev/null || exit 1"]
       interval: 10s
