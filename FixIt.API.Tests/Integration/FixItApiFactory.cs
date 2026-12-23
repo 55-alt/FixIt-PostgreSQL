@@ -7,6 +7,7 @@ using Testcontainers.PostgreSql;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Configuration;
 namespace FixIt.API.Tests.Integration;
+using System.Security.Cryptography;
 
 /// <summary>
 /// Factory de test d'intégration : démarre l'API complète en mémoire (WebApplicationFactory)
@@ -28,13 +29,10 @@ protected override void ConfigureWebHost(IWebHostBuilder builder)
 {
     builder.UseEnvironment("Testing");
 
-    builder.ConfigureAppConfiguration((ctx, config) =>
-    {
-        config.AddInMemoryCollection(new Dictionary<string, string?>
-        {
-            ["ConnectionStrings:DefaultConnection"] = _postgres.GetConnectionString()
-        });
-    });
+        // I8 : l'API n'a plus de valeur de secours, le test fournit ses propres réglages.
+    // UseSetting est lu avant Program.cs (ConfigureAppConfiguration arrive trop tard).
+    builder.UseSetting("ConnectionStrings:DefaultConnection", _postgres.GetConnectionString());
+    builder.UseSetting("Jwt:Key", Convert.ToBase64String(RandomNumberGenerator.GetBytes(48)));
 
     builder.ConfigureServices(services =>
     {

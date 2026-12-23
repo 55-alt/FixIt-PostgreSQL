@@ -15,11 +15,17 @@ public class AuthService
     private readonly byte[] _secretKey;
 
     public AuthService(IConfiguration configuration)
+{
+    var secret = configuration["Jwt:Key"];
+
+    if (string.IsNullOrWhiteSpace(secret) || secret.Length < 32)
     {
-        var secret = configuration["Jwt:Key"]
-            ?? "FixIt_SmartProblemReporter_SuperSecretKey_2026_SecureAuthToken_Minimum256Bits!";
-        _secretKey = Encoding.UTF8.GetBytes(secret);
+        throw new InvalidOperationException(
+            "Jwt__Key est absente ou trop courte (32 caractères minimum).");
     }
+
+    _secretKey = Encoding.UTF8.GetBytes(secret);
+}
 
     // 1. HACHAGE DU MOT DE PASSE (PBKDF2 + SHA256 + Sel aléatoire de 16 octets)
     public string HacherMotDePasse(string motDePasse)

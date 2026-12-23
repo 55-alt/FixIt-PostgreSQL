@@ -7,10 +7,15 @@ using FixIt.API.Services;
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
 var builder = WebApplication.CreateBuilder(args);
-
+var jwtKey = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtKey) || jwtKey.Length < 32)
+    throw new InvalidOperationException(
+        "Jwt__Key est absente ou trop courte (32 caractères minimum).");
+        
 // 1. Configuration de PostgreSQL via Npgsql Entity Framework Core
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? "Host=localhost;Port=5432;Database=fixit_db;Username=postgres;Password=postgres";
+    ?? throw new InvalidOperationException(
+        "ConnectionStrings__DefaultConnection est absente.");
 
 builder.Services.AddDbContext<FixItDbContext>(options =>
     options.UseNpgsql(connectionString));
