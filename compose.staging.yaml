@@ -1,15 +1,21 @@
-# compose.staging.yaml — override I12 (Raja)
-# Remplace le build local de compose.yaml par l'image GHCR taguée.
+# compose.staging.yaml — override staging (I11 + I12)
+# Fusion de l'override I12 (Raja : image GHCR, build désactivé) et des
+# spécificités staging I11 (Youssef : port API publié, ASPNETCORE_ENVIRONMENT).
 # Usage : docker compose -f compose.yaml -f compose.staging.yaml --env-file .env.staging up -d
 #
 # Le service `db` reste celui de compose.yaml (aucune surcharge ici).
 # Le service `api` est surchargé :
-#   - `build: null` désactive le build local (Docker Compose n'exécute plus `docker build`)
-#   - `image:` force l'image publiée sur GHCR (tag fourni via API_IMAGE_TAG)
-#   - `pull_policy: always` garantit que l'image tirée est la version publiée (pas une locale obsolète)
-# Les healthchecks et variables d'environnement restent ceux de compose.yaml.
+#   - `build: null` désactive le build local
+#   - `image:` force l'image publiée sur GHCR (tag via API_IMAGE_TAG)
+#   - `pull_policy: always` garantit l'image publiée (pas de cache local)
+#   - `ports:` publie l'API sur l'hôte (le socle compose.yaml n'a plus de port)
+#   - `environment: ASPNETCORE_ENVIRONMENT` force Staging
 services:
   api:
     build: null
     image: ghcr.io/55-alt/fixit-api:${API_IMAGE_TAG:-latest}
     pull_policy: always
+    environment:
+      ASPNETCORE_ENVIRONMENT: Staging
+    ports:
+      - "${API_PORT:-8080}:5012"

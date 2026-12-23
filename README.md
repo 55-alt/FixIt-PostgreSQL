@@ -231,6 +231,22 @@ L'API refuse de démarrer si `Jwt__Key` ou `ConnectionStrings__DefaultConnection
 
 L'image de l'API est construite en multi-stage : `sdk:10.0.404` pour compiler, `aspnet:10.0.15` pour exécuter, utilisateur `app` (non-root). Voir `docs/mesures/intermediaire/i10-taille-image.md` (mesure avant / après : 1,79 GB → 371 MB, soit −79 %).
 
+### Environnements (I11)
+
+Le `compose.yaml` est le socle commun (aucun port publié, aucune valeur propre à un environnement). Deux fichiers le spécialisent :
+
+| Environnement | Fichier | Comment lancer |
+|---|---|---|
+| Développement | `compose.override.yaml` (chargé automatiquement) | `docker compose up --build -d` |
+| Staging | `compose.staging.yaml` (à appeler explicitement) | `docker compose --env-file .env.staging -f compose.yaml -f compose.staging.yaml up -d --no-build` |
+
+- **Développement** : construit l'image localement, publie `5433:5432` (base) et `8080:5012` (API) pour le travail local.
+- **Staging** : tire l'image du registre (`IMAGE_NAME:IMAGE_TAG`), ne publie **pas** le port de la base, `ASPNETCORE_ENVIRONMENT=Staging`. Le fichier `.env.staging` (jamais commité) fournit les valeurs ; le modèle est `.env.staging.example`.
+
+Le staging utilise l'image publiée sur GHCR par la CI (I12), tirée via la variable `API_IMAGE_TAG` (le nom du dépôt `ghcr.io/55-alt/fixit-api` est figé dans `compose.staging.yaml`). Pour un test local avant I12, construire l'image avec le tag attendu : `docker build -t ghcr.io/55-alt/fixit-api:staging-local .` puis lancer la commande de staging **sans** `--pull always`.
+
+⚠️ **Volume partagé en local** : dev et staging utilisent le même nom de projet Compose (déduit du dossier), donc le même volume `pgdata`. Si tu changes `POSTGRES_PASSWORD` entre les deux, il faut `down -v` avant de relancer (PostgreSQL n'applique `POSTGRES_PASSWORD` qu'à la première initialisation). Pour séparer proprement les volumes : `docker compose -p fixit-staging --env-file .env.staging -f compose.yaml -f compose.staging.yaml up -d`.
+
 ## Base de données
 
 Base PostgreSQL `fixit_db`, schéma géré par EF Core via `FixItDbContext`
