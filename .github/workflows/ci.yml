@@ -166,6 +166,12 @@ jobs:
             COVERAGE_ARG="/d:sonar.cs.opencover.reportsPaths=TestResults/**/coverage.opencover.xml"
           fi
 
+          # SonarCloud Free évalue le Quality Gate sur les Pull Requests et sur la branche principale (main)
+          QG_WAIT_ARG=""
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ] || [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            QG_WAIT_ARG="/d:sonar.qualitygate.wait=true"
+          fi
+
           dotnet-sonarscanner begin \
             /o:"55-alt" \
             /k:"55-alt_FixIt-PostgreSQL" \
@@ -173,8 +179,8 @@ jobs:
             /d:sonar.token="$SONAR_TOKEN" \
             /d:sonar.exclusions="**/bin/**,**/obj/**,**/node_modules/**,**/dist/**,**/*.spec.ts,docs/**,scripts/**" \
             /d:sonar.coverage.exclusions="**/Program.cs,**/Data/DbSeeder.cs,**/Migrations/**" \
-            /d:sonar.qualitygate.wait=true \
             /d:sonar.scanner.scanAll=true \
+            $QG_WAIT_ARG \
             $COVERAGE_ARG
 
           dotnet build FixIt.API/FixIt.API.csproj --no-incremental
