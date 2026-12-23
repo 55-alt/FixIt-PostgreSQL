@@ -1,18 +1,20 @@
-# compose.staging.yaml : environnement de STAGING (I11, Youssef)
-# Différences avec le développement :
-#   - l'image n'est pas construite : elle vient du registre (GHCR) avec un tag versionné ;
-#   - le port de la base n'est PAS publié (seule l'API est joignable) ;
-#   - ASPNETCORE_ENVIRONMENT vaut Staging ;
-#   - toutes les valeurs viennent d'un fichier .env.staging, jamais commité.
+# compose.staging.yaml — override staging (I11 + I12)
+# Fusion de l'override I12 (Raja : image GHCR, build désactivé) et des
+# spécificités staging I11 (Youssef : port API publié, ASPNETCORE_ENVIRONMENT).
+# Usage : docker compose -f compose.yaml -f compose.staging.yaml --env-file .env.staging up -d
 #
-# Lancement (compose.override.yaml n'est PAS chargé quand on passe -f) :
-#   docker compose --env-file .env.staging -f compose.yaml -f compose.staging.yaml up -d --no-build --pull always
-#
-# Prérequis : docker login ghcr.io si l'image est privée (jeton fourni par la CI, jamais écrit ici).
-# Source : https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/
+# Le service `db` reste celui de compose.yaml (aucune surcharge ici).
+# Le service `api` est surchargé :
+#   - `build: null` désactive le build local
+#   - `image:` force l'image publiée sur GHCR (tag via API_IMAGE_TAG)
+#   - `pull_policy: always` garantit l'image publiée (pas de cache local)
+#   - `ports:` publie l'API sur l'hôte (le socle compose.yaml n'a plus de port)
+#   - `environment: ASPNETCORE_ENVIRONMENT` force Staging
 services:
   api:
-    image: "${IMAGE_NAME:?IMAGE_NAME est requis dans .env.staging, par exemple ghcr.io/organisation/fixit-api}:${IMAGE_TAG:?IMAGE_TAG est requis dans .env.staging, tag versionne}"
+    build: null
+    image: ghcr.io/55-alt/fixit-api:${API_IMAGE_TAG:-latest}
+    pull_policy: always
     environment:
       ASPNETCORE_ENVIRONMENT: Staging
     ports:
