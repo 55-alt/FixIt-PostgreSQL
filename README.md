@@ -107,13 +107,42 @@ FixIt/
 - **PostgreSQL 16/17** en écoute sur `localhost:5432`
 
 ### 1. Configuration de PostgreSQL (`fixit_db`)
-Vérifiez la chaîne de connexion PostgreSQL dans `FixIt.API/appsettings.json` :
-```json
-"ConnectionStrings": {
-  "DefaultConnection": "Host=localhost;Port=5432;Database=fixit_db;Username=postgres;Password=postgres"
-}
-```
+
+La chaîne de connexion à PostgreSQL et la clé de signature des jetons ne sont pas dans le dépôt. Elles se définissent avec `dotnet user-secrets` (voir « Lancer l'API en local ») ou par variables d'environnement.
+
 > Au démarrage de l'API, `DbSeeder` crée automatiquement la base `fixit_db` (si l'utilisateur PostgreSQL en a le droit) ainsi que les tables `Utilisateurs`, `Signalements`, `Commentaires` et `Notifications`, puis insère les données initiales.
+
+### Lancer l'API en local (configuration des secrets)
+
+L'API refuse de démarrer sans clé de signature des jetons (`Jwt:Key`, 32 caractères minimum) ni chaîne de connexion. Ces valeurs restent hors du dépôt. Une seule fois par poste, depuis la racine du dépôt :
+
+1. Générer une clé aléatoire et l'enregistrer :
+
+   ```powershell
+   $b = New-Object byte[] 48
+   [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
+   dotnet user-secrets set "Jwt:Key" ([Convert]::ToBase64String($b)) --project FixIt.API
+   ```
+
+2. Enregistrer la chaîne de connexion PostgreSQL (remplacer `<utilisateur>`, `<mot de passe>` et `<base>` par les vôtres) :
+
+   ```powershell
+   dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=<base>;Username=<utilisateur>;Password=<mot de passe>" --project FixIt.API
+   ```
+
+3. Vérifier les noms enregistrés (sans afficher les valeurs) :
+
+   ```powershell
+   dotnet user-secrets list --project FixIt.API | ForEach-Object { ($_ -split ' = ')[0] }
+   ```
+
+4. Lancer l'API :
+
+   ```powershell
+   dotnet run --project FixIt.API
+   ```
+
+Pour Docker, voir `.env.example` : copier en `.env` et renseigner les valeurs.
 
 ### 2. Lancer le Backend (.NET 10)
 ```bash

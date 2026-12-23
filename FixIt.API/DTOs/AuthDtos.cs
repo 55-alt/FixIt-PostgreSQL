@@ -13,7 +13,7 @@ public class RegisterDto
     public string Email { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Le mot de passe est obligatoire.")]
-    [MinLength(6, ErrorMessage = "Le mot de passe doit contenir au moins 6 caractères.")]
+    [MotDePasseFort]
     public string MotDePasse { get; set; } = string.Empty;
 
     public string? Specialite { get; set; }
@@ -60,7 +60,7 @@ public class CreerUtilisateurAdminDto
     public string Email { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Le mot de passe est obligatoire.")]
-    [MinLength(6, ErrorMessage = "Le mot de passe doit contenir au moins 6 caractères.")]
+    [MotDePasseFort]
     public string MotDePasse { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Le rôle est obligatoire.")]

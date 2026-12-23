@@ -474,7 +474,7 @@
 - **Travail réalisé** :
   1. **Remplacement du provider EF Core dans FixIt.API.csproj** : Utilisation de Npgsql.EntityFrameworkCore.PostgreSQL (10.0.0) sous .NET 10.0.
   2. **Configuration de ppsettings.json et Program.cs** :
-     - Ajout de ConnectionStrings:DefaultConnection pointant vers PostgreSQL (Host=localhost;Port=5432;Database=fixit_db;Username=postgres;Password=postgres).
+     - Ajout de ConnectionStrings:DefaultConnection pointant vers la base PostgreSQL locale fixit_db (hôte, port, utilisateur et mot de passe fournis par la configuration de l'environnement).
      - Activation de AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true) et branchement de options.UseNpgsql(connectionString).
   3. **Adaptation de DbSeeder.cs au dialecte SQL PostgreSQL** :
      - Remplacement des types et contraintes spécifiques (SERIAL PRIMARY KEY, BOOLEAN, TIMESTAMP, REFERENCES ... ON DELETE SET NULL / CASCADE, ADD COLUMN IF NOT EXISTS).

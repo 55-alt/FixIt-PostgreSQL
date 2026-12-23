@@ -41,9 +41,9 @@
 
             <div class="form-group">
                 <label for="motDePasse">Mot de passe *</label>
-                <input type="password" id="motDePasse" formControlName="motDePasse" placeholder="Minimum 6 caractères">
+                <input type="password" id="motDePasse" formControlName="motDePasse" placeholder="Minimum 8 caractères">
                 @if (registerForm.controls.motDePasse.touched && registerForm.controls.motDePasse.invalid) {
-                <small class="error-message">Le mot de passe doit contenir au moins 6 caractères.</small>
+                <small class="error-message">Le mot de passe doit contenir au moins 8 caractères.</small>
                 }
             </div>
 
