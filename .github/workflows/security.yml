@@ -1,0 +1,123 @@
+# Pipeline de sécurité (I9, Youssef) : Gitleaks, audit NuGet, audit npm, Trivy.
+# Séparé de ci.yml (Nour) pour ne pas interférer avec le Quality Gate SonarCloud.
+# Sources :
+# - gitleaks CLI : https://github.com/gitleaks/gitleaks
+# - dotnet list package --vulnerable : https://learn.microsoft.com/dotnet/core/tools/dotnet-list-package
+# - npm audit : https://docs.npmjs.com/cli/v10/commands/npm-audit
+# - trivy-action : https://github.com/aquasecurity/trivy-action
+
+name: Sécurité – Gitleaks, audits, Trivy
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # =========================================================================
+  # 1. GITLEAKS (secrets) — CLI directement, pas gitleaks-action
+  #    (pour éviter la dépendance à GITLEAKS_LICENSE pour les organisations)
+  # =========================================================================
+  gitleaks:
+    name: "1. Gitleaks (détection de secrets)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Gitleaks 8.30.1
+        run: |
+          wget -q https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          tar -xzf gitleaks_8.30.1_linux_x64.tar.gz
+          sudo mv gitleaks /usr/local/bin/
+          gitleaks version
+
+      - name: Lancer Gitleaks (working tree, règles du projet)
+        # --no-git : scanne les fichiers actuels (pas l'historique)
+        #   → évite de re-détecter les 6 secrets figés dans v0-baseline (corrigés en I8)
+        # --redact : masque les valeurs dans la sortie
+        # exit code 1 si détection → job en échec
+        run: |
+          gitleaks detect \
+            --no-git \
+            --source . \
+            --config scripts/mesure-securite/gitleaks.toml \
+            --redact \
+            --verbose
+
+  # =========================================================================
+  # 2. AUDIT NUGET (vulnérabilités .NET, FixIt.API uniquement — production)
+  #    Note : dotnet list package retourne toujours 0 même avec vulnérabilités,
+  #    on parse la sortie texte pour détecter.
+  # =========================================================================
+  nuget-audit:
+    name: "2. Audit NuGet (vulnérabilités .NET)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restaurer et auditer FixIt.API
+        run: |
+          dotnet restore FixIt.API/FixIt.API.csproj
+          OUTPUT=$(dotnet list FixIt.API/FixIt.API.csproj package --vulnerable --include-transitive 2>&1)
+          echo "$OUTPUT"
+          if echo "$OUTPUT" | grep -q "has no vulnerable packages"; then
+            echo "OK : aucune vulnérabilité NuGet."
+          else
+            echo "::error::Vulnérabilités NuGet détectées dans FixIt.API."
+            exit 1
+          fi
+
+  # =========================================================================
+  # 3. AUDIT NPM (vulnérabilités frontend, production uniquement)
+  #    --omit=dev : les 20 failles dev (baseline) ne sont pas livrées → ignorées
+  #    --audit-level=high : échoue si High ou Critical
+  # =========================================================================
+  npm-audit:
+    name: "3. Audit npm (production)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: fixit-frontend/package-lock.json
+
+      - run: npm ci --ignore-scripts
+        working-directory: fixit-frontend
+
+      - name: npm audit (production uniquement, High+)
+        run: npm audit --audit-level=high --omit=dev
+        working-directory: fixit-frontend
+
+  # =========================================================================
+  # 4. TRIVY (image Docker multi-stage de I10)
+  # =========================================================================
+  trivy:
+    name: "4. Trivy (vulnérabilités de l'image Docker)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construire l'image de l'API
+        run: docker build -t fixit-api:ci .
+
+      - name: Scanner l'image avec Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: 'fixit-api:ci'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: 'CRITICAL,HIGH'
+          vuln-type: 'os'

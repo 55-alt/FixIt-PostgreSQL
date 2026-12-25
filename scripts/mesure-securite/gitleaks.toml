@@ -2,6 +2,11 @@
 # Source : documentation Gitleaks (https://github.com/gitleaks/gitleaks), mécanisme "extend" et "rules".
 # Objectif : les règles par défaut ne détectent ni un mot de passe simple dans une chaîne de connexion,
 # ni un secret de secours écrit en dur après l'opérateur ??. Ces deux règles comblent ce manque.
+#
+# Allowlists (I9) : la documentation du projet (README, contrat-qualite.md, securite-v0.md)
+# et le fichier de règles lui-même contiennent volontairement des exemples `Password=` (indications
+# entre chevrons, description de la règle). Ces fichiers sont donc exclus de la règle
+# `fixit-mot-de-passe-chaine-connexion` pour éviter les faux positifs dans le pipeline.
 
 title = "FixIt - regles complementaires"
 
@@ -13,6 +18,15 @@ id = "fixit-mot-de-passe-chaine-connexion"
 description = "Mot de passe écrit dans une chaîne de connexion"
 regex = '''(?i)Password=[^;"'\s]{3,}'''
 keywords = ["password="]
+    [[rules.allowlists]]
+  description = "Exemples légitimes dans la documentation, le fichier de règles, et références de variables dans cd.yml (I9)"
+  paths = [
+    '''scripts/mesure-securite/gitleaks\.toml''',
+    '''README\.md''',
+    '''docs/contrat-qualite\.md''',
+    '''docs/mesures/v0/securite/securite-v0\.md''',
+    '''\.github/workflows/cd\.yml''',
+  ]
 
 [[rules]]
 id = "fixit-secret-de-secours-en-dur"

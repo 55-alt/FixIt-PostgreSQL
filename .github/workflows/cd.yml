@@ -17,8 +17,6 @@ on:
       - develop
   workflow_dispatch:
 
-# Permissions minimales au niveau workflow (lecture seule).
-# Les permissions d'écriture sont déclarées au niveau du job concerné (S8233).
 permissions:
   contents: read
 
@@ -34,7 +32,6 @@ jobs:
     name: "1. Build image Docker et push GHCR"
     runs-on: ubuntu-latest
 
-    # Seul ce job a besoin de packages: write pour pousser sur GHCR.
     permissions:
       contents: read
       packages: write
@@ -95,14 +92,26 @@ jobs:
       - name: Rendre deploy.sh exécutable
         run: chmod +x scripts/deploy.sh
 
+      # ---------------------------------------------------------------
+      # I9 (Youssef) : credentials via GitHub Secrets au lieu de valeurs
+      # en dur. CONTRIBUTING.md §5 : aucun secret dans le dépôt.
+      # Secrets attendus (Settings → Secrets and variables → Actions) :
+      #   STAGING_POSTGRES_PASSWORD
+      #   STAGING_JWT_KEY
+      #   STAGING_DB_CONNECTION
+      # ---------------------------------------------------------------
       - name: Préparer .env.staging (éphémère, dans le runner)
+        env:
+          POSTGRES_PASSWORD: ${{ secrets.STAGING_POSTGRES_PASSWORD }}
+          JWT_KEY: ${{ secrets.STAGING_JWT_KEY }}
+          DB_CONN: ${{ secrets.STAGING_DB_CONNECTION }}
         run: |
           cat > .env.staging <<EOF
           POSTGRES_DB=fixit_staging
           POSTGRES_USER=fixit
-          POSTGRES_PASSWORD=fixit_staging_pass
-          Jwt__Key=staging-jwt-key-uniquement-pour-la-ci-0123456789-ABCDEFGHIJKLMNOP
-          ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=fixit_staging;Username=fixit;Password=fixit_staging_pass
+          POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+          Jwt__Key=${JWT_KEY}
+          ConnectionStrings__DefaultConnection=${DB_CONN}
           EOF
 
       - name: Déployer sur staging
