@@ -100,7 +100,37 @@ jobs:
                 -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
             done
           fi
+      - name: Vérifier le seuil bloquant de couverture (≥ 60%)
+        run: |
+          XML=$(find TestResults -name "coverage.opencover.xml" | head -1)
+          if [ -z "$XML" ]; then
+            echo "❌ Aucun fichier coverage.opencover.xml trouvé"
+            exit 1
+          fi
+          echo "Rapport : $XML"
 
+          # OpenCover : le premier <Summary> est le résumé global.
+          # Attributs : numSequencePoints / visitedSequencePoints.
+          COVERAGE=$(awk '
+            /<Summary / {
+              if (match($0, /numSequencePoints="([0-9]+)"/, n) && match($0, /visitedSequencePoints="([0-9]+)"/, v)) {
+                if (n[1] > 0) printf "%.2f", (v[1] / n[1]) * 100
+                exit
+              }
+            }
+          ' "$XML")
+
+          if [ -z "$COVERAGE" ]; then
+            echo "❌ Impossible de lire la couverture dans $XML"
+            exit 1
+          fi
+
+          echo "Couverture de lignes mesurée : ${COVERAGE}% (seuil : 60%)"
+          if awk -v c="$COVERAGE" 'BEGIN { exit !(c < 60) }'; then
+            echo "❌ Seuil de couverture non atteint : ${COVERAGE}% < 60%"
+            exit 1
+          fi
+          echo "✅ Seuil de couverture respecté : ${COVERAGE}% ≥ 60%"
       - name: Publier le rapport de couverture pour les étapes suivantes
         uses: actions/upload-artifact@v4
         with:
