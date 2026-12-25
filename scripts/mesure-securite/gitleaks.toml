@@ -14,7 +14,6 @@ title = "FixIt - regles complementaires"
 [extend]
 useDefault = true
 
-# Allowlist globale (couvre les règles par défaut ET les règles projet)
 [[allowlists]]
 description = "Faux positifs documentés : exemples de doc, règles du projet, rapports de mesure SonarCloud, références de variables CI"
 paths = [

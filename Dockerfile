@@ -20,6 +20,7 @@ WORKDIR /app
 # curl sert uniquement au healthcheck de compose.yaml (installé avant de basculer sur "app").
 USER root
 RUN apt-get update \
+    && apt-get install -y --only-upgrade libc6 libc-bin login passwd \
     && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
 

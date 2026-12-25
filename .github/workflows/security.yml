@@ -19,10 +19,10 @@ permissions:
   contents: read
 
 jobs:
-  # =========================================================================
-  # 1. GITLEAKS (secrets) — CLI directement, pas gitleaks-action
-  #    (pour éviter la dépendance à GITLEAKS_LICENSE pour les organisations)
-  # =========================================================================
+  # ===========================================================================
+  # 1. GITLEAKS (secrets) : CLI directement, pas gitleaks-action
+  #    (évite la dépendance à GITLEAKS_LICENSE pour les organisations)
+  # ===========================================================================
   gitleaks:
     name: "1. Gitleaks (détection de secrets)"
     runs-on: ubuntu-latest
@@ -38,9 +38,9 @@ jobs:
 
       - name: Lancer Gitleaks (working tree, règles du projet)
         # --no-git : scanne les fichiers actuels (pas l'historique)
-        #   → évite de re-détecter les 6 secrets figés dans v0-baseline (corrigés en I8)
+        #   donc ne re-détecte pas les 6 secrets figés dans v0-baseline (corrigés en I8)
         # --redact : masque les valeurs dans la sortie
-        # exit code 1 si détection → job en échec
+        # code de sortie 1 si détection : le job échoue
         run: |
           gitleaks detect \
             --no-git \
@@ -49,11 +49,11 @@ jobs:
             --redact \
             --verbose
 
-  # =========================================================================
-  # 2. AUDIT NUGET (vulnérabilités .NET, FixIt.API uniquement — production)
-  #    Note : dotnet list package retourne toujours 0 même avec vulnérabilités,
-  #    on parse la sortie texte pour détecter.
-  # =========================================================================
+  # ===========================================================================
+  # 2. AUDIT NUGET (vulnérabilités .NET, FixIt.API uniquement)
+  #    dotnet list package retourne toujours 0, même avec des vulnérabilités :
+  #    on lit donc le texte de sortie pour décider.
+  # ===========================================================================
   nuget-audit:
     name: "2. Audit NuGet (vulnérabilités .NET)"
     runs-on: ubuntu-latest
@@ -76,11 +76,12 @@ jobs:
             exit 1
           fi
 
-  # =========================================================================
+  # ===========================================================================
   # 3. AUDIT NPM (vulnérabilités frontend, production uniquement)
-  #    --omit=dev : les 20 failles dev (baseline) ne sont pas livrées → ignorées
+  #    --omit=dev : les 20 failles des outils de développement (v0) ne sont pas
+  #    livrées, donc ignorées ici
   #    --audit-level=high : échoue si High ou Critical
-  # =========================================================================
+  # ===========================================================================
   npm-audit:
     name: "3. Audit npm (production)"
     runs-on: ubuntu-latest
@@ -96,13 +97,13 @@ jobs:
       - run: npm ci --ignore-scripts
         working-directory: fixit-frontend
 
-      - name: npm audit (production uniquement, High+)
+      - name: npm audit (production uniquement, High et plus)
         run: npm audit --audit-level=high --omit=dev
         working-directory: fixit-frontend
 
-  # =========================================================================
+  # ===========================================================================
   # 4. TRIVY (image Docker multi-stage de I10)
-  # =========================================================================
+  # ===========================================================================
   trivy:
     name: "4. Trivy (vulnérabilités de l'image Docker)"
     runs-on: ubuntu-latest
@@ -115,9 +116,9 @@ jobs:
       - name: Scanner l'image avec Trivy
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: 'fixit-api:ci'
-          format: 'table'
-          exit-code: '1'
+          image-ref: "fixit-api:ci"
+          format: "table"
+          exit-code: "1"
           ignore-unfixed: true
-          severity: 'CRITICAL,HIGH'
-          vuln-type: 'os'
+          severity: "CRITICAL,HIGH"
+          vuln-type: "os"
