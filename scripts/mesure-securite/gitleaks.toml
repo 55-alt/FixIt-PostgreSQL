@@ -1,32 +1,35 @@
 # Règles Gitleaks complémentaires pour FixIt (mesure de sécurité, Youssef).
-# Source : documentation Gitleaks (https://github.com/gitleaks/gitleaks), mécanisme "extend" et "rules".
+# Source : documentation Gitleaks (https://github.com/gitleaks/gitleaks), mécanisme "extend", "rules", "allowlists".
 # Objectif : les règles par défaut ne détectent ni un mot de passe simple dans une chaîne de connexion,
 # ni un secret de secours écrit en dur après l'opérateur ??. Ces deux règles comblent ce manque.
 #
-# Allowlists (I9) : la documentation du projet (README, contrat-qualite.md, securite-v0.md)
-# et le fichier de règles lui-même contiennent volontairement des exemples `Password=` (indications
-# entre chevrons, description de la règle). Ces fichiers sont donc exclus de la règle
-# `fixit-mot-de-passe-chaine-connexion` pour éviter les faux positifs dans le pipeline.
+# Allowlists globales (I9) : appliquent à TOUTES les règles (y compris celles par défaut chargées via
+# `useDefault = true`), pour éviter les faux positifs dans la documentation et les rapports de mesure.
+# Sources :
+# - https://github.com/gitleaks/gitleaks#configuration (allowlists)
+# - Rapport brut de sécurité v0 : docs/mesures/v0/securite/securite-v0.md §6
 
 title = "FixIt - regles complementaires"
 
 [extend]
 useDefault = true
 
+# Allowlist globale (couvre les règles par défaut ET les règles projet)
+[[allowlists]]
+description = "Faux positifs documentés : exemples de doc, règles du projet, rapports de mesure SonarCloud, références de variables CI"
+paths = [
+  '''scripts/mesure-securite/gitleaks\.toml''',
+  '''README\.md''',
+  '''docs/contrat-qualite\.md''',
+  '''docs/mesures/.*''',
+  '''\.github/workflows/cd\.yml''',
+]
+
 [[rules]]
 id = "fixit-mot-de-passe-chaine-connexion"
 description = "Mot de passe écrit dans une chaîne de connexion"
 regex = '''(?i)Password=[^;"'\s]{3,}'''
 keywords = ["password="]
-    [[rules.allowlists]]
-  description = "Exemples légitimes dans la documentation, le fichier de règles, et références de variables dans cd.yml (I9)"
-  paths = [
-    '''scripts/mesure-securite/gitleaks\.toml''',
-    '''README\.md''',
-    '''docs/contrat-qualite\.md''',
-    '''docs/mesures/v0/securite/securite-v0\.md''',
-    '''\.github/workflows/cd\.yml''',
-  ]
 
 [[rules]]
 id = "fixit-secret-de-secours-en-dur"
