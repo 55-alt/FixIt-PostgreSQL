@@ -162,6 +162,7 @@ jobs:
   analyse-statique:
     name: "3. Analyse statique SonarCloud (ISO 5055)"
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.base_ref == 'main')
     needs: tests
 
     steps:
