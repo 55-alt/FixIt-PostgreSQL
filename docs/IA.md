@@ -176,4 +176,7 @@ L'IA a été utilisée comme un outil d'assistance et non comme une source de va
 - `npx ng build` : compilation réussie après les corrections frontend.
 - `npx ng test --watch=false` : **14/14 tests réussis**.
 - Mesures Lighthouse réalisées sur six pages, avec trois exécutions par page.
-- Réduction du bundle initial de **440,53 kB à 297,51 kB**, soit environ **32,5 %** après le chargement différé.
+- Réduction du bundle initial de **440,53 kB à 297,77 kB**, soit environ **32,4 %** après le chargement différé.
+- Mesures Lighthouse finales : Performance **96**, Accessibilité **93**, TBT **222 ms** sur le dashboard.
+- Tests Angular : **14/14 réussis** ; tests backend : **133/133 réussis**.
+- Validation locale Docker Compose : API et PostgreSQL opérationnels, endpoint `/health` en HTTP 200.
