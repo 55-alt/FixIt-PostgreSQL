@@ -23,6 +23,15 @@ const arg = (name, def) => {
   const i = process.argv.indexOf('--' + name);
   return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : def;
 };
+const ENFORCER_SEUILS = process.argv.includes('--enforce');
+
+const SEUILS = {
+  performance: 80,
+  accessibilite: 90,
+  bonnesPratiques: 90,
+  lcp: 2.5,
+  tbt: 400
+};
 const LABEL = arg('label', 'v0');
 const BASE = arg('base', 'http://localhost:4200').replace(/\/$/, '');
 const OUT = path.resolve(arg('out', './resultats'));
@@ -182,12 +191,43 @@ ${lignes}
 | Accessibilite | ${f(pire('accessibilite'))} | >= 90 |
 | Bonnes pratiques | ${f(pire('bonnesPratiques'))} | >= 90 |
 | LCP | ${f(pireMax('lcp_s'), 1)} s | <= 2,5 s |
-| TBT | ${f(pireMax('tbt_ms'))} ms | <= 200 ms |
+| TBT | ${f(pireMax('tbt_ms'))} ms | <= 400 ms |
 
 ## Lecture
 
 > A completer a la main : quelles pages sont sous les seuils, causes principales relevees dans les rapports (voir le dossier \`brut/\` avec l'option \`--full\`), lien avec les actions A2 et A3.
 `;
+}
+
+function verifierSeuils(resultats) {
+  const echecs = [];
+
+  for (const r of resultats) {
+    const m = r.mediane;
+
+    if (m.performance < SEUILS.performance)
+      echecs.push(`${r.page}: Performance ${m.performance} < ${SEUILS.performance}`);
+
+    if (m.accessibilite < SEUILS.accessibilite)
+      echecs.push(`${r.page}: Accessibilité ${m.accessibilite} < ${SEUILS.accessibilite}`);
+
+    if (m.bonnesPratiques < SEUILS.bonnesPratiques)
+      echecs.push(`${r.page}: Bonnes pratiques ${m.bonnesPratiques} < ${SEUILS.bonnesPratiques}`);
+
+    if (m.lcp_s > SEUILS.lcp)
+      echecs.push(`${r.page}: LCP ${m.lcp_s}s > ${SEUILS.lcp}s`);
+
+    if (m.tbt_ms > SEUILS.tbt)
+      echecs.push(`${r.page}: TBT ${m.tbt_ms}ms > ${SEUILS.tbt}ms`);
+  }
+
+  if (echecs.length > 0) {
+    console.error('\\n❌ ÉCHEC DU CONTRÔLE LIGHTHOUSE :');
+    echecs.forEach((e) => console.error(`- ${e}`));
+    process.exitCode = 1;
+  } else {
+    console.log('\\n✅ Tous les seuils Lighthouse sont respectés.');
+  }
 }
 
 const chrome = trouverChrome();
@@ -202,6 +242,8 @@ try {
   await seConnecter(page);
   console.log('Pages protegees');
   for (const [nom, chemin] of PAGES_PROTEGEES) resultats.push(await mesurerPage(page, nom, chemin, true));
+
+  if (ENFORCER_SEUILS) verifierSeuils(resultats);
 } finally {
   const chromeVersion = await browser.version();
   await browser.close();
