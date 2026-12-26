@@ -527,6 +527,16 @@ L'application structurée de la démarche DMAIC sur l'axe **Maintenabilité** et
 - **Sur le code :** les 13 Code Smells majeurs ont été éliminés (PR #21) et `SignalementsController.cs` a été réduit de **650 à 135 lignes** (0 accès direct à la base de données) grâce à l'extraction de `SignalementService.cs` et `NotificationService.cs`, validée par **117 / 117 tests réussis** et **96,1 % de couverture sur le nouveau code** (PR #29).
 - **Sur le processus DevOps :** le pipeline CI en 4 étapes (PR #9) combiné au **Quality Gate bloquant (`C1`)** actif sur `develop` et `main` (PR #32) réduit le délai de détection de **7 jours 15 heures à moins de 2 minutes** et garantit durablement qu'aucune régression de compilation, de test ou de qualité ne pourra plus être fusionnée.
 
-## 6.2 Synthèse Takoua, Raja & Youssef
-<!-- À compléter par Takoua, Raja et Youssef -->
-*À compléter collectivement lors de la relecture finale (`C9`–`C10`).*
+### 6.2 Synthèse — Contribution Takoua
+
+Sur les axes **Efficacité de performance, Satisfaction et Infrastructure as Code (IaC)**, les améliorations apportées à FixIt ont permis d'améliorer les performances du frontend, son accessibilité et la reproductibilité de son environnement d'exécution.
+
+- **Performance frontend :** le chargement initial du JavaScript a été réduit de **440,53 kB à 297,77 kB**, soit une diminution d'environ **32,4 %**, notamment grâce au lazy loading. Le score Lighthouse Performance est passé de **77 à 96**, tandis que le Total Blocking Time (TBT) est passé de **1 076 ms à 222 ms**.
+- **Accessibilité :** les corrections sémantiques et ergonomiques, notamment l'ajout de repères de navigation, l'amélioration des libellés, des contrastes et de la hiérarchie des titres, ont permis de faire progresser le score Lighthouse Accessibility de **81 à 93**.
+- **Industrialisation et IaC :** la configuration Docker Compose permet de lancer l'API et PostgreSQL avec une configuration externalisée, un volume persistant et des contrôles de santé. Le fonctionnement local a été vérifié avec des services opérationnels et une réponse HTTP 200 sur le endpoint `/health`.
+- **Validation et mesure :** les **14 tests frontend** et les **133 tests backend** ont été exécutés avec succès. Les mesures Lighthouse ont été réalisées sur six pages, avec trois exécutions par page et l'utilisation des médianes pour limiter l'effet de la variabilité.
+
+Certaines limites restent à prendre en compte : le seuil Lighthouse bloquant dans la CI n'est pas encore mis en place, la nouvelle collecte SUS auprès d'au moins cinq utilisateurs en staging reste à réaliser et la reconstruction sur une machine propre ainsi que le déploiement staging restent à valider.
+
+## 6.3 Synthèse Raja & Youssef
+<!-- À compléter par Raja et Youssef -->
