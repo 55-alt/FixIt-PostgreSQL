@@ -21,6 +21,11 @@
 #   de l'application EN MARCHE (frontend + API + DB) et d'une version de Chrome
 #   FIGEE. Takoua fournit la version utilisee pour v0 ; a ajouter dans une prochaine
 #   PR (voir le bloc commente en bas du fichier et docs/IA.md).
+#
+# Utilisateur non-root (SonarCloud docker:S6471) : les outils sont installes dans
+# /opt/dotnet-tools (lisible par tous) au lieu de /root/.dotnet/tools (inaccessible
+# apres le changement d'utilisateur). Le depot monte en volume est accessible en
+# ecriture (Docker Desktop Windows ignore les permissions POSIX).
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0.404
 
@@ -67,13 +72,24 @@ RUN pip3 install --no-cache-dir --break-system-packages \
     && semgrep --version \
     && lizard --version
 
-# dotnet-sonarscanner (outil global .NET).
-RUN dotnet tool install --global dotnet-sonarscanner --version 12.2.0
-ENV PATH="$PATH:/root/.dotnet/tools"
+# dotnet-sonarscanner dans /opt/dotnet-tools (lisible par tous les utilisateurs).
+# --tool-path : installe dans un repertoire partage, pas dans /root/.dotnet/tools
+# (que l'utilisateur "analyse" ne pourrait pas lire apres le USER plus bas).
+# chmod a+rX : lisible et executable par tous (le dossier et les binaires).
+RUN dotnet tool install --tool-path /opt/dotnet-tools dotnet-sonarscanner --version 12.2.0 \
+    && chmod -R a+rX /opt/dotnet-tools
+ENV PATH="$PATH:/opt/dotnet-tools"
 
 # Git : le depot monte en volume a un proprietaire different du conteneur.
 # Sans ceci, git refuse avec "fatal: detected dubious ownership".
+# Ecrit dans /etc/gitconfig (lisible par tous).
 RUN git config --system --add safe.directory /repo
+
+# Utilisateur non-root (SonarCloud docker:S6471).
+# useradd --create-home : cree /home/analyse (writable par analyse, pour les caches
+# NuGet, npm, semgrep, trivy, sonar).
+RUN useradd --create-home --uid 10001 --shell /bin/bash analyse
+USER analyse
 
 WORKDIR /repo
 
