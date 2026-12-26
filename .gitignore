@@ -13,11 +13,13 @@
 *.db
 *.db-shm
 *.db-wal
+
 # Coverage (Coverlet + ReportGenerator)
 TestResults/
 coverage-report/
 *.cobertura.xml
 *.opencover.xml
+
 # ==========================================
 # Angular / Node.js (fixit-frontend)
 # ==========================================
@@ -33,6 +35,9 @@ yarn-error.log*
 # ==========================================
 # Environnement & OS
 # ==========================================
+# .env.* ignore tous les fichiers d'environnement (dont .env.staging de I12).
+# !.env.example et !.env.*.example gardent les modeles versionnes
+# (ex. .env.example, .env.staging.example).
 .env
 .env.*
 !.env.example
@@ -40,8 +45,9 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 
+# ==========================================
+# Mesures : sorties temporaires et rapports bruts
+# ==========================================
+# Rapports complets Lighthouse (option --full) et dossiers de test jetables.
 docs/mesures/*/brut/
 docs/mesures/test/
-
-# Staging (I12)
-.env.staging
