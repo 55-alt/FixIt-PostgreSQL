@@ -127,3 +127,45 @@ L'IA a accéléré l'écriture du `Dockerfile` multi-stage, du `compose.yaml` et
 - `docker compose down -v` → volume supprimé, base vierge au prochain démarrage
 - Sans `.env` : `docker compose up -d` → **4 erreurs d'interpolation** (`POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `ConnectionStrings__DefaultConnection`), aucun conteneur démarré
 - Taille image API : **1,79 GB** (mono-étape) → **371 MB** (multi-stage), soit **−79 %**
+
+---
+
+## Takoua — A3, A6, I7 et I14
+
+### Outils utilisés
+- **Claude AI**
+- **ChatGPT**
+
+### Tâches réalisées avec l'appui de l'IA
+- **A3** : aide à l'analyse des causes des problèmes frontend et à la structuration du diagramme d'Ishikawa.
+- **A6** : aide à la structuration du plan d'action relatif à la performance et à l'accessibilité.
+- **I7** : aide à l'analyse et à la correction du code Angular, notamment pour l'accessibilité, le chargement différé des pages et l'optimisation des calculs statistiques du dashboard.
+- **I14** : aide à la conception et à la correction des tests unitaires Angular, notamment pour les guards, les intercepteurs et les services.
+
+### Ce qui a été conservé
+- La structuration des causes identifiées dans le diagramme d'Ishikawa.
+- Les actions correctives associées aux problèmes de performance et d'accessibilité.
+- Les corrections d'accessibilité : ajout de libellés accessibles, amélioration des éléments interactifs et utilisation de repères HTML sémantiques.
+- Le chargement différé des pages Angular et la centralisation des calculs statistiques du dashboard.
+- Les tests unitaires adaptés aux fonctionnalités et aux dépendances réelles de l'application.
+
+### Ce qui a été modifié
+- Les propositions de correction frontend ont été adaptées aux composants, templates et styles réellement présents dans le projet.
+- Les tests ont été corrigés pour prendre en compte les dépendances Angular nécessaires, notamment `HttpClient` et `ActivatedRoute`.
+- Les optimisations ont été adaptées au code existant sans modifier le comportement fonctionnel attendu.
+
+### Ce qui a été rejeté
+- Les optimisations proposées sans preuve d'une amélioration réelle des performances.
+- Les modifications susceptibles de changer le comportement fonctionnel de l'application sans justification.
+- Les propositions de tests qui ne correspondaient pas à l'architecture ou aux dépendances réelles du projet.
+
+### Analyse critique
+ChatGPT et Claude ont facilité l'analyse du code Angular, la préparation des corrections d'accessibilité, la structuration du plan d'action et la conception des tests unitaires. Toutefois, leurs propositions n'étaient pas toujours directement applicables et ont nécessité des adaptations au projet existant.
+
+L'IA a été utilisée comme un outil d'assistance et non comme une source de validation automatique. Les modifications ont été vérifiées dans le projet à travers la compilation Angular, l'exécution des tests et l'analyse des résultats de mesure.
+
+### Vérification
+- `npx ng build` : compilation réussie après les corrections frontend.
+- `npx ng test --watch=false` : **14/14 tests réussis**.
+- Mesures Lighthouse réalisées sur six pages, avec trois exécutions par page.
+- Réduction du bundle initial de **440,53 kB à 297,51 kB**, soit environ **32,5 %** après le chargement différé.

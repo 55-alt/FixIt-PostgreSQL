@@ -1,6 +1,6 @@
 .auth-page {
     min-height: 100vh;
-    background-color: #F0F7FF;
+    background-color: var(--color-background);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -12,8 +12,8 @@
 .auth-card {
     width: 100%;
     max-width: 460px;
-    background-color: #FFFFFF;
-    border: 1px solid #E0F2FE;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-surface-blue);
     border-radius: 16px;
     padding: 38px 34px;
     box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
@@ -33,17 +33,17 @@
 }
 
 .logo span {
-    color: #7DD3FC;
+    color: var(--color-accent);
 }
 
 .auth-header h2 {
-    color: #0F2942;
+    color: var(--color-text);
     font-size: 22px;
     margin: 0 0 8px;
 }
 
 .auth-header p {
-    color: #4E6B87;
+    color: var(--color-muted);
     font-size: 14px;
     margin: 0;
 }
@@ -65,7 +65,7 @@
 }
 
 .form-group label {
-    color: #274059;
+    color: var(--color-text-secondary);
     font-size: 14px;
     font-weight: bold;
     margin-bottom: 7px;
@@ -73,7 +73,7 @@
 
 .form-group input {
     padding: 12px 15px;
-    border: 1px solid #BAE6FD;
+    border: 1px solid var(--color-border);
     border-radius: 9px;
     background-color: #F8FBFF;
     color: #374151;
@@ -96,7 +96,7 @@
 .submit-button {
     width: 100%;
     background-color: var(--color-primary);
-    color: #FFFFFF;
+    color: var(--color-surface);
     border: none;
     padding: 14px;
     border-radius: 9px;
@@ -120,7 +120,7 @@
     margin-top: 24px;
     text-align: center;
     font-size: 14px;
-    color: #395570;
+    color: var(--color-text-secondary);
 }
 
 .auth-footer a {

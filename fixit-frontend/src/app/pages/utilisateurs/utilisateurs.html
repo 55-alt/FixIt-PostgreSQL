@@ -148,11 +148,12 @@
             <div class="filters-bar">
                 <div class="search-box">
                     <input type="text" [(ngModel)]="recherche"
+                        aria-label="Rechercher un utilisateur par nom, email ou spécialité"
                         placeholder="🔍 Rechercher par nom, email ou spécialité...">
                 </div>
 
                 <div class="role-filter">
-                    <select [(ngModel)]="filtreRole">
+                    <select [(ngModel)]="filtreRole" aria-label="Filtrer les utilisateurs par rôle">
                         <option value="">Tous les rôles</option>
                         <option value="Technician">Techniciens uniquement</option>
                         <option value="User">Demandeurs uniquement</option>
@@ -192,7 +193,8 @@
                         </td>
 
                         <td>
-                            <select [(ngModel)]="u.role" class="inline-select">
+                            <select [(ngModel)]="u.role" class="inline-select"
+                                [attr.aria-label]="'Modifier le rôle de ' + u.nomComplet">
                                 <option value="User">Utilisateur</option>
                                 <option value="Technician">Technicien</option>
                                 <option value="Admin">Administrateur</option>
@@ -201,6 +203,7 @@
 
                         <td>
                             <input type="text" [(ngModel)]="u.specialite" class="inline-input"
+                                [attr.aria-label]="'Modifier la spécialité de ' + u.nomComplet"
                                 placeholder="Ex : Étudiant, RH, Support IT...">
                         </td>
 
