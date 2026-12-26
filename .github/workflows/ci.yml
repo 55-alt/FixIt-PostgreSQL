@@ -84,6 +84,21 @@ jobs:
         with:
           dotnet-version: "10.0.x"
 
+      - name: Configurer Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: fixit-frontend/package-lock.json
+
+      - name: Installer les dépendances Angular
+        working-directory: fixit-frontend
+        run: npm ci --ignore-scripts
+
+      - name: Exécuter les tests Angular avec couverture
+        working-directory: fixit-frontend
+        run: npm test -- --watch=false --browsers=ChromeHeadless
+
       - name: Exécuter les tests .NET avec couverture Coverlet
         run: |
           TEST_PROJECTS=$(find . -maxdepth 3 -name "*Test*.csproj" -not -path "*/node_modules/*")
@@ -135,8 +150,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-coverage-reports
-          path: TestResults
-          if-no-files-found: ignore
+          path: |
+            TestResults
+            fixit-frontend/coverage/fixit-frontend/lcov.info
+          if-no-files-found: error
           retention-days: 7
 
   # =========================================================================
@@ -196,6 +213,8 @@ jobs:
             COVERAGE_ARG="/d:sonar.cs.opencover.reportsPaths=TestResults/**/coverage.opencover.xml"
           fi
 
+          LCOV_ARG="/d:sonar.javascript.lcov.reportPaths=fixit-frontend/coverage/fixit-frontend/lcov.info"
+
           # SonarCloud Free évalue le Quality Gate sur les Pull Requests et sur la branche principale (main)
           QG_WAIT_ARG=""
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ] || [ "$GITHUB_REF" = "refs/heads/main" ]; then
@@ -211,7 +230,8 @@ jobs:
             /d:sonar.coverage.exclusions="**/Program.cs,**/Data/DbSeeder.cs,**/Migrations/**" \
             /d:sonar.scanner.scanAll=true \
             $QG_WAIT_ARG \
-            $COVERAGE_ARG
+            $COVERAGE_ARG \
+            $LCOV_ARG
 
           dotnet build FixIt.API/FixIt.API.csproj --no-incremental
 
