@@ -329,8 +329,7 @@ jobs:
 
       - name: Installer les dépendances Lighthouse
         working-directory: scripts/mesure-lighthouse
-        run: npm ci
-
+        run: npm ci --ignore-scripts
       - name: Installer les dépendances Angular
         working-directory: fixit-frontend
         run: npm ci --ignore-scripts
