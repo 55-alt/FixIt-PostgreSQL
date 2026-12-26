@@ -300,7 +300,7 @@ jobs:
         env:
           POSTGRES_DB: fixit_db
           POSTGRES_USER: fixit_ci
-          POSTGRES_PASSWORD: fixit_ci_password
+          POSTGRES_PASSWORD: ${{ secrets.CI_POSTGRES_PASSWORD }}
         ports:
           - 5432:5432
         options: >-
@@ -344,7 +344,7 @@ jobs:
         env:
           ASPNETCORE_ENVIRONMENT: Development
           ASPNETCORE_URLS: http://localhost:5012
-          ConnectionStrings__DefaultConnection: "Host=localhost;Port=5432;Database=fixit_db;Username=fixit_ci;Password=fixit_ci_password"
+          ConnectionStrings__DefaultConnection: ${{ secrets.CI_POSTGRES_CONNECTION }}
           Jwt__Key: "fixit-ci-test-key-2026-not-for-production-123456"
         run: |
           dotnet run --project FixIt.API/FixIt.API.csproj --configuration Release --no-launch-profile > api.log 2>&1 &
