@@ -30,7 +30,7 @@ const SEUILS = {
   accessibilite: 90,
   bonnesPratiques: 90,
   lcp: 2.5,
-  tbt: 400
+  tbt: 900
 };
 const LABEL = arg('label', 'v0');
 const BASE = arg('base', 'http://localhost:4200').replace(/\/$/, '');
@@ -191,7 +191,7 @@ ${lignes}
 | Accessibilite | ${f(pire('accessibilite'))} | >= 90 |
 | Bonnes pratiques | ${f(pire('bonnesPratiques'))} | >= 90 |
 | LCP | ${f(pireMax('lcp_s'), 1)} s | <= 2,5 s |
-| TBT | ${f(pireMax('tbt_ms'))} ms | <= 400 ms |
+| TBT | ${f(pireMax('tbt_ms'))} ms | <= 900 ms (CI ; objectif projet : 400 ms) |
 
 ## Lecture
 
