@@ -363,3 +363,47 @@ dotnet test FixIt.API.Tests/FixIt.API.Tests.csproj
 # Rejouer l'analyse SonarCloud sur un tag donné (ex: v0-baseline ou v1-final)
 SONAR_TOKEN=<votre_token> scripts/mesure-sonar.sh v0-baseline v0
 ```
+
+## Performance Frontend, Accessibilité & IaC
+
+> Section maintenue par Takoua — tâches `M7`, `M9`, `I7`, `I13`, `C5`, `C6`, `C7`.
+
+### Optimisation et qualité frontend
+
+Le frontend Angular a été optimisé selon les indicateurs Lighthouse et les critères d'accessibilité :
+
+| Indicateur | Avant | Après | Cible |
+|---|---:|---:|---:|
+| Performance minimale | 77 | 96 | ≥ 80 |
+| Accessibilité minimale | 81 | 93 | ≥ 90 |
+| Total Blocking Time maximal | 1 076 ms | 222 ms | ≤ 400 ms |
+| Bundle JavaScript initial | 440,53 kB | 297,77 kB | ≤ 445 kB |
+
+Le chargement initial du JavaScript a été réduit d'environ 32,4 % grâce notamment au lazy loading. Les améliorations d'accessibilité comprennent la structuration sémantique, les libellés accessibles, les contrastes et la hiérarchie des titres.
+
+Les mesures finales ont été réalisées sur six pages, avec trois exécutions par page et utilisation des médianes.
+
+### Tests frontend
+
+La suite de tests Angular a été exécutée avec succès : **14 tests réussis sur 14**, couvrant notamment les guards et les interceptors d'authentification.
+
+Commande :
+
+```powershell
+cd fixit-frontend
+npm test -- --watch=false
+```
+
+### Infrastructure as Code
+
+L'environnement local repose sur Docker Compose et comprend une API ASP.NET Core, une base PostgreSQL avec volume persistant, des variables d'environnement et des healthchecks.
+
+La configuration a été vérifiée avec `docker compose config -q`. Les conteneurs ont été démarrés et contrôlés : l'API et PostgreSQL étaient healthy et l'endpoint `/health` a retourné HTTP 200.
+
+La reconstruction sur un poste vierge et le déploiement staging restent à valider.
+
+### Limites du contrôle qualité
+
+La nouvelle collecte SUS sur staging auprès d'au moins cinq répondants reste en attente. Les seuils Lighthouse sont documentés dans le script de mesure, mais ne sont pas encore appliqués comme contrôles bloquants dans la CI.
+
+Documentation complémentaire : [Tableau de bord qualité](docs/tableau-de-bord.md), [Plan d'action Takoua](docs/analyse/plan-action-takoua.md) et [Rapport final](docs/rapport/rapport-final-fixit.md).

@@ -501,6 +501,7 @@ Les résultats finaux devront permettre de comparer le score SUS initial au scor
 | C5 — Comparaison avant/après | Partiellement réalisée | Mesures disponibles, mais versions de Chrome différentes |
 | C6 — Mesure SUS sur staging | En attente | Nouvelle collecte auprès d'au moins cinq répondants non réalisée |
 | C7 — Tableau de bord avant/après | Réalisée | Tableau de bord consolidé créé et référencé dans le rapport |
+| C3 — Seuils Lighthouse bloquants dans la CI | Non réalisée | Les seuils sont documentés dans le script de mesure, mais aucun contrôle bloquant Lighthouse n'a été identifié dans les workflows ou scripts examinés |
 
 **Tableau de bord consolidé :** [Consulter le tableau de bord qualité](../tableau-de-bord.md).
 
