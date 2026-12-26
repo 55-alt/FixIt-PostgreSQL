@@ -84,55 +84,57 @@ L'assistant a été utile pour structurer le plan de refactoring, formater la do
 
 ---
 
-## Youssef — M9, I8, I10
+## Youssef — I8, I9, I10, I11, M9
 
 ### Outils utilisés
 - **DeepSeek** (assistant de code et de rédaction technique)
 - **Claude AI** (assistant de code)
 
 ### Tâches réalisées avec l'appui de l'IA
-- **M9** : image Docker d'analyse reproductible (`infra/analyse/Dockerfile`, versions figées : .NET SDK 10.0.404, Node 22.22.0, Gitleaks 8.30.1, Trivy 0.77.0, Semgrep 1.187.0, Lizard 1.26.1, dotnet-sonarscanner 12.2.0, Java 17 JRE), service `compose.analyse.yaml` séparé de `compose.yaml`, `.gitattributes` (`*.sh text eol=lf`).
-- **I8** : retrait des secrets du code (clé JWT de secours dans `AuthService.cs`, chaîne de connexion dans `Program.cs` et `appsettings.json`, exemples dans `README.md` et `JOURNAL_DEVELOPPEMENT.md`), verrouillage de configuration, `.env.example`, politique de mot de passe (`MotDePasseFortAttribute`), alignement frontend sur 8 caractères (`register.ts`, `register.html`, `utilisateurs.ts`, `utilisateurs.html`), tests xUnit `PolitiqueMotDePasseTests`.
-- **I10** : `Dockerfile` multi-stage pour l'API (.NET 10, étape `sdk:10.0.404` puis `aspnet:10.0.15`, utilisateur non-root `app`), `compose.yaml` (API + PostgreSQL 16 + volume `pgdata` + healthchecks + verrouillage par `${VARIABLE:?message}`), `.dockerignore`, mesure de taille avant / après (`docs/mesures/intermediaire/i10-taille-image.md`), section « Lancer avec Docker Compose » dans le README.
+- **I8** : retrait des secrets du code (clé JWT de secours dans `AuthService.cs`, chaîne de connexion dans `Program.cs` et `appsettings.json`, exemples dans `README.md` et `JOURNAL_DEVELOPPEMENT.md`), verrouillage de configuration, `.env.example`, politique de mot de passe (`MotDePasseFortAttribute`), alignement frontend sur 8 caractères, tests xUnit `PolitiqueMotDePasseTests`.
+- **I9** : pipeline DevSecOps (`.github/workflows/security.yml` : Gitleaks, audit NuGet, audit npm prod, Trivy image), allowlist Gitleaks globale, migration des credentials CD vers GitHub Secrets (`cd.yml`).
+- **I10** : `Dockerfile` multi-stage API (.NET 10, `sdk:10.0.404` → `aspnet:10.0.15`, `USER app`), `compose.yaml` (db + api, healthchecks, verrou `${VARIABLE:?message}`), `.dockerignore`, mesure de taille avant/après.
+- **I11** : `compose.yaml` socle sans ports, `compose.override.yaml` (dev), `compose.staging.yaml` (staging, image GHCR, `ASPNETCORE_ENVIRONMENT=Staging`), `.env.staging.example`, fusion avec le CD de Raja (I12).
+- **M9** : image Docker d'analyse reproductible (`infra/analyse/Dockerfile`, versions figées : .NET SDK 10.0.404, Node 22.22.0, Gitleaks 8.30.1, Trivy 0.77.0, Semgrep 1.187.0, Lizard 1.26.1, dotnet-sonarscanner 12.2.0, Java 17 JRE, Google Chrome 159.0.8154.112-1, Lighthouse 13.7.0), service `compose.analyse.yaml` séparé, `.gitattributes` (`*.sh text eol=lf`), utilisateur non-root `analyse`.
 
 ### Ce qui a été conservé
-- **M9** : Dockerfile d'analyse avec versions figées et sources citées en commentaire (CONTRIBUTING §5), `git config --system --add safe.directory /repo` (le dépôt monté a un propriétaire différent du conteneur), service `compose.analyse.yaml` isolé du socle (les `${VARIABLE:?...}` de `compose.yaml` bloqueraient un `docker compose run` sur poste vierge sans `.env`, même avec `profiles`).
-- La lecture de `Jwt:Key` et de `ConnectionStrings:DefaultConnection` dans `IConfiguration`, sans valeur de secours ; exception si la clé est absente ou < 32 caractères.
-- La vérification de `Jwt:Key` **en tête** de `Program.cs`, avant le `try/catch` de démarrage (l'erreur doit être fatale, pas avalée).
-- L'attribut `MotDePasseFort` (8 caractères, lettre + chiffre, mots de passe courants refusés) et les 9 cas xUnit.
-- Le multi-stage Docker : `sdk:10.0.404` pour compiler, `aspnet:10.0.15` pour exécuter, `curl` installé pour le healthcheck puis `USER app`.
-- `depends_on: condition: service_healthy` pour ordonner le démarrage base → API.
-- Les variables en `${VARIABLE:?message}` pour échouer clairement si le `.env` est incomplet.
+- **I8** : lecture de `Jwt:Key` et `ConnectionStrings:DefaultConnection` dans `IConfiguration` sans secours ; vérification `Jwt:Key` en tête de `Program.cs` avant le `try/catch` ; attribut `MotDePasseFort` (8 car., lettre + chiffre, mots courants refusés) et 9 cas xUnit ; multi-stage `sdk:10.0.404` → `aspnet:10.0.15`, `curl` pour healthcheck, `USER app` ; `depends_on: service_healthy` ; `${VARIABLE:?message}`.
+- **I9** : 4 jobs indépendants dans `security.yml` (Gitleaks CLI `--no-git`, audit NuGet, audit npm `--omit=dev --audit-level=high`, Trivy image `CRITICAL/HIGH` + `ignore-unfixed`), allowlist Gitleaks globale (README, docs/mesures, contrat-qualite, gitleaks.toml, cd.yml), secrets CD via GitHub Secrets (`STAGING_POSTGRES_PASSWORD`, `STAGING_JWT_KEY`, `STAGING_DB_CONNECTION`).
+- **I10** : multi-stage, ports hôte 8080/5433, volume `pgdata`, verrou `.env`.
+- **I11** : séparation socle / override dev (chargé auto) / staging (explicite), pas de port db publié en staging, image GHCR versionnée, `ASPNETCORE_ENVIRONMENT=Staging`.
+- **M9** : Dockerfile d'analyse avec versions figées et sources citées (CONTRIBUTING §5), `git config --system --add safe.directory /repo`, service `compose.analyse.yaml` isolé du socle (les `${VARIABLE:?...}` bloquent l'interpolation même avec `profiles`), `dotnet-sonarscanner` dans `/opt/dotnet-tools` (lisible par `analyse`), `USER analyse` (uid 10001), dépendances Lighthouse dans `/opt/lighthouse` + symlink `/node_modules` + `CHROME_PATH=/usr/bin/google-chrome`.
 
 ### Ce qui a été modifié
-- **M9** : `dotnet-sonarscanner` 10.2.0 (inexistante sur NuGet) → 12.2.0 après `dotnet tool search`. Ajout du paquet `xz-utils` dans `apt-get` (`tar -xJf` sur le tarball Node échouait : `xz: Cannot exec`). Conversion des 4 scripts `scripts/**/*.sh` en LF sur le disque (déjà LF dans Git ; `core.autocrlf=true` sous Windows les checkout en CRLF → shebang `bash\r` cassé dans le conteneur). Ajout de la règle `.gitattributes text eol=lf` sur `.gitattributes` lui-même.
-- `FixIt.API.Tests/Integration/FixItApiFactory.cs` (fichier de Raja) : ajout de `UseSetting("ConnectionStrings:DefaultConnection", …)` et `UseSetting("Jwt:Key", clé aléatoire par test via `RandomNumberGenerator`), car l'API n'a plus de valeur de secours et le test doit fournir sa propre configuration.
-- Ligne 477 de `JOURNAL_DEVELOPPEMENT.md` : reformulée pour retirer l'exemple de chaîne de connexion.
-- Bloc « Configuration de PostgreSQL » du README : pointait vers `appsettings.json`, redirigé vers `dotnet user-secrets`.
-- Port PostgreSQL exposé sur `5433:5432` (et non `5432:5432`) pour éviter le conflit avec le service Windows PostgreSQL déjà lancé sur le poste.
-- Port API exposé sur `8080:5012` pour ne pas entrer en conflit avec `dotnet run` local.
+- **I8** : `FixItApiFactory.cs` (Raja) ajout de `UseSetting` pour `ConnectionStrings` et `Jwt:Key` aléatoire ; `JOURNAL_DEVELOPPEMENT.md` reformulé ; README redirigé vers `dotnet user-secrets` ; ports 5433 et 8080.
+- **I9** : `cd.yml` credentials en dur → GitHub Secrets ; `Dockerfile` `apt-get upgrade -y` → `--only-upgrade libc6 libc-bin login passwd` (4 CVE HIGH Trivy) ; `wget` → `curl --proto '=https'` (warning SonarCloud) ; allowlist `gitleaks.toml`.
+- **I10** : ports 5433/8080 au lieu de 5432/5012.
+- **I11** : conflit add/add sur `compose.staging.yaml` fusionné avec Raja (I12) ; en local dev et staging partagent le volume `pgdata` → `down -v` si changement de `POSTGRES_PASSWORD`.
+- **M9** : `dotnet-sonarscanner` 10.2.0 (inexistante) → 12.2.0 ; ajout `xz-utils` (`tar -xJf` Node) ; conversion des 4 `.sh` en LF sur disque (`core.autocrlf=true` Windows) ; règle `.gitattributes text eol=lf` ; `USER analyse` pour `docker:S6471` ; ajout Chrome Linux `159.0.8154.112-1` (le `.113` Windows/Mac a renvoyé 404 sur le dépôt Linux de Google), `fonts-liberation`, `npm ci` dans `/opt/lighthouse` + symlink `/node_modules` + `ENV PATH`.
 
 ### Ce qui a été rejeté
-- **M9** : Docker dans l'image d'analyse (inutile : les scripts utilisent `trivy` et `semgrep` en binaires locaux ; dans un conteneur `have docker` est faux, ce qui ferait échouer `mesure-securite.sh`). Chrome + Lighthouse dans l'image (pas de version de référence pour v0 — Takoua a utilisé son Chrome local ; et Lighthouse exige l'application en marche, que `compose.analyse.yaml` ne fournit pas).
-- L'ajout d'un symbole obligatoire dans le mot de passe : non retenu (NIST privilégie la longueur ; un symbole obligatoire pousse à `Azerty1!`).
-- L'exposition de PostgreSQL sur `5432:5432` dans `compose.yaml` : conflit garanti avec le service Windows local.
-- L'image `alpine` pour l'API : gain marginal, l'image `aspnet:10.0.15` suffit largement (371 MB contre 1,79 GB pour l'image simple).
-- Une règle de mot de passe miroir côté frontend (lettre + chiffre en `Validators.pattern`) : hors périmètre, le backend reste l'autorité.
+- **I8** : symbole obligatoire dans le mot de passe (NIST : longueur > complexité) ; port db 5432:5432 (conflit Windows) ; image `alpine` pour l'API (gain marginal) ; règle de mot de passe miroir côté frontend (backend autorité).
+- **I9** : `gitleaks-action` (dépendance licence) remplacé par CLI direct ; `apt-get upgrade` global (image plus grosse) ; dépendances dev npm dans le seuil (non livrées).
+- **I10** : mono-stage pour l'API (1,79 GB contre 371 MB).
+- **I11** : publier port db en staging ; compose unique sans override (perte de clarté dev/staging).
+- **M9** : Docker dans l'image d'analyse (les scripts utilisent trivy/semgrep en binaires locaux ; `have docker` est faux dans un conteneur) ; d'abord différé Chrome/Lighthouse (puis finalement ajouté car M9 exige que **toutes** les mesures tournent sur poste vierge).
 
 ### Analyse critique
-- **M9** : l'IA a accéléré l'écriture du Dockerfile et l'inventaire des versions, mais trois propositions initiales ont dû être corrigées après vérification réelle : la version 10.2.0 de `dotnet-sonarscanner` n'existait pas, `xz-utils` manquait, et le service `analyse` ne pouvait pas être ajouté dans `compose.yaml` (les `${VARIABLE:?...}` du socle bloquent l'interpolation même avec `profiles`). Les écarts entre la mesure M8 (6 Gitleaks projet, 20 npm dev) et la re-mesure M9 (5 / 24) ne sont pas des régressions de code : allowlist ajoutée en I9 d'un côté, évolution du registre npm en live de l'autre.
-- L'IA a accéléré l'écriture du `Dockerfile` multi-stage, du `compose.yaml` et de l'attribut de validation, mais elle a nécessité un contrôle constant : c'est le test du verrou I8 (API lancée sans clé) qui a révélé que l'erreur était **avalée** par le `try/catch` de démarrage de `Program.cs` — la première proposition ne suffisait pas. La correction (vérification en tête de `Program.cs`) n'est venue qu'après avoir vu le comportement réel. De même, c'est `docker compose up` qui a montré que `addInMemoryCollection` dans `FixItApiFactory.cs` arrivait trop tard par rapport à la lecture de `ConnectionStrings` dans `Program.cs` : la correction (`UseSetting`) a été dictée par le comportement observé, pas par la première suggestion. Chaque fichier a été relu, compilé, exécuté et mesuré avant d'être conservé ; les ports hôte (8080, 5433) et les images de base ont été choisis après vérification des versions locales (`dotnet --list-runtimes`, `Get-Service *postgres*`).
+- **I8/I10** : le test du verrou sans clé a révélé que l'erreur était avalée par le `try/catch` de `Program.cs` ; la correction (vérification en tête) est venue du comportement réel. `docker compose up` a montré que `addInMemoryCollection` arrivait trop tard → `UseSetting`.
+- **I9** : Trivy a échoué sur 4 CVE HIGH de l'image de base (Ubuntu 24.04) ; le fix a été ciblé (`--only-upgrade`) après lecture des versions corrigées, pas un upgrade global. Le warning SonarCloud sur `wget` a été corrigé par `curl`.
+- **I11** : la fusion avec I12 a créé un conflit add/add sur `compose.staging.yaml` ; résolu en gardant la version Raja + les 2 ajouts I11 (`ASPNETCORE_ENVIRONMENT`, port API).
+- **M9** : l'IA a accéléré l'écriture du Dockerfile et l'inventaire des versions, mais plusieurs propositions initiales ont dû être corrigées après vérification réelle : 10.2.0 inexistante, `xz-utils` manquant, service `analyse` impossible dans `compose.yaml` à cause des `${VARIABLE:?...}`, et 404 sur Chrome `159.0.8154.113-1` Linux → passage à `159.0.8154.112-1`. Les écarts M8 (6 Gitleaks projet, 20 npm dev) vs M9 (5 / 24) ne sont pas des régressions : allowlist I9 + registre npm en live.
 
 ### Vérification
-- **M9** : `docker build --no-cache -f infra/analyse/Dockerfile -t fixit-analyse:dev .` → build OK ; `docker run --rm fixit-analyse:dev ...` → git 2.43.0, node 22.22.0, npm 10.9.4, dotnet 10.0.404, java 17.0.21.1, gitleaks 8.30.1, trivy 0.77.0, semgrep 1.187.0, lizard 1.26.1, dotnet-sonarscanner 12.2.0 ; `docker compose -f compose.analyse.yaml run --rm analyse scripts/mesure-securite/mesure-securite.sh v0-baseline test` → 0 Gitleaks défaut, 5 Gitleaks projet, 0 Semgrep, 24 npm dev, 0 npm prod, 0 Trivy, 0 dotnet.
-- `dotnet test FixIt.API.Tests/FixIt.API.Tests.csproj` → **128/128 réussis**, 0 échec (dont 9 cas `PolitiqueMotDePasseTests`, 2 tests d'intégration `Testcontainers.PostgreSql`)
-- `npm --prefix fixit-frontend run build` → **OK** (après alignement 8 caractères)
-- Test du verrou I8 : sans `Jwt:Key`, `dotnet run --project FixIt.API` → `Unhandled exception. System.InvalidOperationException : Jwt__Key est absente ou trop courte (32 caractères minimum).`, aucun `Now listening`
-- `docker compose up --build -d` → **2 services `healthy`** (`db`, `api`) ; `Invoke-WebRequest http://localhost:8080/health` → **200**
-- `docker compose down` puis `up -d` → volume `pgdata` conservé, les deux services reviennent `healthy`
-- `docker compose down -v` → volume supprimé, base vierge au prochain démarrage
-- Sans `.env` : `docker compose up -d` → **4 erreurs d'interpolation** (`POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `ConnectionStrings__DefaultConnection`), aucun conteneur démarré
-- Taille image API : **1,79 GB** (mono-étape) → **371 MB** (multi-stage), soit **−79 %**
+### Vérification
+- **I8** : `dotnet test FixIt.API.Tests/FixIt.API.Tests.csproj` → **128/128 réussis**, dont 9 cas `PolitiqueMotDePasseTests` et 2 tests d'intégration Testcontainers ; sans `Jwt:Key`, `dotnet run --project FixIt.API` → exception explicite, aucun `Now listening` ; `docker compose up --build -d` → 2 services `healthy`, `/health` 200 ; sans `.env` → 4 erreurs d'interpolation ; taille image API **1,79 GB → 371 MB (−79 %)**.
+- **I9** : PR #40 fusionnée, pipeline sécurité 9/9 vert après correction Trivy ; Gitleaks `--no-git` → 0 finding ; audit npm production → 0 vulnérabilité.
+- **I11** : staging local avec `docker compose -f compose.yaml -f compose.staging.yaml --env-file .env.staging up -d` → `/health` 200 ; port 5433 non publié ; volume `pgdata` conservé après `down`/`up` et supprimé avec `down -v`.
+- **M9** : build de l'image d'analyse réussi ; versions vérifiées : git 2.43.0, node 22.22.0, npm 10.9.4, dotnet 10.0.404, java 17.0.21.1, gitleaks 8.30.1, trivy 0.77.0, semgrep 1.187.0, lizard 1.26.1, dotnet-sonarscanner 12.2.0, Chrome 159.0.8154.112 et Lighthouse 13.7.0.
+- Mesure de sécurité `mesure-securite.sh v0-baseline test` : 0 Gitleaks défaut, 5 Gitleaks projet, 0 Semgrep, 24 npm dev, 0 npm prod, 0 Trivy et 0 dotnet.
+- Mesure des métriques orientées objet : 6/6 fichiers identiques à v0 après normalisation des séparateurs ; Chrome headless et import Lighthouse vérifiés dans le conteneur.
+- `npm --prefix fixit-frontend run build` → **OK**.
+- `docker compose down` puis `up -d` → services opérationnels ; volume conservé. `docker compose down -v` → volume supprimé.
+- PR #42 fusionnée après validation du correctif `docker:S6471`.
 
 ---
 

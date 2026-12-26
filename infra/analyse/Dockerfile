@@ -13,14 +13,12 @@
 # - Lizard 1.26.1               : https://pypi.org/project/lizard/
 # - dotnet-sonarscanner 12.2.0  : https://www.nuget.org/packages/dotnet-sonarscanner
 # - Java 17 JRE (openjdk-17-jre-headless, paquet Ubuntu) : requis par dotnet-sonarscanner
+# - Google Chrome 159.0.8154.113 (paquet .deb officiel) : requis par Lighthouse
+# - Lighthouse 13.7.0 + puppeteer-core (package-lock de scripts/mesure-lighthouse)
 #
 # Volontairement ABSENTS de l'image :
 # - Docker (aucun Docker dans un conteneur : les scripts utilisent trivy et semgrep
 #   en binaires locaux).
-# - Chrome + Lighthouse : hors de cette image pour l'instant. Lighthouse a besoin
-#   de l'application EN MARCHE (frontend + API + DB) et d'une version de Chrome
-#   FIGEE. Takoua fournit la version utilisee pour v0 ; a ajouter dans une prochaine
-#   PR (voir le bloc commente en bas du fichier et docs/IA.md).
 #
 # Utilisateur non-root (SonarCloud docker:S6471) : les outils sont installes dans
 # /opt/dotnet-tools (lisible par tous) au lieu de /root/.dotnet/tools (inaccessible
@@ -51,6 +49,28 @@ RUN curl -fsSL -o /tmp/node.tar.xz https://nodejs.org/dist/v22.22.0/node-v22.22.
     && tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 \
     && rm /tmp/node.tar.xz \
     && node --version && npm --version
+
+# Google Chrome 159.0.8154.112-1 (version Linux stable, publiée le 17/12/2026 ;
+# identique à la version 159.0.8154.113 Windows/Mac pour Lighthouse).
+# Installer en root AVANT le USER analyse.
+# Source : https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/
+RUN curl -fsSL -o /tmp/chrome.deb \
+        https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_159.0.8154.112-1_amd64.deb \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends /tmp/chrome.deb fonts-liberation \
+    && rm -rf /var/lib/apt/lists/* /tmp/chrome.deb \
+    && google-chrome --version
+ENV CHROME_PATH=/usr/bin/google-chrome
+
+# Dependances Lighthouse (package.json + package-lock de scripts/mesure-lighthouse).
+# Installees dans /opt/lighthouse (pas dans /repo qui est un volume monte, donc
+# sans node_modules au depart). Symlink /node_modules pour que Node (ESM) resolve
+# les imports depuis /repo/scripts/mesure-lighthouse/mesure-lighthouse.mjs.
+COPY scripts/mesure-lighthouse/package.json scripts/mesure-lighthouse/package-lock.json /opt/lighthouse/
+RUN npm ci --prefix /opt/lighthouse \
+    && chmod -R a+rX /opt/lighthouse \
+    && ln -s /opt/lighthouse/node_modules /node_modules
+ENV PATH="$PATH:/opt/lighthouse/node_modules/.bin"
 
 # Gitleaks 8.30.1 (tarball officiel, identique a security.yml et mesure-securite.sh).
 RUN curl -fsSL -o /tmp/gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
@@ -87,20 +107,8 @@ RUN git config --system --add safe.directory /repo
 
 # Utilisateur non-root (SonarCloud docker:S6471).
 # useradd --create-home : cree /home/analyse (writable par analyse, pour les caches
-# NuGet, npm, semgrep, trivy, sonar).
+# NuGet, npm, semgrep, trivy, sonar, chrome).
 RUN useradd --create-home --uid 10001 --shell /bin/bash analyse
 USER analyse
 
 WORKDIR /repo
-
-# ============================================================================
-# Chrome + Lighthouse -- EN ATTENTE (a decommenter quand Takoua aura fourni
-# la version exacte du Chrome utilise pour v0). Remplacer VERSION_CHROME.
-# ============================================================================
-# RUN curl -fsSL -o /tmp/chrome.deb "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_VERSION_CHROME_amd64.deb" \
-#     && apt-get update \
-#     && apt-get install -y --no-install-recommends /tmp/chrome.deb \
-#     && rm -rf /var/lib/apt/lists/* /tmp/chrome.deb
-#
-# Note : Lighthouse reste hors de cette image tant que le compose n'a pas
-# de service frontend (Lighthouse mesure une appli qui tourne).
