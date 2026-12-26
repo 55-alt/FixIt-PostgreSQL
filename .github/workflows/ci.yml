@@ -378,7 +378,7 @@ jobs:
           FIXIT_PASSWORD: ${{ secrets.FIXIT_PASSWORD }}
           CHROME_PATH: ${{ env.CHROME_PATH }}
         run: |
-          npm run mesure -- --label ci --base http://localhost:4200 --runs 3 --enforce
+          node mesure-lighthouse.mjs --label ci --base http://localhost:4200 --runs 3 --enforce
 
       - name: Publier les rapports Lighthouse
         if: always()
