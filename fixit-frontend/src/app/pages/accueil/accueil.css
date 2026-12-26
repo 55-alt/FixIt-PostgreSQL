@@ -1,7 +1,7 @@
 .landing-page {
     min-height: 100vh;
-    background: linear-gradient(180deg, #F0F7FF 0%, #F8FAFC 100%);
-    color: #0F2942;
+    background: linear-gradient(180deg, var(--color-background) 0%, #F8FAFC 100%);
+    color: var(--color-text);
     font-family: Arial, sans-serif;
     display: flex;
     flex-direction: column;
@@ -16,8 +16,8 @@
     justify-content: space-between;
     align-items: center;
     padding: 22px 60px;
-    background-color: #FFFFFF;
-    border-bottom: 1px solid #E0F2FE;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-surface-blue);
     box-shadow: 0 2px 12px rgba(2, 132, 199, 0.05);
 }
 
@@ -35,11 +35,11 @@
 }
 
 .logo span {
-    color: #38BDF8;
+    color: var(--color-accent);
 }
 
 .brand-tag {
-    background-color: #E0F2FE;
+    background-color: var(--color-surface-blue);
     color: var(--color-primary);
     padding: 5px 12px;
     border-radius: 20px;
@@ -55,7 +55,7 @@
 
 .btn-primary {
     background-color: var(--color-primary);
-    color: #FFFFFF;
+    color: var(--color-surface);
     text-decoration: none;
     padding: 11px 22px;
     border-radius: 9px;
@@ -72,37 +72,37 @@
 }
 
 .btn-outline {
-    background-color: #FFFFFF;
+    background-color: var(--color-surface);
     color: var(--color-primary);
     text-decoration: none;
     padding: 11px 20px;
     border-radius: 9px;
     font-size: 14px;
     font-weight: bold;
-    border: 1px solid #BAE6FD;
+    border: 1px solid var(--color-border);
     transition: 0.25s;
     display: inline-block;
 }
 
 .btn-outline:hover {
-    background-color: #E0F2FE;
+    background-color: var(--color-surface-blue);
 }
 
 .btn-secondary {
-    background-color: #E0F2FE;
+    background-color: var(--color-surface-blue);
     color: var(--color-primary);
     text-decoration: none;
     padding: 11px 22px;
     border-radius: 9px;
     font-size: 14px;
     font-weight: bold;
-    border: 1px solid #BAE6FD;
+    border: 1px solid var(--color-border);
     transition: 0.25s;
     display: inline-block;
 }
 
 .btn-secondary:hover {
-    background-color: #BAE6FD;
+    background-color: var(--color-border);
 }
 
 .btn-large {
@@ -126,9 +126,9 @@
 
 .hero-badge {
     display: inline-block;
-    background-color: #E0F2FE;
+    background-color: var(--color-surface-blue);
     color: var(--color-primary);
-    border: 1px solid #BAE6FD;
+    border: 1px solid var(--color-border);
     padding: 7px 15px;
     border-radius: 20px;
     font-size: 13px;
@@ -139,14 +139,14 @@
 .hero-content h2 {
     font-size: 40px;
     line-height: 1.2;
-    color: #0F2942;
+    color: var(--color-text);
     margin: 0 0 20px;
 }
 
 .hero-content p {
     font-size: 16px;
     line-height: 1.65;
-    color: #47627D;
+    color: var(--color-text-secondary);
     margin: 0 0 32px;
 }
 
@@ -163,8 +163,8 @@
 }
 
 .preview-card {
-    background-color: #FFFFFF;
-    border: 1px solid #E0F2FE;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-surface-blue);
     border-radius: 14px;
     padding: 20px 22px;
     display: flex;
@@ -183,7 +183,7 @@
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background-color: #E0F2FE;
+    background-color: var(--color-surface-blue);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -193,13 +193,13 @@
 
 .preview-card h4 {
     margin: 0 0 5px;
-    color: #0F2942;
+    color: var(--color-text);
     font-size: 16px;
 }
 
 .preview-card p {
     margin: 0;
-    color: #5B7691;
+    color: var(--color-muted);
     font-size: 13px;
     line-height: 1.4;
 }
@@ -219,7 +219,7 @@
 }
 
 .status-progress {
-    background-color: #E0F2FE;
+    background-color: var(--color-surface-blue);
     color: var(--color-primary);
 }
 
@@ -245,12 +245,12 @@
 
 .section-title h3 {
     font-size: 26px;
-    color: #0F2942;
+    color: var(--color-text);
     margin: 0 0 10px;
 }
 
 .section-title p {
-    color: #5B7691;
+    color: var(--color-muted);
     font-size: 15px;
     margin: 0;
 }
@@ -262,8 +262,8 @@
 }
 
 .role-card {
-    background-color: #FFFFFF;
-    border: 1px solid #E0F2FE;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-surface-blue);
     border-radius: 16px;
     padding: 28px;
     box-shadow: 0 4px 16px rgba(2, 132, 199, 0.05);
@@ -279,7 +279,7 @@
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background-color: #E0F2FE;
+    background-color: var(--color-surface-blue);
     color: var(--color-primary);
     display: flex;
     align-items: center;
@@ -290,13 +290,13 @@
 
 .role-card h4 {
     font-size: 18px;
-    color: #0F2942;
+    color: var(--color-text);
     margin: 0 0 10px;
 }
 
 .role-card p {
     font-size: 14px;
-    color: #47627D;
+    color: var(--color-text-secondary);
     line-height: 1.6;
     margin: 0;
 }
@@ -307,8 +307,8 @@
 
 .landing-footer {
     margin-top: auto;
-    background-color: #FFFFFF;
-    border-top: 1px solid #E0F2FE;
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-surface-blue);
     text-align: center;
     padding: 20px;
     color: #6B859E;

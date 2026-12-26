@@ -230,48 +230,60 @@ export class Dashboard implements OnInit {
     });
   }
 
+
   private calculerStatistiques(liste: Signalement[]): void {
+    // Initialiser tous les compteurs
     this.totalSignalements = liste.length;
-    this.enAttenteCount = liste.filter(
-      (s) =>
-        s.statut?.toLowerCase() === "en attente" ||
-        s.statut?.toLowerCase() === "en attente d'information"
-    ).length;
-    this.enCoursCount = liste.filter(
-      (s) => s.statut?.toLowerCase() === "en cours"
-    ).length;
-    this.resolusCount = liste.filter(
-      (s) =>
-        s.statut?.toLowerCase() === "résolu" ||
-        s.statut?.toLowerCase() === "resolu" ||
-        s.statut?.toLowerCase() === "fermé"
-    ).length;
 
-    this.materielCount = liste.filter(
-      (s) => this.formaterCategorie(s.categorie) === "Matériel"
-    ).length;
-    this.reseauCount = liste.filter(
-      (s) => this.formaterCategorie(s.categorie) === "Réseau"
-    ).length;
-    this.logicielCount = liste.filter(
-      (s) => this.formaterCategorie(s.categorie) === "Logiciel"
-    ).length;
-    this.autreCount = liste.filter(
-      (s) => this.formaterCategorie(s.categorie) === "Autre"
-    ).length;
+    this.enAttenteCount = 0;
+    this.enCoursCount = 0;
+    this.resolusCount = 0;
 
-    this.critiqueCount = liste.filter(
-      (s) => this.formaterPriorite(s.priorite) === "Critique"
-    ).length;
-    this.hauteCount = liste.filter(
-      (s) => this.formaterPriorite(s.priorite) === "Haute"
-    ).length;
-    this.moyenneCount = liste.filter(
-      (s) => this.formaterPriorite(s.priorite) === "Moyenne"
-    ).length;
-    this.basseCount = liste.filter(
-      (s) => this.formaterPriorite(s.priorite) === "Basse"
-    ).length;
+    this.materielCount = 0;
+    this.reseauCount = 0;
+    this.logicielCount = 0;
+    this.autreCount = 0;
+
+    this.critiqueCount = 0;
+    this.hauteCount = 0;
+    this.moyenneCount = 0;
+    this.basseCount = 0;
+
+    // Parcourir chaque signalement une seule fois
+    for (const s of liste) {
+      const statut = s.statut?.toLowerCase();
+      const categorie = this.formaterCategorie(s.categorie);
+      const priorite = this.formaterPriorite(s.priorite);
+
+      // Statistiques par statut
+      if (statut === "en attente" || statut === "en attente d'information") {
+        this.enAttenteCount++;
+      } else if (statut === "en cours") {
+        this.enCoursCount++;
+      } else if (
+        statut === "résolu" ||
+        statut === "resolu" ||
+        statut === "fermé"
+      ) {
+        this.resolusCount++;
+      }
+
+      // Statistiques par catégorie
+      switch (categorie) {
+        case "Matériel": this.materielCount++; break;
+        case "Réseau": this.reseauCount++; break;
+        case "Logiciel": this.logicielCount++; break;
+        case "Autre": this.autreCount++; break;
+      }
+
+      // Statistiques par priorité
+      switch (priorite) {
+        case "Critique": this.critiqueCount++; break;
+        case "Haute": this.hauteCount++; break;
+        case "Moyenne": this.moyenneCount++; break;
+        case "Basse": this.basseCount++; break;
+      }
+    }
   }
 
   // Normalisation de l'affichage de la catégorie (pour gérer les anciennes données en minuscules)

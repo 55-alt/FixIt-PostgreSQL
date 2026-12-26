@@ -1,5 +1,19 @@
-/* Palette partagee : chaque couleur est definie une seule fois ici (plan d'action A3) */
+/* Palette partagée : couleurs communes de FixIt */
 :root {
+  /* Couleurs principales */
   --color-primary: #0369a1;
   --color-muted: #506d89;
+
+  /* Fonds et surfaces */
+  --color-background: #F0F7FF;
+  --color-surface: #FFFFFF;
+  --color-surface-blue: #E0F2FE;
+
+  /* Textes */
+  --color-text: #0F2942;
+  --color-text-secondary: #395570;
+
+  /* Bordures et accents */
+  --color-border: #BAE6FD;
+  --color-accent: #7DD3FC;
 }

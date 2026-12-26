@@ -221,7 +221,8 @@
                     </div>
 
                     <div class="add-comment-box">
-                        <textarea rows="3" [(ngModel)]="nouveauCommentaire"
+                        <label for="nouveau-commentaire">Votre commentaire</label>
+                        <textarea id="nouveau-commentaire" rows="3" [(ngModel)]="nouveauCommentaire"
                             placeholder="Écrire un commentaire, poser une question ou préciser l'avancement..."></textarea>
                         <button type="button" class="primary-button"
                             [disabled]="envoiCommentaire || nouveauCommentaire.trim().length < 2"

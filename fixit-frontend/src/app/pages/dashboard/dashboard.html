@@ -48,8 +48,12 @@
             <div class="user-profile">
                 <!-- CLOCHE DE NOTIFICATIONS -->
                 <div class="notification-wrapper">
-                    <button type="button" class="notif-button" (click)="basculerNotifications()"
-                        title="Vos notifications">
+                    <button
+                        type="button"
+                        class="notif-button"
+                        (click)="basculerNotifications()"
+                        aria-label="Afficher ou masquer les notifications"
+                        [attr.aria-expanded]="afficherNotifications">
                         🔔
                         @if (notificationsNonLuesCount > 0) {
                         <span class="notif-badge">{{ notificationsNonLuesCount }}</span>
@@ -72,10 +76,15 @@
                             <p class="notif-empty">Aucune notification pour le moment.</p>
                             } @else {
                             @for (n of notifications; track n.id) {
-                            <div class="notif-item" [class.unread]="!n.estLue" (click)="ouvrirNotification(n)">
+                            <button
+                                type="button"
+                                class="notif-item"
+                                [class.unread]="!n.estLue"
+                                (click)="ouvrirNotification(n)"
+                                [attr.aria-label]="'Notification : ' + n.message">
                                 <p>{{ n.message }}</p>
                                 <small>{{ n.dateCreation | date:'dd/MM/yyyy à HH:mm' }}</small>
-                            </div>
+                            </button>
                             }
                             }
                         </div>
@@ -101,7 +110,7 @@
         @if (erreurChargement) {
         <div class="alert-error">
             <span>⚠️ {{ erreurChargement }}</span>
-            <button (click)="chargerSignalements()" class="retry-button">Réessayer</button>
+            <button type="button" (click)="chargerSignalements()" class="retry-button">Réessayer</button>
         </div>
         }
 
@@ -169,7 +178,7 @@
                     <p>Cliquez sur un signalement pour consulter les détails, commenter ou faire évoluer son statut.</p>
                 </div>
 
-                <button class="secondary-button" (click)="chargerSignalements()">
+                <button type="button" class="secondary-button" (click)="chargerSignalements()">
                     ↻ Actualiser
                 </button>
 
@@ -178,7 +187,10 @@
             <!-- BARRE DE RECHERCHE ET FILTRES -->
             <div class="filters-bar">
                 <div class="search-input-wrap">
-                    <input type="text" [(ngModel)]="rechercheTerme"
+                    <input
+                        type="text"
+                        [(ngModel)]="rechercheTerme"
+                        aria-label="Rechercher un signalement"
                         placeholder="🔍 Rechercher par titre, description, demandeur ou technicien...">
                 </div>
 

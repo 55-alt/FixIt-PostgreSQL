@@ -125,7 +125,55 @@ L'assistant a été utile pour structurer le plan de refactoring, formater la do
 - **M9** : l'IA a accéléré l'écriture du Dockerfile et l'inventaire des versions, mais plusieurs propositions initiales ont dû être corrigées après vérification réelle : 10.2.0 inexistante, `xz-utils` manquant, service `analyse` impossible dans `compose.yaml` à cause des `${VARIABLE:?...}`, et 404 sur Chrome `159.0.8154.113-1` Linux → passage à `159.0.8154.112-1`. Les écarts M8 (6 Gitleaks projet, 20 npm dev) vs M9 (5 / 24) ne sont pas des régressions : allowlist I9 + registre npm en live.
 
 ### Vérification
-- **I8** : `dotnet test` → **128/128 réussis** (dont 9 `PolitiqueMotDePasseTests`, 2 intégration Testcontainers) ; sans `Jwt:Key`, `dotnet run` → exception explicite, aucun `Now listening` ; `docker compose up` → 2 services `healthy`, `/health` 200 ; sans `.env` → 4 erreurs d'interpolation ; taille image API **1,79 GB → 371 MB (−79 %)**.
-- **I9** : PR #40 fusionnée, pipeline sécurité 9/9 vert (après fix Trivy), Gitleaks `--no-git` → 0 finding, audit npm prod → 0 vuln.
-- **I11** : staging local `docker compose -f compose.yaml -f compose.staging.yaml --env-file .env.staging up -d` → `/health` 200 ; port 5433 non publié (`TcpTestSucceeded: False`) ; test `down`/`up` volume `pgdata` conservé ; `down -v` base vierge.
-- **M9** : `docker build --no-cache -f infra/analyse/Dockerfile -t fixit-analyse:dev .` → OK ; versions dans l'image : git 2.43.0, node 22.22.0, npm 10.9.4, dotnet 10.0.404, java 17.0.21.1, gitleaks 8.30.1, trivy 0.77.0, semgrep 1.187.0, lizard 1.26.1, dotnet-sonarscanner 12.2.0, chrome 159.0.8154.112, lighthouse 13.7.0, `whoami` = `analyse` ; `mesure-securite.sh v0-baseline test` → 0 / 5 / 0 / 24 (conforme v0) ; `mesure-metriques-oo.sh v0-baseline test` → 6/6 fichiers identiques à v0 après normalisation des séparateurs `\` vs `/` (Lizard CS/TS, tests-comptage, roslyn-regles) ; Chrome headless `--dump-dom about:blank` → DOM OK sous `analyse` (logs dbus normaux en conteneur) ; `import("lighthouse")` OK ; PR #42 fusionnée (fix `docker:S6471` validé).
+### Vérification
+- **I8** : `dotnet test FixIt.API.Tests/FixIt.API.Tests.csproj` → **128/128 réussis**, dont 9 cas `PolitiqueMotDePasseTests` et 2 tests d'intégration Testcontainers ; sans `Jwt:Key`, `dotnet run --project FixIt.API` → exception explicite, aucun `Now listening` ; `docker compose up --build -d` → 2 services `healthy`, `/health` 200 ; sans `.env` → 4 erreurs d'interpolation ; taille image API **1,79 GB → 371 MB (−79 %)**.
+- **I9** : PR #40 fusionnée, pipeline sécurité 9/9 vert après correction Trivy ; Gitleaks `--no-git` → 0 finding ; audit npm production → 0 vulnérabilité.
+- **I11** : staging local avec `docker compose -f compose.yaml -f compose.staging.yaml --env-file .env.staging up -d` → `/health` 200 ; port 5433 non publié ; volume `pgdata` conservé après `down`/`up` et supprimé avec `down -v`.
+- **M9** : build de l'image d'analyse réussi ; versions vérifiées : git 2.43.0, node 22.22.0, npm 10.9.4, dotnet 10.0.404, java 17.0.21.1, gitleaks 8.30.1, trivy 0.77.0, semgrep 1.187.0, lizard 1.26.1, dotnet-sonarscanner 12.2.0, Chrome 159.0.8154.112 et Lighthouse 13.7.0.
+- Mesure de sécurité `mesure-securite.sh v0-baseline test` : 0 Gitleaks défaut, 5 Gitleaks projet, 0 Semgrep, 24 npm dev, 0 npm prod, 0 Trivy et 0 dotnet.
+- Mesure des métriques orientées objet : 6/6 fichiers identiques à v0 après normalisation des séparateurs ; Chrome headless et import Lighthouse vérifiés dans le conteneur.
+- `npm --prefix fixit-frontend run build` → **OK**.
+- `docker compose down` puis `up -d` → services opérationnels ; volume conservé. `docker compose down -v` → volume supprimé.
+- PR #42 fusionnée après validation du correctif `docker:S6471`.
+
+---
+
+## Takoua — A3, A6, I7 et I14
+
+### Outils utilisés
+- **Claude AI**
+- **ChatGPT**
+
+### Tâches réalisées avec l'appui de l'IA
+- **A3** : aide à l'analyse des causes des problèmes frontend et à la structuration du diagramme d'Ishikawa.
+- **A6** : aide à la structuration du plan d'action relatif à la performance et à l'accessibilité.
+- **I7** : aide à l'analyse et à la correction du code Angular, notamment pour l'accessibilité, le chargement différé des pages et l'optimisation des calculs statistiques du dashboard.
+- **I14** : aide à la conception et à la correction des tests unitaires Angular, notamment pour les guards, les intercepteurs et les services.
+
+### Ce qui a été conservé
+- La structuration des causes identifiées dans le diagramme d'Ishikawa.
+- Les actions correctives associées aux problèmes de performance et d'accessibilité.
+- Les corrections d'accessibilité : ajout de libellés accessibles, amélioration des éléments interactifs et utilisation de repères HTML sémantiques.
+- Le chargement différé des pages Angular et la centralisation des calculs statistiques du dashboard.
+- Les tests unitaires adaptés aux fonctionnalités et aux dépendances réelles de l'application.
+
+### Ce qui a été modifié
+- Les propositions de correction frontend ont été adaptées aux composants, templates et styles réellement présents dans le projet.
+- Les tests ont été corrigés pour prendre en compte les dépendances Angular nécessaires, notamment `HttpClient` et `ActivatedRoute`.
+- Les optimisations ont été adaptées au code existant sans modifier le comportement fonctionnel attendu.
+
+### Ce qui a été rejeté
+- Les optimisations proposées sans preuve d'une amélioration réelle des performances.
+- Les modifications susceptibles de changer le comportement fonctionnel de l'application sans justification.
+- Les propositions de tests qui ne correspondaient pas à l'architecture ou aux dépendances réelles du projet.
+
+### Analyse critique
+ChatGPT et Claude ont facilité l'analyse du code Angular, la préparation des corrections d'accessibilité, la structuration du plan d'action et la conception des tests unitaires. Toutefois, leurs propositions n'étaient pas toujours directement applicables et ont nécessité des adaptations au projet existant.
+
+L'IA a été utilisée comme un outil d'assistance et non comme une source de validation automatique. Les modifications ont été vérifiées dans le projet à travers la compilation Angular, l'exécution des tests et l'analyse des résultats de mesure.
+
+### Vérification
+- `npx ng build` : compilation réussie après les corrections frontend.
+- `npx ng test --watch=false` : **14/14 tests réussis**.
+- Mesures Lighthouse réalisées sur six pages, avec trois exécutions par page.
+- Réduction du bundle initial de **440,53 kB à 297,51 kB**, soit environ **32,5 %** après le chargement différé.
