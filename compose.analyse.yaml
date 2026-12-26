@@ -1,0 +1,31 @@
+# compose.analyse.yaml -- service d'analyse reproductible (M9, Youssef).
+#
+# SEPARE de compose.yaml : les variables ${VARIABLE:?...} du socle ne sont pas
+# resolues pour ce service, donc `docker compose -f compose.analyse.yaml run analyse`
+# fonctionne sur un POSTE VIERGE (sans .env).
+#
+# Usage :
+#   docker compose -f compose.analyse.yaml run --rm analyse \
+#     scripts/mesure-securite/mesure-securite.sh v0-baseline test
+#
+# Ne jamais faire `docker compose -f compose.analyse.yaml up` : ce service est
+# ephemere, il s'utilise uniquement avec `run --rm`.
+#
+# Sources :
+# - https://docs.docker.com/compose/compose-file/
+# - https://docs.docker.com/compose/how-tos/profiles/
+
+services:
+  analyse:
+    build:
+      context: .
+      dockerfile: infra/analyse/Dockerfile
+    image: fixit-analyse:dev
+    working_dir: /repo
+    volumes:
+      - .:/repo
+    environment:
+      REF: ${REF:-v0-baseline}
+      LABEL: ${LABEL:-}
+      SONAR_TOKEN: ${SONAR_TOKEN:-}
+      FIXIT_PASSWORD: ${FIXIT_PASSWORD:-}
