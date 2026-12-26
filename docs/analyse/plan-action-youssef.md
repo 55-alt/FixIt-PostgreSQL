@@ -1,0 +1,19 @@
+# Plan d'action : Youssef (sécurité et liberté vis-à-vis du risque)
+
+> Phase Analyze. Chaque défaut mesuré à l'état zéro est relié à sa cause racine et à une action de la phase Improve. Mesures : `docs/mesures/v0/securite/securite-v0.md` et `docs/mesures/v0/sonar-issues-v0.json`. Diagramme : `docs/analyse/ishikawa-5-securite.png`. Pareto commun : `docs/analyse/pareto-v0.md`.
+
+| Défaut | Métrique témoin (`v0`) | Cause racine | Action | Cible (`v1`) | Responsable |
+|---|---|---|---|---|---|
+| **1. Secrets en clair** (code, configuration, documentation) | Gitleaks, règles du projet : **6 détections** (≈ 3 valeurs), 0 avec les règles par défaut. SonarCloud : note sécurité **C** | Valeurs de secours `??` dans le code, mot de passe recopié dans la documentation, ni `.env.example` ni détecteur de secrets, aucune revue de code | **I8** : clé JWT et chaîne de connexion lues dans la configuration, démarrage refusé si elles manquent, `.env.example`. **I9** : Gitleaks dans le pipeline | **0 détection** (règles du projet) ; note de sécurité **A** | Youssef |
+| **2. Dépendances npm vulnérables** (outils de développement) | `npm audit` : **20 failles** (1 critique, 4 hautes, 15 modérées). Production : **0**. .NET : **0** | Aucune surveillance des dépendances ; failles dans Angular CLI, Karma, `tar`, `ws` | **I9** : audit npm et NuGet dans le pipeline. Tester `npm audit fix` sans `--force` sur une branche dédiée | **0 critique ou haute en production**, bloquant en CI. Autres paquets : 0 si corrigeable sans changement majeur, sinon écart expliqué | Youssef |
+| **3. Mot de passe faible accepté** | Seule règle `MinLength(6)` ; `123456` accepté ; signalé par 1 répondant sur 19 | Aucune exigence de sécurité écrite, aucun test de la validation | **I8** : politique de mot de passe (8 caractères, lettre et chiffre, mots courants refusés) et tests xUnit | **100 %** des mots de passe faibles de la liste de test refusés | Youssef |
+| **4. Aucun contrôle de sécurité automatisé, aucune conteneurisation** | **0** contrôle dans un pipeline ; **0** Dockerfile (aucune image à scanner) | Aucun pipeline ni environnement reproductible | **I9** : Gitleaks, audit NuGet, audit npm, Trivy sur l'image. **I10** : Dockerfile multi-stage, utilisateur non-root. **I11** : compose par environnement | **≥ 2 contrôles** automatisés ; **0 faille critique ou haute** avec correctif dans l'image ; taille d'image avant et après au tableau de bord | Youssef |
+| **5. Mesures de sécurité non rejouables à l'identique** | Outils installés à la main, versions non figées, `npm audit` interrogeant le registre en direct (résultat variable dans le temps) | Aucun environnement de mesure reproductible | **M9** : image d'analyse à versions figées | Mêmes outils et mêmes paramètres sur `v1-final` ; chaque écart expliqué | Youssef (orchestration : Takoua) |
+| **6. Confiance dans l'enregistrement insuffisante** (liberté vis-à-vis du risque) | **2,68 / 4** (9 répondants sur 19 à 1 ou 2) ; information perdue ou modifiée : non relevée | Non établie : un seul item au questionnaire | Pas d'action de sécurité directe. S'appuyer sur `/health` (I6) et les tests (I14, I15). Re-mesurer le même item sur le staging (C6) | **≥ 3,00 / 4** ; **0** information perdue | Youssef (avec Raja) |
+
+## Ce qui n'est pas traité
+
+- **Les secrets de l'historique de `v0-baseline`** : réécrire l'historique casserait le tag de référence. Chaque valeur est changée ou retirée, sans chercher à prouver si elle était réelle.
+- **Les 15 failles npm modérées** : elles exigent `npm audit fix --force` (changement de version majeure d'Angular CLI), disproportionné pour des outils non livrés.
+- **Semgrep, `dotnet list package` et `trivy fs` à 0** : rien à corriger. Un résultat à 0 ne prouve pas l'absence de faille.
+- **Champs sans libellé (33 constats), contrastes, complexité** : ils relèvent de Nour, Takoua et Raja.
