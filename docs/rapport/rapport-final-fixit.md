@@ -373,17 +373,26 @@ Ces résultats montrent une amélioration mesurée du frontend. Toutefois, la co
 
 ### 4.2.5 Infrastructure as Code — État de la contribution I13
 
-L'examen de l'infrastructure existante montre que le dépôt dispose de trois fichiers Docker Compose :
+Le dépôt dispose d'une infrastructure Docker permettant de démarrer l'API FixIt et sa base de données PostgreSQL :
 
-- `compose.yaml` définit les services PostgreSQL et API, les volumes persistants, les variables d'environnement obligatoires et les contrôles de santé.
+- `Dockerfile` définit une image multi-stage pour construire et exécuter l'API .NET dans un conteneur non privilégié.
+- `compose.yaml` définit les services PostgreSQL et API, les variables d'environnement, le volume persistant et les contrôles de santé.
 - `compose.override.yaml` configure l'environnement de développement local.
-- `compose.staging.yaml` configure le déploiement de staging à partir de l'image publiée sur GitHub Container Registry (GHCR).
+- `compose.staging.yaml` prévoit la configuration du déploiement de staging à partir de l'image publiée sur GitHub Container Registry (GHCR).
+- `.dockerignore` et `.env.example` facilitent respectivement la construction de l'image et la configuration des variables d'environnement.
 
-Le README documente les prérequis Docker, la configuration des fichiers `.env`, les commandes de démarrage, de vérification et d'arrêt, ainsi que les différences entre développement et staging.
+Le dossier `infra/` existe également, mais contient uniquement `infra/analyse/Dockerfile`, utilisé pour l'environnement d'analyse.
 
-Cependant, le dossier `infra/` demandé pour I13 n'est pas présent dans le dépôt. De plus, la reconstruction complète de l'environnement sur une machine propre n'a pas encore été validée. La contribution I13 reste donc **partiellement réalisée et à compléter** ; les fichiers Compose existants sont documentés dans le rapport comme infrastructure collective, et non comme une réalisation personnelle de Takoua.
+**Validation technique réalisée le 26 décembre 2026 :**
+- `docker compose config -q` : configuration validée.
+- `docker compose build` : construction de l'image API réussie.
+- `docker compose up -d` : démarrage des deux services réussi.
+- `docker compose ps` : API et PostgreSQL signalés comme `healthy`.
+- Requête `http://localhost:8080/health` : réponse HTTP 200 avec le contenu `Healthy`.
 
-**Documents et éléments de référence :** `fixit-frontend/src/app/app.routes.ts`, `fixit-frontend/src/styles.css`, `docs/mesures/v0/`, `docs/mesures/apres-optimisation-statistiques/`, `compose.yaml`, `compose.override.yaml`, `compose.staging.yaml` et `README.md`.
+La contribution I13 dispose donc d'une infrastructure Docker fonctionnelle et testée localement. La reconstruction sur une machine vierge et la validation d'un déploiement réel en staging restent à effectuer. Les fichiers d'infrastructure sont présentés comme une réalisation collective et ne sont pas attribués exclusivement à Takoua.
+
+**Documents et éléments de référence :** `Dockerfile`, `.dockerignore`, `.env.example`, `compose.yaml`, `compose.override.yaml`, `compose.staging.yaml`, `infra/analyse/Dockerfile` et `README.md`.
 ---
 
 ## 4.3 Partie Raja — Tests automatisés (`I2`, `I14`, `I15`), `/health` (`I6`) & Documentation BDD (`I17`)
