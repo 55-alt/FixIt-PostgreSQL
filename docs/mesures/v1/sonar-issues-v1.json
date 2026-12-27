@@ -1,0 +1,597 @@
+{
+  "total": 12,
+  "p": 1,
+  "ps": 100,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 100,
+    "total": 12
+  },
+  "effortTotal": 2,
+  "debtTotal": 2,
+  "issues": [
+    {
+      "key": "AaK3SsqgiM97KB5Cnb2l",
+      "rule": "external_roslyn:CA1859",
+      "severity": "INFO",
+      "component": "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/SignalementsController.cs",
+      "project": "55-alt_FixIt-PostgreSQL",
+      "line": 123,
+      "hash": "372192c39af13dd5949f9e372d6372ce",
+      "textRange": {
+        "startLine": 123,
+        "endLine": 123,
+        "startOffset": 25,
+        "endOffset": 40
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Change return type of method 'ConvertirErreur' from 'Microsoft.AspNetCore.Mvc.ActionResult' to 'Microsoft.AspNetCore.Mvc.ObjectResult' for improved performance",
+      "effort": "0min",
+      "debt": "0min",
+      "assignee": "55-alt-85EuC@github",
+      "tags": [],
+      "creationDate": "2026-12-18T00:07:34+0000",
+      "updateDate": "2026-12-18T00:17:40+0000",
+      "type": "CODE_SMELL",
+      "organization": "55-alt",
+      "externalRuleEngine": "roslyn",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "FixIt-PostgreSQL",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "75d21479-5ea1-4c76-8b86-01f7e3d656f9",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaK3SsoDiM97KB5Cnb2g",
+      "rule": "external_roslyn:CA1862",
+      "severity": "INFO",
+      "component": "55-alt_FixIt-PostgreSQL:FixIt.API/Services/SignalementService.cs",
+      "project": "55-alt_FixIt-PostgreSQL",
+      "line": 357,
+      "hash": "57cfed14481b23369e3acd61129188a6",
+      "textRange": {
+        "startLine": 357,
+        "endLine": 357,
+        "startOffset": 12,
+        "endOffset": 45
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Prefer the string comparison method overload of 'string.Contains(string)' that takes a 'StringComparison' enum value to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using 'StringComparison.OrdinalIgnoreCase'",
+      "effort": "0min",
+      "debt": "0min",
+      "assignee": "55-alt-85EuC@github",
+      "tags": [],
+      "creationDate": "2026-12-18T00:07:34+0000",
+      "updateDate": "2026-12-18T00:17:40+0000",
+      "type": "CODE_SMELL",
+      "organization": "55-alt",
+      "externalRuleEngine": "roslyn",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "FixIt-PostgreSQL",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "75d21479-5ea1-4c76-8b86-01f7e3d656f9",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaK3SsoDiM97KB5Cnb2h",
+      "rule": "external_roslyn:CA1862",
+      "severity": "INFO",
+      "component": "55-alt_FixIt-PostgreSQL:FixIt.API/Services/SignalementService.cs",
+      "project": "55-alt_FixIt-PostgreSQL",
+      "line": 358,
+      "hash": "5190e7088d91bbd4b75135bc27add345",
+      "textRange": {
+        "startLine": 358,
+        "endLine": 358,
+        "startOffset": 12,
+        "endOffset": 51
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Prefer the string comparison method overload of 'string.Contains(string)' that takes a 'StringComparison' enum value to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using 'StringComparison.OrdinalIgnoreCase'",
+      "effort": "0min",
+      "debt": "0min",
+      "assignee": "55-alt-85EuC@github",
+      "tags": [],
+      "creationDate": "2026-12-18T00:07:34+0000",
+      "updateDate": "2026-12-18T00:17:40+0000",
+      "type": "CODE_SMELL",
+      "organization": "55-alt",
+      "externalRuleEngine": "roslyn",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "FixIt-PostgreSQL",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "75d21479-5ea1-4c76-8b86-01f7e3d656f9",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaK3SsoDiM97KB5Cnb2i",
+      "rule": "external_roslyn:CA1862",
+      "severity": "INFO",
+      "component": "55-alt_FixIt-PostgreSQL:FixIt.API/Services/SignalementService.cs",
+      "project": "55-alt_FixIt-PostgreSQL",
+      "line": 368,
+      "hash": "82b620c271803485257a0053ae6fa15c",
+      "textRange": {
+        "startLine": 368,
+        "endLine": 368,
+        "startOffset": 37,
+        "endOffset": 65
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Prefer using 'string.Equals(string, StringComparison)' to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using 'StringComparison.OrdinalIgnoreCase'",
+      "effort": "0min",
+      "debt": "0min",
+      "assignee": "55-alt-85EuC@github",
+      "tags": [],
+      "creationDate": "2026-12-18T00:07:34+0000",
+      "updateDate": "2026-12-18T00:17:40+0000",
+      "type": "CODE_SMELL",
+      "organization": "55-alt",
+      "externalRuleEngine": "roslyn",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "FixIt-PostgreSQL",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "75d21479-5ea1-4c76-8b86-01f7e3d656f9",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaK3SsoDiM97KB5Cnb2j",
+      "rule": "external_roslyn:CA1862",
+      "severity": "INFO",
+      "component": "55-alt_FixIt-PostgreSQL:FixIt.API/Services/SignalementService.cs",
+      "project": "55-alt_FixIt-PostgreSQL",
+      "line": 374,
+      "hash": "15cda5e7223ff9dc84f5ff7d7a16170a",
+      "textRange": {
+        "startLine": 374,
+        "endLine": 374,
+        "startOffset": 37,
+        "endOffset": 65
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Prefer using 'string.Equals(string, StringComparison)' to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using 'StringComparison.OrdinalIgnoreCase'",
+      "effort": "0min",
+      "debt": "0min",
+      "assignee": "55-alt-85EuC@github",
+      "tags": [],
+      "creationDate": "2026-12-18T00:07:34+0000",
+      "updateDate": "2026-12-18T00:17:40+0000",
+      "type": "CODE_SMELL",
+      "organization": "55-alt",
+      "externalRuleEngine": "roslyn",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "FixIt-PostgreSQL",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "75d21479-5ea1-4c76-8b86-01f7e3d656f9",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaK3SsoDiM97KB5Cnb2k",
+      "rule": "external_roslyn:CA1862",
+      "severity": "INFO",
+      "component": "55-alt_FixIt-PostgreSQL:FixIt.API/Services/SignalementService.cs",
+      "project": "55-alt_FixIt-PostgreSQL",
+      "line": 380,
+      "hash": "1b269658d21edd356a88d36387460450",
+      "textRange": {
+        "startLine": 380,
+        "endLine": 380,
+        "startOffset": 37,
+        "endOffset": 61
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Prefer using 'string.Equals(string, StringComparison)' to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using 'StringComparison.OrdinalIgnoreCase'",
+      "effort": "0min",
+      "debt": "0min",
+      "assignee": "55-alt-85EuC@github",
+      "tags": [],
+      "creationDate": "2026-12-18T00:07:34+0000",
+      "updateDate": "2026-12-18T00:17:40+0000",
+      "type": "CODE_SMELL",
+      "organization": "55-alt",
+      "externalRuleEngine": "roslyn",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "FixIt-PostgreSQL",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "75d21479-5ea1-4c76-8b86-01f7e3d656f9",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaK3Ssq_iM97KB5Cnb2m",
+      "rule": "external_roslyn:ASP0027",
+      "severity": "INFO",
+      "component": "55-alt_FixIt-PostgreSQL:FixIt.API/Program.cs",
+      "project": "55-alt_FixIt-PostgreSQL",
+      "line": 101,
+      "hash": "811997c9ab1fc90a878054f10294fbda",
+      "textRange": {
+        "startLine": 101,
+        "endLine": 101,
+        "startOffset": 0,
+        "endOffset": 32
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Using public partial class Program { } to make the generated Program class public is no longer required in ASP.NET Core apps. See https://aka.ms/aspnetcore-warnings/ASP0027 for more details.",
+      "effort": "0min",
+      "debt": "0min",
+      "tags": [],
+      "creationDate": "2026-12-18T00:05:38+0000",
+      "updateDate": "2026-12-18T00:20:43+0000",
+      "type": "CODE_SMELL",
+      "organization": "55-alt",
+      "externalRuleEngine": "roslyn",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "FixIt-PostgreSQL",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "75d21479-5ea1-4c76-8b86-01f7e3d656f9",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaK3Ssq_iM97KB5Cnb2n",
+      "rule": "external_roslyn:CA1861",
+      "severity": "INFO",
+      "component": "55-alt_FixIt-PostgreSQL:FixIt.API/Program.cs",
+      "project": "55-alt_FixIt-PostgreSQL",
+      "line": 55,
+      "hash": "b209eb9e21f6d3dd2e00a5e4147e1db2",
+      "textRange": {
+        "startLine": 55,
+        "endLine": 55,
+        "startOffset": 14,
+        "endOffset": 37
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Prefer 'static readonly' fields over constant array arguments if the called method is called repeatedly and is not mutating the passed array",
+      "effort": "0min",
+      "debt": "0min",
+      "tags": [],
+      "creationDate": "2026-12-17T23:13:45+0000",
+      "updateDate": "2026-12-17T23:18:50+0000",
+      "type": "CODE_SMELL",
+      "organization": "55-alt",
+      "externalRuleEngine": "roslyn",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "FixIt-PostgreSQL",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "75d21479-5ea1-4c76-8b86-01f7e3d656f9",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaJQy9mH85XLVqc204un",
+      "rule": "typescript:S7773",
+      "severity": "MINOR",
+      "component": "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.ts",
+      "project": "55-alt_FixIt-PostgreSQL",
+      "line": 75,
+      "hash": "6496d428dd49ee5762bf35552acee6e6",
+      "textRange": {
+        "startLine": 75,
+        "endLine": 75,
+        "startOffset": 15,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "effort": "2min",
+      "debt": "2min",
+      "tags": [
+        "convention",
+        "editable-source",
+        "es2015"
+      ],
+      "creationDate": "2026-11-27T21:57:01+0000",
+      "updateDate": "2026-12-07T13:57:23+0000",
+      "type": "CODE_SMELL",
+      "organization": "55-alt",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "FixIt-PostgreSQL",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "e2ad08e8-4700-4657-a6bc-c227edc7060d",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaJScN5ukeVm8kh4yY4_",
+      "rule": "external_roslyn:CA1862",
+      "severity": "INFO",
+      "component": "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/UtilisateursController.cs",
+      "project": "55-alt_FixIt-PostgreSQL",
+      "line": 86,
+      "hash": "43fb08bf49182282959741ffbe804fc3",
+      "textRange": {
+        "startLine": 86,
+        "endLine": 86,
+        "startOffset": 27,
+        "endOffset": 62
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Prefer using 'string.Equals(string, StringComparison)' to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using 'StringComparison.OrdinalIgnoreCase'",
+      "effort": "0min",
+      "debt": "0min",
+      "tags": [],
+      "creationDate": "2026-11-27T21:56:59+0000",
+      "updateDate": "2026-12-07T21:37:06+0000",
+      "type": "CODE_SMELL",
+      "organization": "55-alt",
+      "externalRuleEngine": "roslyn",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "FixIt-PostgreSQL",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "78d92692-dee6-4b6d-91d1-3a4235eed8c9",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaJScN5rkeVm8kh4yY4-",
+      "rule": "external_roslyn:CA1862",
+      "severity": "INFO",
+      "component": "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/AuthController.cs",
+      "project": "55-alt_FixIt-PostgreSQL",
+      "line": 32,
+      "hash": "43fb08bf49182282959741ffbe804fc3",
+      "textRange": {
+        "startLine": 32,
+        "endLine": 32,
+        "startOffset": 27,
+        "endOffset": 62
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Prefer using 'string.Equals(string, StringComparison)' to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using 'StringComparison.OrdinalIgnoreCase'",
+      "effort": "0min",
+      "debt": "0min",
+      "tags": [],
+      "creationDate": "2026-11-27T21:56:58+0000",
+      "updateDate": "2026-12-07T21:37:06+0000",
+      "type": "CODE_SMELL",
+      "organization": "55-alt",
+      "externalRuleEngine": "roslyn",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "FixIt-PostgreSQL",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "78d92692-dee6-4b6d-91d1-3a4235eed8c9",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaJScN5rkeVm8kh4yY49",
+      "rule": "external_roslyn:CA1862",
+      "severity": "INFO",
+      "component": "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/AuthController.cs",
+      "project": "55-alt_FixIt-PostgreSQL",
+      "line": 80,
+      "hash": "d36316b84eba2aa92a3ec756f0ec9529",
+      "textRange": {
+        "startLine": 80,
+        "endLine": 80,
+        "startOffset": 38,
+        "endOffset": 73
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Prefer using 'string.Equals(string, StringComparison)' to perform a case-insensitive comparison, but keep in mind that this might cause subtle changes in behavior, so make sure to conduct thorough testing after applying the suggestion, or if culturally sensitive comparison is not required, consider using 'StringComparison.OrdinalIgnoreCase'",
+      "effort": "0min",
+      "debt": "0min",
+      "tags": [],
+      "creationDate": "2026-11-27T21:56:58+0000",
+      "updateDate": "2026-12-07T21:37:06+0000",
+      "type": "CODE_SMELL",
+      "organization": "55-alt",
+      "externalRuleEngine": "roslyn",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "FixIt-PostgreSQL",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "78d92692-dee6-4b6d-91d1-3a4235eed8c9",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    }
+  ],
+  "components": [
+    {
+      "organization": "55-alt",
+      "key": "55-alt_FixIt-PostgreSQL",
+      "uuid": "AaJQy1ztl6mJFJzVn4E-",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "FixIt-PostgreSQL",
+      "longName": "FixIt-PostgreSQL"
+    },
+    {
+      "organization": "55-alt",
+      "key": "55-alt_FixIt-PostgreSQL:fixit-frontend/src/app/pages/detail-signalement/detail-signalement.ts",
+      "uuid": "AaJQy9cN85XLVqc204t-",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "detail-signalement.ts",
+      "longName": "fixit-frontend/src/app/pages/detail-signalement/detail-signalement.ts",
+      "path": "fixit-frontend/src/app/pages/detail-signalement/detail-signalement.ts"
+    },
+    {
+      "organization": "55-alt",
+      "key": "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/AuthController.cs",
+      "uuid": "AaJScNtwkeVm8kh4yY4t",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "AuthController.cs",
+      "longName": "FixIt.API/Controllers/AuthController.cs",
+      "path": "FixIt.API/Controllers/AuthController.cs"
+    },
+    {
+      "organization": "55-alt",
+      "key": "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/SignalementsController.cs",
+      "uuid": "AaJScNtwkeVm8kh4yY4w",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "SignalementsController.cs",
+      "longName": "FixIt.API/Controllers/SignalementsController.cs",
+      "path": "FixIt.API/Controllers/SignalementsController.cs"
+    },
+    {
+      "organization": "55-alt",
+      "key": "55-alt_FixIt-PostgreSQL:FixIt.API/Controllers/UtilisateursController.cs",
+      "uuid": "AaJScNtwkeVm8kh4yY4u",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "UtilisateursController.cs",
+      "longName": "FixIt.API/Controllers/UtilisateursController.cs",
+      "path": "FixIt.API/Controllers/UtilisateursController.cs"
+    },
+    {
+      "organization": "55-alt",
+      "key": "55-alt_FixIt-PostgreSQL:FixIt.API/Program.cs",
+      "uuid": "AaJScNtwkeVm8kh4yY4y",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Program.cs",
+      "longName": "FixIt.API/Program.cs",
+      "path": "FixIt.API/Program.cs"
+    },
+    {
+      "organization": "55-alt",
+      "key": "55-alt_FixIt-PostgreSQL:FixIt.API/Services/SignalementService.cs",
+      "uuid": "AaK3SscwiM97KB5Cnb2Z",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "SignalementService.cs",
+      "longName": "FixIt.API/Services/SignalementService.cs",
+      "path": "FixIt.API/Services/SignalementService.cs"
+    }
+  ],
+  "organizations": [
+    {
+      "key": "55-alt",
+      "name": "Nour_Kh"
+    }
+  ],
+  "facets": []
+}

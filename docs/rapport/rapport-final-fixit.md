@@ -446,8 +446,8 @@ Ajout de la section *« Intégration Continue (CI) & Quality Gate »* dans `READ
 | Duplication sur le nouveau code | 0,0 % | **0,0 %** | < 3 % | ✅ Atteint |
 | Délai de détection qualité (DORA) | **7 j 15 h** | **< 2 min** (CI automatique) | < 5 min | ✅ Atteint |
 | Quality Gate bloquant sur `develop` & `main` | Absent | **Actif** (4 checks `Required`) | Bloquant avant Merge | ✅ Atteint |
-| Score global SonarCloud sur `main` (`v1-final`, `C5`) | 44 issues / Note A / 0 % cov. | *[À actualiser après merge `develop → main` + `mesure-sonar.sh v1-final v1`]* | Note A, 0 majeur, cov. ≥ 60 % | ⏳ En attente `v1-final` |
-| Remesure Efficience sur staging (`C6`) | 35 % aide/échec (`n = 19`) | *[À actualiser après déploiement staging]* | Baisse significative | ⏳ En attente staging |
+| Score global SonarCloud sur `v1-final` (`C5`, 27/12/2026) | 44 issues / A-C-C / 67 min / 0 % cov. | **12 issues (0 Bug, 0 Vuln, 0 Maj) / Triple A (`A/A/A`) / 2 min / 72,7 % cov. / `SignalementsController` NLOC 111 & cognitive 9** | Note A, 0 majeur, cov. ≥ 60 % | ✅ Atteint |
+| Remesure Efficience sur staging (`C6`) | 35 % aide/échec (`n = 19`) | *[À actualiser après collecte staging avec l'équipe]* | Baisse significative | ⏳ En attente staging |
 
 ---
 
