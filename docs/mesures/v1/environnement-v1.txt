@@ -1,0 +1,6 @@
+date_utc=2026-12-27T10:58:04Z
+ref=v1-final
+commit=a22b4db073bc865b808872264cea3169d7105e2d
+lizard=1.26.1
+dotnet_sdk=10.0.404
+systeme=MINGW64_NT-10.0-26300
