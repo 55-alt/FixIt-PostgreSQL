@@ -2,13 +2,13 @@
 
 
 
-**Responsables :** Takoua (performance et satisfaction utilisateur), Youssef (sécurité et risque)  
+**Responsables :** Takoua (performance et satisfaction utilisateur), Youssef (sécurité et risque), Raja (fiabilité et efficacité), Nour Khemissi (maintenabilité, efficience, CI et Quality Gate)  
 
-**Périmètre :** Performance, satisfaction utilisateur et sécurité  
+**Périmètre :** Performance, satisfaction utilisateur, sécurité, fiabilité, efficacité, maintenabilité, efficience et chaîne CI/CD  
 
-**Version de référence :** `v0-baseline`  
+**Version de référence :** `v0-baseline` → `v1-final` (`a22b4db`)  
 
-**Dernière campagne technique :** 27/12/2026 (sécurité ; Lighthouse : 26/12/2026)
+**Dernière campagne technique :** 27/12/2026 (SonarCloud `v1-final`, DORA, fiabilité, sécurité ; Lighthouse : 26/12/2026)
 
 
 
@@ -263,3 +263,50 @@ La mesure de contrôle a été exécutée le 27/12/2026 sur le tag `v1-final` (c
 - `docs/mesures/v1/lizard-cs-ccn9.txt`, `docs/mesures/v1/lizard-ts-ccn9.txt`
 - `docs/mesures/v1/roslyn-regles-v1.csv`
 - `docs/questionnaire/calcul-sus.md`
+
+
+
+---
+
+## 10. Maintenabilité, efficience et CI / Quality Gate — périmètre Nour Khemissi
+
+La mesure de contrôle finale (`C5`) a été exécutée le **27/12/2026** sur le tag officiel **`v1-final`** (`a22b4db`) via le pipeline GitHub Actions (`CI – Build, Tests, Analyse Statique & Artefact #125`, `target_ref=v1-final`, durée 2 min 53 s) et l'analyse de l'historique Git `v0-baseline..v1-final`.
+
+### 10.1 Indicateurs de maintenabilité (SonarCloud ISO/IEC 5055 & Modularité)
+
+| Indicateur | `v0-baseline` | `v1-final` (27/12/2026) | Seuil du contrat | Résultat |
+| :--- | :---: | :---: | :---: | :---: |
+| Note Maintenabilité SonarCloud | **A** | **A** *(Fiabilité A, Sécurité A — Triple A)* | Note A (ratio ≤ 5 %) | ✅ Atteint |
+| Défauts totaux SonarCloud (`issues`) | 44 | **12** *(0 Bug, 0 Vuln., 0 Majeur)* | Baisse forte | ✅ Atteint |
+| Code Smells majeurs / critiques | **13** | **0** *(corrigés PR #21)* | 0 nouveau majeur/critique | ✅ Atteint |
+| Dette technique SonarCloud (`sqale_index`) | **67 min** | **2 min** *(−97,0 %)* | Ratio ≤ 5 % | ✅ Atteint |
+| Duplication globale | 0,0 % | **0,0 %** | < 3 % | ✅ Atteint |
+| Couverture globale SonarCloud | **0,0 %** | **72,7 %** *(95,9 % à 100 % sur les fichiers refactorés)* | ≥ 60 % | ✅ Atteint |
+| Taille de `SignalementsController.cs` | **650 lignes** (516 NLOC) | **135 lignes** (111 NLOC, −78,5 %) | ≤ 350 lignes | ✅ Atteint |
+| Complexité cognitive (`SignalementsController.cs`) | **103** *(61,3 % backend)* | **9** *(−91,3 %)* | ≤ 15 | ✅ Atteint |
+| Appels directs `_context` dans le Controller | **30** | **0** *(couche `Services/` : 4 classes)* | Séparation Controller / Service | ✅ Atteint |
+| Blocs `new Notification` dupliqués | **7** | **1** (`NotificationService.Ajouter`, couv. 100 %) | Élimination duplication | ✅ Atteint |
+
+**Lecture :** tous les seuils de maintenabilité sont atteints. Le projet passe d'un profil `A / C / C` (44 défauts, 0 % de couverture, 67 min de dette) à un **Triple A (`A / A / A`)** avec **0 bug, 0 vulnérabilité, 0 Code Smell majeur**, **2 min de dette technique** et **72,7 % de couverture globale**. Les 12 avis résiduels sont exclusivement 1 Mineur TypeScript (`S7773`, 2 min) et 11 Info (dont les 8 `.ToLower()` EF Core volontairement conservés pour PostgreSQL).
+
+### 10.2 Indicateurs DevOps — Pipeline CI (`I3`), Quality Gate (`C1`) & DORA
+
+| Indicateur | `v0-baseline` | `v1-final` (27/12/2026) | Seuil du contrat | Résultat |
+| :--- | :---: | :---: | :---: | :---: |
+| Fréquence d'intégration (DORA) | 0 PR / 1 lancement local (20 j) | **49 PR fusionnées** (~2,3 / j) + CD staging | Livraisons fréquentes | ✅ Atteint |
+| Délai de détection / Lead Time CI (DORA) | **7 j 15 h** | **~3 min** (run `#125` : 2 min 53 s) | < 5 min | ✅ Atteint |
+| Taux d'échec des changements (DORA) | **100 %** (1/1) | **~4 %** (0 régression applicative) | Réduction forte | ✅ Atteint |
+| Temps de rétablissement / MTTR (DORA) | 7 j 15 h (0 rollback) | **~15–30 min** + script rollback + `/health` | Rétablissement rapide | ✅ Atteint |
+| Quality Gate bloquant (`C1`) | Absent | **Actif sur `develop` & `main`** (4 checks `Required` + `Sonar way`) | Bloquant avant Merge | ✅ Atteint |
+
+### 10.3 Qualité en usage — Efficience (`C6`, en attente staging)
+
+| Indicateur | `v0` ($n = 19$) | `v1-final` | Cible | État |
+| :--- | :---: | :---: | :---: | :---: |
+| Taux de tâches avec aide ou échec | 35 % | En attente | Baisse mesurée | ⏳ En attente (staging) |
+
+### Sources des mesures de maintenabilité et DORA (Nour)
+
+- `docs/mesures/v0/sonarqube-iso5055-v0.md`, `sonar-metrics-v0.json`, `sonar-issues-v0.json`, `dora-v0.md`
+- `docs/mesures/v1/sonarqube-iso5055-v1.md`, `sonar-metrics-v1.json`, `sonar-issues-v1.json`, `dora-v1.md`
+- `scripts/mesure-sonar.sh` (`M10`) et `.github/workflows/ci.yml` (`I3`, `C1`)
