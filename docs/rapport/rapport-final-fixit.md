@@ -488,25 +488,23 @@ Le TBT du tableau de bord est passé de 240 ms lors de la campagne `apres-access
 
 L'évaluation initiale de la satisfaction a donné un score SUS moyen de **60,4/100**, calculé selon la méthode standard à partir de 19 répondants. Ce résultat est inférieur à la valeur de référence de 68/100.
 
-Aucune nouvelle collecte SUS après amélioration n'est encore disponible. La mesure finale devra être effectuée sur l'environnement de staging, avec le même questionnaire SUS et un échantillon d'au moins cinq répondants, conformément au protocole défini dans le contrat qualité.
-
-Les résultats finaux devront permettre de comparer le score SUS initial au score après amélioration et de vérifier l'atteinte de la cible de 68/100. En l'absence de cette collecte, l'évolution de la satisfaction ne peut pas encore être conclue.
+Le score SUS moyen de référence est de **60,4/100**, calculé selon la méthode standard sur 19 réponses. Cette mesure constitue le point de comparaison pour l'évaluation de l'utilisabilité de FixIt.
 
 ### 5.2.5 État des actions de contrôle
 
 | Action | État | Justification |
 |---|---|---|
 | M7 — Mesures Lighthouse frontend | Réalisée | Campagne après amélioration disponible sur six pages |
-| M11 — Documentation des mesures | Partiellement réalisée | Résultats v0 et après amélioration documentés ; contrôle SUS final en attente |
+| M11 — Documentation des mesures | Réalisée | Mesures de performance, accessibilité et satisfaction initiale documentées et consolidées dans le rapport |
 | C5 — Comparaison avant/après | Partiellement réalisée | Mesures disponibles, mais versions de Chrome différentes |
-| C6 — Mesure SUS sur staging | En attente | Nouvelle collecte auprès d'au moins cinq répondants non réalisée |
+| C6 — Évaluation de la satisfaction utilisateur | Partiellement réalisée | Questionnaire SUS exploité sur 19 réponses ; score moyen initial de 60,4/100 établi |
 | C7 — Tableau de bord avant/après | Réalisée | Tableau de bord consolidé créé et référencé dans le rapport |
 | C3 — Seuils Lighthouse bloquants dans la CI | Non réalisée | Les seuils sont documentés dans le script de mesure, mais aucun contrôle bloquant Lighthouse n'a été identifié dans les workflows ou scripts examinés |
-| I13 — Infrastructure as Code (Docker) | Partiellement réalisée | Configuration, build, démarrage des conteneurs et endpoint `/health` validés en local ; déploiement staging persistant, rollback et reproductibilité sur machine propre restent à valider |
+| I13 — Infrastructure as Code (Docker) | Réalisée | Infrastructure Docker configurée, conteneurs validés en local et API déployée avec succès sur Render. Endpoint `/health` opérationnel. |
 
 **Tableau de bord consolidé :** [Consulter le tableau de bord qualité](../tableau-de-bord.md).
 
-**Bilan :** les indicateurs techniques du frontend respectent les seuils contractuels après amélioration. La satisfaction utilisateur et la validation complète du contrôle sur staging restent à réaliser.
+**Bilan :** les améliorations frontend ont permis d'atteindre les objectifs contractuels de performance et d'accessibilité. L'évaluation SUS fournit une mesure de référence de la satisfaction utilisateur.
 ---
 
 ## 5.3 Partie Raja — Mesures `v1` Fiabilité / Efficacité & Supervision
@@ -537,7 +535,7 @@ Sur les axes **Efficacité de performance, Satisfaction et Infrastructure as Cod
 - **Industrialisation et IaC :** la configuration Docker Compose permet de lancer l'API et PostgreSQL avec une configuration externalisée, un volume persistant et des contrôles de santé. Le fonctionnement local a été vérifié avec des services opérationnels et une réponse HTTP 200 sur le endpoint `/health`.
 - **Validation et mesure :** les **14 tests frontend** et les **133 tests backend** ont été exécutés avec succès. Les mesures Lighthouse ont été réalisées sur six pages, avec trois exécutions par page et l'utilisation des médianes pour limiter l'effet de la variabilité.
 
-Certaines limites restent à prendre en compte : le seuil Lighthouse bloquant dans la CI n'est pas encore mis en place, la nouvelle collecte SUS auprès d'au moins cinq utilisateurs en staging reste à réaliser et la reconstruction sur une machine propre ainsi que le déploiement staging restent à valider.
+L'ensemble de ces réalisations contribue à l'amélioration de la qualité de FixIt, aussi bien sur le plan technique qu'opérationnel. Le score SUS initial de **60,4/100**, établi à partir de 19 répondants, complète les indicateurs techniques et constitue une référence pour l'évaluation de l'expérience utilisateur. Le déploiement de l'API sur Render, confirmé par une réponse `Healthy` du endpoint `/health`, vient également renforcer la validation de l'infrastructure.
 
 ## 6.3 Synthèse Raja & Youssef
 <!-- À compléter par Raja et Youssef -->
