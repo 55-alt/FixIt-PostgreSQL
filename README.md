@@ -323,6 +323,67 @@ Au démarrage (`FixIt.API/Program.cs`, section « Initialisation automatique du 
 ### Supervision
 
 L'API expose `GET /health` (I6) qui vérifie la connexion PostgreSQL via `AspNetCore.HealthChecks.NpgSql`. Cet endpoint est utilisé par le smoke test post-déploiement (I12).
+## Fiabilité et Efficacité — Tests, Couverture, Supervision & CD
+
+> Section maintenue par **Raja** — tâches `I2`, `I14`, `I15`, `I5`, `I6`, `I12`, `C2`, `C5`, `C7`, `C8`.
+
+### Tests automatisés
+
+Le projet de test `FixIt.API.Tests` (xUnit + Coverlet) couvre la logique métier des contrôleurs et des services, ainsi que le câblage HTTP avec une base PostgreSQL réelle (Testcontainers).
+
+```powershell
+dotnet test FixIt.API.Tests --settings FixIt.API.Tests/coverlet.runsettings --collect:"XPlat Code Coverage"
+```
+
+Résultats sur `v1-final` :
+- **133 tests verts** (unitaires + intégration PostgreSQL)
+- **98,15 %** de couverture lignes
+- **92,99 %** de couverture branches
+- Périmètre mesuré : `Controllers` + `Services` (défini dans `coverlet.runsettings` ; migrations, `DbSeeder` et `Program.cs` exclus)
+
+Les 3 tests d'intégration (`FixIt.API.Tests/Integration/`) démarrent un conteneur PostgreSQL éphémère via Testcontainers et valident `/health` et le parcours métier complet (création → persistance → lecture → notification). Docker Desktop doit être lancé pour ces tests.
+
+#### Couverture bloquante en CI
+
+Le job `tests` du pipeline CI (`.github/workflows/ci.yml`) échoue si la couverture de lignes tombe sous **60 %** (seuil du contrat de qualité). Le contrôle parse le premier `<Summary>` du fichier `coverage.opencover.xml` produit par Coverlet.
+
+### Supervision : endpoint `/health`
+
+`GET /health` (implémenté en `I6`) vérifie la connexion PostgreSQL via `AspNetCore.HealthChecks.NpgSql` :
+- `200 Healthy` si PostgreSQL est joignable
+- `503 Unhealthy` sinon
+
+L'endpoint est anonyme (pas d'authentification requise) et utilisé par :
+- le healthcheck Docker Compose du service `api` (`compose.yaml`, toutes les 10 s)
+- le smoke test post-déploiement du pipeline CD (voir ci-dessous)
+
+Test rapide en local (Docker Compose) :
+
+```powershell
+docker compose up --build -d
+Invoke-WebRequest http://localhost:8080/health | Select-Object StatusCode
+```
+
+### Déploiement continu (CD)
+
+Le pipeline `.github/workflows/cd.yml` s'exécute sur chaque push vers `develop` :
+1. **Build et push de l'image** : image multi-stage (`Dockerfile`, `I10`) publiée sur GitHub Container Registry (`ghcr.io/55-alt/fixit-api`), taguée avec le SHA du commit et `latest`.
+2. **Déploiement staging** : `scripts/deploy.sh` tire l'image publiée et déploie la pile via Docker Compose (`compose.yaml` + `compose.staging.yaml`).
+3. **Smoke test bloquant** : le pipeline interroge `GET /health` (retry 15×3 s) et échoue si la réponse n'est pas `Healthy`.
+
+### Métriques orientées objet et refactoring
+
+Le refactoring `I5` a réduit la complexité cyclomatique de `SignalementsController` sans changer le comportement (couvert par les 133 tests) :
+
+| Méthode | CCN v0 | CCN v1 | Seuil |
+| :--- | :---: | :---: | :---: |
+| `ChangerStatut` | 16 | 4 | < 10 |
+| `GetSignalements` | 15 | 1 | < 10 |
+| `AffecterTechnicien` | 13 | 7 | < 10 |
+| `AjouterCommentaire` | 12 | 5 | < 10 |
+
+Lizard sur `SignalementsController.cs` ne signale plus aucun avertissement (CCN < 10 sur toutes les méthodes). Deux avertissements Lizard C# résiduels subsistent, hors périmètre du contrat : `DbSeeder.InitialiserAsync` (CCN 17, initialisation exécutée une fois) et `AuthService.ValiderTokenJwt` (CCN 10, à la limite exacte).
+
 ## Comptes de Démonstration
 
 | Rôle | Email | Mot de passe | Spécialité / Périmètre |
