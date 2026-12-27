@@ -1,0 +1,6 @@
+ref=v1-final commit=a22b4db073bc865b808872264cea3169d7105e2d
+fichiers_cs=36
+fact_theory=92
+projets_test_csproj=1
+fichiers_spec_ts=6
+it_dans_spec_ts=14
