@@ -468,3 +468,36 @@ La reconstruction sur un poste vierge et le déploiement staging restent à vali
 La nouvelle collecte SUS sur staging auprès d'au moins cinq répondants reste en attente. Les seuils Lighthouse sont documentés dans le script de mesure, mais ne sont pas encore appliqués comme contrôles bloquants dans la CI.
 
 Documentation complémentaire : [Tableau de bord qualité](docs/tableau-de-bord.md), [Plan d'action Takoua](docs/analyse/plan-action-takoua.md) et [Rapport final](docs/rapport/rapport-final-fixit.md).
+
+---
+
+## Sécurité & DevSecOps
+
+> Section maintenue par **Youssef** (Sécurité, Liberté vis-à-vis du risque : tâches `I8`, `I9`, `M9`, `C5`, `C8`). Docker (`I10`, `I11`) : voir [Lancer avec Docker Compose](#lancer-avec-docker-compose).
+
+### Secrets et mots de passe
+
+Aucune valeur de secret n'est versionnée : la clé JWT et la chaîne de connexion sont lues depuis la configuration externe, et l'API refuse de démarrer sans elles (voir [Lancer l'API en local](#lancer-lapi-en-local-configuration-des-secrets)). En CI/CD, les identifiants sont dans **GitHub Secrets**. Le backend impose 8 caractères minimum, une lettre et un chiffre, et refuse les mots de passe courants (9 tests xUnit).
+
+### Contrôles de sécurité automatiques
+
+`.github/workflows/security.yml` s'exécute sur chaque `push` et `pull_request` vers `develop` et `main` :
+
+| Contrôle | Outil | Seuil |
+|---|---|---|
+| Secrets | Gitleaks (règles du projet, fichiers courants) | 0 détection |
+| Dépendances .NET | `dotnet list package --vulnerable` | 0 vulnérabilité |
+| Dépendances npm | `npm audit --audit-level=high --omit=dev` | 0 critique ou haute |
+| Image Docker | Trivy (`CRITICAL,HIGH`, correctif disponible) | 0 vulnérabilité |
+
+Le seuil du contrat (§3.3) porte sur le livrable ; les failles des outils de développement npm sont suivies à titre d'indicateur.
+
+### Rejouer la mesure de sécurité
+
+L'image `infra/analyse/Dockerfile` regroupe les outils à versions figées. Depuis la racine du dépôt :
+
+```powershell
+docker compose -f compose.analyse.yaml run --rm analyse scripts/mesure-securite/mesure-securite.sh v0-baseline test
+```
+
+Les rapports sont écrits dans `docs/mesures/<label>/securite/`. Résultats avant/après et alertes hors livrable : [Tableau de bord](docs/tableau-de-bord.md). Un résultat à 0 ne prouve pas l'absence de faille (aucun test d'intrusion).
