@@ -2,47 +2,77 @@
 
 Conformément à `CONTRIBUTING.md` §5, chaque membre déclare les outils d'IA utilisés, les tâches concernées, ce qui a été conservé, modifié ou rejeté, et une analyse critique.
 
-## Raja — I2, I14, I5, I6
+## Raja — I2, I14, I15, I5, I6, I12, I17, I19, C2, C5, C7, C8, C9
 
 ### Outils utilisés
-- **DeepSeek** (assistant de code)
+- **DeepSeek** (assistant de code et de rédaction technique)
 - **Claude AI** (assistant de code et de rédaction technique)
 
-### Tâches réalisées avec l'IA
+### Posture d'utilisation de l'IA (supervision et arbitrage)
+
+L'IA a été utilisée comme **assistant**, jamais comme source de vérité :
+
+- **Je pose le problème et le cadre** : choix des outils (xUnit, Coverlet, EF Core InMemory, Testcontainers, Lizard, Roslyn), des périmètres (`Controllers` + `Services` via `coverlet.runsettings`), des seuils (couverture ≥ 60 %, CCN < 10, smoke test bloquant) et des tâches (I2, I14, I15, I5, I6, I12, I17, C2, C5, C7, C8, C9).
+- **Je révise et corrige** chaque proposition de l'IA avant de la conserver : plusieurs suggestions initiales étaient fausses ou inadaptées au code réel (noms de DTO, chemins, sensibilité aux accents dans le filtre catégorie, comportement des notifications, doublon d'attributs `[Authorize]` / `[HttpPut]` sur `ChangerStatut`).
+- **J'arbitre entre les options proposées** : par exemple, mocking lourd de `FixItDbContext` rejeté au profit d'EF Core InMemory ; variantes de refactoring qui changeaient le comportement rejetées ; sur le pipeline CD, épinglage des actions sur SHA complet + déplacement de `packages: write` au niveau du job (SonarCloud S7637/S8233) retenus après analyse des findings ; simulation staging sur le runner préférée à un serveur externe pour démontrer la chaîne complète.
+- **Je valide par l'exécution** : chaque test, chaque méthode extraite, chaque étape du pipeline est compilé, exécuté et mesuré avant d'être fusionné (104 → 106 → 128 → 133 tests verts ; 98,15 % de couverture lignes sur `v1-final` ; `lizard` sans avertissement sur `SignalementsController` ; `/health` 200 `Healthy`).
+
+### Tâches réalisées avec l'appui de l'IA
+
 - **I2** : mise en place du projet `FixIt.API.Tests` (xUnit, Coverlet, EF Core InMemory) et configuration du périmètre dans `coverlet.runsettings`.
 - **I14** : conception et écriture des tests unitaires (`AuthServiceTests`, tests `SignalementsController`, `NotificationsControllerTests`, `UtilisateursControllerTests`) et des utilitaires partagés (`JeuDeDonnees`, `IdentiteDeTest`).
-- **I5** : plan de refactoring de `SignalementsController` (extraction de méthodes privées pour ramener `ChangerStatut`, `GetSignalements`, `AffecterTechnicien`, `AjouterCommentaire` sous CCN 10).
-- **I6** : ajout de l'endpoint `/health` (package `AspNetCore.HealthChecks.NpgSql`, `AddHealthChecks`, `MapHealthChecks`).
+- **I15** : tests d'intégration avec `WebApplicationFactory<Program>` + Testcontainers PostgreSQL (`FixItApiFactory`, `HealthCheckIntegrationTests`, `ParcoursSignalementIntegrationTests`).
+- **I5** : plan et exécution du refactoring de `SignalementsController` (extraction de méthodes privées pour ramener `ChangerStatut`, `GetSignalements`, `AffecterTechnicien`, `AjouterCommentaire` sous CCN 10).
+- **I6** : endpoint `/health` (package `AspNetCore.HealthChecks.NpgSql`, `AddHealthChecks`, `MapHealthChecks`).
+- **I12** : pipeline CD `.github/workflows/cd.yml`, `scripts/deploy.sh`, `compose.staging.yaml` (image GHCR, déploiement staging, smoke test `/health` bloquant).
+- **I17** : description du schéma de la base de données dans `README.md`.
+- **I19** : déclaration d'usage de l'IA (présente section) et sa mise à jour.
+- **C2** : seuil bloquant de couverture dans `ci.yml` (parse `coverage.opencover.xml`, seuil ≥ 60 %).
+- **C5** : re-mesure sur `v1-final` (Lizard C# et TS, règles Roslyn, comptage des tests, couverture).
+- **C7** : section 9 « Fiabilité et efficacité » du tableau de bord (`docs/tableau-de-bord.md`).
+- **C8** : section « Fiabilité et Efficacité » du `README.md`.
+- **C9** : chapitre Control du rapport (`RajaControl.tex`).
 
 ### Ce qui a été conservé
+
 - La structure des tests (une classe par action, nommage explicite en français).
 - Les helpers `JeuDeDonnees` / `IdentiteDeTest` (contexte InMemory isolé par test, identité depuis les claims).
 - Les cas limites : rôles (`User`, `Technician`, `Admin`), codes 401/403/404/400, notifications automatiques, normalisation catégorie/priorité.
 - Les tests de sécurité `AuthService` (jeton modifié sans re-signature, jeton expiré, clé différente, payload incomplet).
 - Le découpage en méthodes privées nommées (I5), sans changement de comportement.
+- Le pipeline CD (build image, push GHCR, déploiement staging, smoke test `/health` bloquant), avec actions épinglées sur SHA complet et `packages: write` au niveau du job.
 
 ### Ce qui a été modifié
+
 - Correction du filtre `categorie` dans `GetSignalements` : le test a révélé que la recherche était sensible aux accents (`"reseau"` ne trouvait pas `"Réseau"`). Le contrôleur a été aligné sur `NormaliserCategorie`.
 - Adaptation des tests aux DTO réels (`SignalementCreateDto`, `SignalementUpdateDto`, etc.) et aux signatures exactes des méthodes.
 - Ajustement des attentes sur les notifications (créateur + admin à la création, type `Resolution` vs `Statut` selon le statut cible).
 - Nettoyage d'un doublon d'attributs `[Authorize]` / `[HttpPut]` sur `ChangerStatut` apparu pendant le refactoring.
+- Redirection du health check Npgsql vers Testcontainers dans `FixItApiFactory` (le health check pointait sinon vers `localhost:5432` sur le runner CI, d'où un 503 sur `/health` en CI).
+- Mise à jour de `ci.yml` avec l'étape de seuil bloquant de couverture (parsing de `coverage.opencover.xml` sur `numSequencePoints` / `visitedSequencePoints`).
 
 ### Ce qui a été rejeté
+
 - Les suggestions de mocking lourd de `FixItDbContext` : préféré EF Core InMemory, plus proche du comportement réel et suffisant pour ces tests unitaires.
 - Les tests « décoratifs » sans assertion comportementale.
-- Les propositions de modifier `ci.yml` (I3, Nour) dans cette PR : périmètre laissé à I3.
+- Les propositions de modifier `ci.yml` (I3, Nour) dans les PR de I2/I14 : périmètre laissé à I3.
 - Les variantes de refactoring qui changeaient le comportement (ex. modifier l'ordre des vérifications de droits).
+- Le déploiement sur un serveur staging externe (non disponible) au profit d'une simulation locale sur le runner CI, qui démontre la chaîne complète (pull GHCR → compose staging → smoke test `/health`).
 
 ### Analyse critique
-L'IA a accéléré la génération du squelette des tests, des jeux de données et du plan de refactoring, mais n'a pas remplacé la vérification humaine : plusieurs propositions initiales étaient fausses par rapport au code réel (noms de DTO, chemins, sensibilité aux accents, comportement des notifications, doublon d'attributs). Chaque test et chaque méthode extraite ont été relus, compilés et exécutés en local avant d'être conservés.
+
+L'IA a accéléré la génération du squelette des tests, des jeux de données, du plan de refactoring et des fichiers de pipeline, mais **n'a pas remplacé la vérification humaine**. Plusieurs propositions initiales étaient fausses par rapport au code réel (noms de DTO, chemins, sensibilité aux accents, comportement des notifications, doublon d'attributs, pointeur du health check vers `localhost` en CI). Chaque test, chaque méthode extraite et chaque étape du pipeline ont été relus, compilés, exécutés et mesurés avant d'être conservés. Les décisions structurantes (choix des outils, périmètre du contrat, seuils, arbitrage entre options) ont été prises et assumées par moi.
 
 ### Vérification
-- `dotnet test FixIt.API.Tests --settings FixIt.API.Tests/coverlet.runsettings --collect:"XPlat Code Coverage"` → **104/104 réussis**
-- Couverture : **98,4 % lignes / 92,9 % branches / 100 % méthodes** (I2)
-- `lizard FixIt.API/Controllers/SignalementsController.cs -l csharp -C 9` → **No thresholds exceeded** (I5)
-- `curl http://localhost:5012/health` → **Healthy** (I6)
 
-
+- **I2 / I14** : `dotnet test FixIt.API.Tests --settings FixIt.API.Tests/coverlet.runsettings --collect:"XPlat Code Coverage"` → 104/104 réussis ; couverture 98,4 % lignes / 92,9 % branches (à l'issue de la PR #22)
+- **I15** : 2 tests d'intégration Testcontainers (PostgreSQL éphémère) → `GET /health` 200 Healthy, parcours `POST` → persistance → `GET` → notification
+- **I5** : `lizard FixIt.API/Controllers/SignalementsController.cs -l csharp -C 9` → **No thresholds exceeded** (0 méthode au-dessus de CCN 10)
+- **I6** : `curl http://localhost:5012/health` → **Healthy** (200) ; 503 si PostgreSQL arrêté
+- **I12** : pipeline CD déclenché sur `develop` → build image, push GHCR, déploiement staging, smoke test `/health` → vert ; image `ghcr.io/55-alt/fixit-api` publiée
+- **C2** : seuil bloquant de couverture ≥ 60 % dans `ci.yml` → `Couverture de lignes mesurée : 98.15% (seuil : 60%)`
+- **C5** : re-mesure sur `v1-final` (`a22b4db`) → Lizard C# 2 warnings résiduels (DbSeeder hors périmètre, ValiderTokenJwt au seuil), 0 sur `SignalementsController` ; 133 tests ; couverture **98,15 % lignes / 92,99 % branches**
+- **C7 / C8 / C9** : section 9 du tableau de bord, section « Fiabilité et Efficacité » du README, chapitre `RajaControl.tex` rédigés
 ---
 
 ## Nour — M10, I3, A5/A6, I4, I14
