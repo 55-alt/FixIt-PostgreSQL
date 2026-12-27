@@ -177,7 +177,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: test-coverage-reports
-          path: TestResults
+          path: .
         continue-on-error: true
 
       - name: Configurer Java 17 (requis par SonarScanner)
