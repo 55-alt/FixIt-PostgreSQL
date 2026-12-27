@@ -368,7 +368,7 @@ jobs:
       - name: Démarrer Angular (build de production)
         working-directory: fixit-frontend
         run: |
-          npx --yes serve -s dist/fixit-frontend/browser -l 4200 > angular.log 2>&1 &
+          npx --ignore-scripts --yes serve@14.2.4 -s dist/fixit-frontend/browser -l 4200 > angular.log 2>&1 &
           for i in {1..60}; do
             if curl -fsS http://localhost:4200; then
               echo "Angular prêt."
