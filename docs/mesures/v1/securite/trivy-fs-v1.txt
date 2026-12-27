@@ -1,0 +1,43 @@
+
+Report Summary
+
+┌─────────────────────────────────────────────┬──────┬─────────────────┬─────────┐
+│                   Target                    │ Type │ Vulnerabilities │ Secrets │
+├─────────────────────────────────────────────┼──────┼─────────────────┼─────────┤
+│ fixit-frontend/package-lock.json            │ npm  │        0        │    -    │
+├─────────────────────────────────────────────┼──────┼─────────────────┼─────────┤
+│ scripts/mesure-lighthouse/package-lock.json │ npm  │        5        │    -    │
+└─────────────────────────────────────────────┴──────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+scripts/mesure-lighthouse/package-lock.json (npm)
+=================================================
+Total: 5 (UNKNOWN: 0, LOW: 0, MEDIUM: 2, HIGH: 3, CRITICAL: 0)
+
+┌─────────────┬─────────────────┬──────────┬──────────┬───────────────────┬───────────────┬─────────────────────────────────────────────────────────────┐
+│   Library   │  Vulnerability  │ Severity │  Status  │ Installed Version │ Fixed Version │                            Title                            │
+├─────────────┼─────────────────┼──────────┼──────────┼───────────────────┼───────────────┼─────────────────────────────────────────────────────────────┤
+│ basic-ftp   │ CVE-2026-102990 │ HIGH     │ fixed    │ 5.3.1             │ 6.2.1         │ basic-ftp: basic-ftp: Denial of Service via crafted Unix    │
+│             │                 │          │          │                   │               │ directory listings                                          │
+│             │                 │          │          │                   │               │ https://avd.aquasec.com/nvd/cve-2026-102990                 │
+│             ├─────────────────┼──────────┤          │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+│             │ CVE-2026-126345 │ MEDIUM   │          │                   │ 6.2.4         │ basic-ftp: basic-ftp: Denial of Service via crafted         │
+│             │                 │          │          │                   │               │ directory listing                                           │
+│             │                 │          │          │                   │               │ https://avd.aquasec.com/nvd/cve-2026-126345                 │
+│             ├─────────────────┤          │          │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+│             │ CVE-2026-126346 │          │          │                   │ 6.2.3         │ basic-ftp: basic-ftp: Denial of Service via unhandled       │
+│             │                 │          │          │                   │               │ command validation exception                                │
+│             │                 │          │          │                   │               │ https://avd.aquasec.com/nvd/cve-2026-126346                 │
+├─────────────┼─────────────────┼──────────┼──────────┼───────────────────┼───────────────┼─────────────────────────────────────────────────────────────┤
+│ extract-zip │ CVE-2026-19693  │ HIGH     │ affected │ 2.0.1             │               │ extract-zip: extract-zip: Arbitrary file write via symlink  │
+│             │                 │          │          │                   │               │ in archive                                                  │
+│             │                 │          │          │                   │               │ https://avd.aquasec.com/nvd/cve-2026-19693                  │
+│             ├─────────────────┤          │          │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+│             │ CVE-2026-56876  │          │          │                   │               │ extract-zip: github.com/maxogden/extract-zip: extract-zip:  │
+│             │                 │          │          │                   │               │ Arbitrary file write and information disclosure via symlink │
+│             │                 │          │          │                   │               │ validation...                                               │
+│             │                 │          │          │                   │               │ https://avd.aquasec.com/nvd/cve-2026-56876                  │
+└─────────────┴─────────────────┴──────────┴──────────┴───────────────────┴───────────────┴─────────────────────────────────────────────────────────────┘
