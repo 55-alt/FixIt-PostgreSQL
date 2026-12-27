@@ -198,3 +198,68 @@ Pour juger l'évolution, on compare **v0-controle à v1-final** (mêmes outils e
 - Mesure sur `v1-final` : `docs/mesures/v1/securite/`
 - Script de rejeu : `scripts/mesure-securite/mesure-securite.sh`
 
+
+## 9. Fiabilité et efficacité — périmètre Raja
+
+La mesure de contrôle a été exécutée le 27/12/2026 sur le tag `v1-final` (commit `a22b4db073bc865b808872264cea3169d7105e2d`). Le protocole est identique à celui de l'état zéro : mêmes outils (Lizard 1.26.1, SDK .NET 10.0.404, Coverlet + xUnit), mêmes commandes, même périmètre de couverture (`Controllers` + `Services` selon `coverlet.runsettings`).
+
+### 9.1 Indicateurs de fiabilité — maturité et disponibilité
+
+| Indicateur | v0-baseline | v1-final | Seuil du contrat | Atteint ? |
+|---|---:|---:|---:|---|
+| Tests backend (xUnit) | 0 | **133** | — | ✅ |
+| Couverture lignes | 0 % | **98,15 %** | ≥ 60 % | ✅ |
+| Couverture branches | 0 % | **92,99 %** | — | ✅ |
+| Projets de test `.csproj` | 0 | **1** (`FixIt.API.Tests`) | — | ✅ |
+| `[Fact]` / `[Theory]` dans les sources | 0 | **92** | — | ✅ |
+| Méthodes C# au-dessus de CCN 10 (Lizard) | 6 | **2** | CCN < 10 | ⚠️ 2 résiduelles assumées |
+| Méthodes de `SignalementsController` à CCN ≥ 10 | 4 | **0** | CCN < 10 | ✅ |
+| Endpoint `GET /health` | inexistant | **200 Healthy / 503 Unhealthy** | 100 % après déploiement | ✅ |
+| Smoke test post-déploiement dans CD | inexistant | **bloquant** (`cd.yml`) | échec si KO | ✅ |
+| Seuil bloquant de couverture dans CI | inexistant | **≥ 60 %** (`ci.yml`) | — | ✅ |
+
+**Lecture :** la couverture de tests backend passe de 0 % (aucun test exécutable) à **98,15 % de lignes / 92,99 % de branches** sur le périmètre `Controllers` + `Services`, soit **133 tests verts** (dont 3 tests d'intégration PostgreSQL via Testcontainers). Les 4 méthodes de `SignalementsController` qui dépassaient CCN 10 à l'état zéro (16, 15, 13, 12) sont toutes redescendues sous le seuil après I5. Deux avertissements Lizard subsistent en C# : `DbSeeder.InitialiserAsync` (CCN 17, code d'initialisation exécuté une fois, hors périmètre du contrat, déjà présent à v0) et `AuthService.ValiderTokenJwt` (CCN 10, à la limite exacte du seuil, déjà présent à v0). Ces deux points sont assumés (voir `RajaAnalyze.tex` § « Ce qui est volontairement laissé en l'état »).
+
+### 9.2 Qualité à l'utilisation — efficacité (C6, en attente staging)
+
+| Indicateur | v0 | v1-final | Cible | État |
+|---|---:|---:|---:|---|
+| Confiance dans l'enregistrement | 2,68 / 4 | En attente | ≥ 3,00 / 4 | En attente (staging) |
+| Réussite sans aide — Tâche 1 (déclarer) | 74 % | En attente | ≥ 80 % | En attente (staging) |
+| Réussite sans aide — Tâche 2 (détail + commentaire) | 58 % | En attente | ≥ 80 % | En attente (staging) |
+| Réussite sans aide — Tâche 3 (retrouver + notifications) | 63 % | En attente | ≥ 80 % | En attente (staging) |
+
+**Note :** la re-mesure efficacité (C6) se fera sur l'environnement de staging avec le même protocole (trois tâches guidées, ≥ 5 répondants, observateur présent). Le déploiement automatique en staging (I12) garantit que la version testée est celle de `v1-final` publiée sur GHCR.
+
+### 9.3 État des actions de contrôle — périmètre Raja
+
+| Action | État | Observation |
+|---|---|---|
+| C2 — Seuils bloquants (couverture + smoke test) | ✅ Réalisée | Seuil ≥ 60 % dans `ci.yml` + smoke test `/health` bloquant dans `cd.yml` |
+| C5 — Re-mesure v1-final | ✅ Réalisée | Lizard, Roslyn, tests et couverture mesurés sur `v1-final` |
+| C6 — Qualité à l'utilisation sur staging | ⏳ En attente | Collecte SUS + efficacité à organiser avec Takoua (≥ 5 répondants) |
+| C7 — Tableau de bord avant/après | ✅ Réalisée | Présente section |
+| C8 — README (section fiabilité) | ⏳ À compléter | Section fiabilité/efficacité à ajouter ou compléter |
+| C9 — Chapitre Control du rapport | ⏳ À rédiger | `RajaControl.tex` |
+| C12 — Vidéo (minute de voix) | ⏳ À faire | Script de la minute |
+| C14, C15 — Soutenance, évaluations | ⏳ À venir | Répétition + fiches |
+
+### 9.4 Limites et décisions assumées
+
+- **2 warnings Lizard C# résiduels** : `DbSeeder.InitialiserAsync` (CCN 17, hors périmètre) et `AuthService.ValiderTokenJwt` (CCN 10, au seuil). Décision documentée dans `RajaAnalyze.tex` § « Ce qui est volontairement laissé en l'état ».
+- **2 warnings Lizard TS** (`dashboard.ts`, CCN 16) : périmètre frontend (Takoua), hors de la partie Fiabilité backend.
+- **Couverture 98,15 %** : les 1,85 % non couverts sont des branches défensives (claim `NameIdentifier` non numérique, variante sans accent de statut, entrées vides) qui ne constituent pas des défauts.
+- **Qualité à l'utilisation (C6)** : encore en attente sur staging — aucune amélioration de l'efficacité ne peut être affirmée avant la collecte.
+
+### Sources des mesures de fiabilité et d'efficacité
+
+- `docs/mesures/v0/metriques-oo-v0.md` — mesures OO à l'état zéro (Lizard, Roslyn)
+- `docs/mesures/v0/tests-v0.md` — état des tests à l'état zéro (0 test, 0 %)
+- `docs/mesures/v0/lizard-cs-ccn9.txt`, `docs/mesures/v0/lizard-ts-ccn9.txt`
+- `docs/mesures/v0/roslyn-regles-v0.csv`
+- `docs/mesures/v1/environnement-v1.txt`
+- `docs/mesures/v1/tests-comptage-v1.txt`
+- `docs/mesures/v1/couverture-v1.md`
+- `docs/mesures/v1/lizard-cs-ccn9.txt`, `docs/mesures/v1/lizard-ts-ccn9.txt`
+- `docs/mesures/v1/roslyn-regles-v1.csv`
+- `docs/questionnaire/calcul-sus.md`
