@@ -2,13 +2,13 @@
 
 
 
-**Responsable :** Takoua  
+**Responsables :** Takoua (performance et satisfaction utilisateur), Youssef (sécurité et risque)  
 
-**Périmètre :** Efficacité de performance et satisfaction utilisateur  
+**Périmètre :** Performance, satisfaction utilisateur et sécurité  
 
 **Version de référence :** `v0-baseline`  
 
-**Dernière campagne technique :** 26/12/2026
+**Dernière campagne technique :** 27/12/2026 (sécurité ; Lighthouse : 26/12/2026)
 
 
 
@@ -137,4 +137,64 @@ La campagne intermédiaire montre notamment l'amélioration de l'accessibilité 
 - `docs/questionnaire/calcul-sus.md`
 
 - `docs/rapport/rapport-final-fixit.md`
+
+
+## 8. Sécurité et risque — périmètre Youssef
+
+La mesure de contrôle a été exécutée le 27/12/2026 sur le tag `v1-final` (commit `a22b4db073bc865b808872264cea3169d7105e2d`).
+
+**Trois jeux de mesures sont comparés.**
+
+- **M8** : mesure initiale officielle de l'état zéro (7 décembre 2026) sur `v0-baseline`. Elle reste la référence officielle.
+- **v0-controle** : rejeu de `v0-baseline` avec l'image d'analyse reproductible (M9), donc avec le même script et les mêmes versions d'outils que `v1-final`.
+- **v1-final** : mesure finale.
+
+Pour juger l'évolution, on compare **v0-controle à v1-final** (mêmes outils et paramètres, règle 5.2). Les valeurs M8 sont rappelées comme repère : certaines ont changé entre M8 et le rejeu pour des raisons de mesure (liste d'exceptions Gitleaks ajoutée en I9, base d'avis npm mise à jour).
+
+**Trois périmètres de lecture.**
+
+1. **Livrable** : code, dépendances de production, image Docker. Les seuils du contrat (§ 3.3) s'y appliquent.
+2. **Historique figé de `v0-baseline`** : le tag de référence n'est jamais réécrit, donc les secrets de l'état zéro y restent visibles (changés ou retirés du code en I8).
+3. **Outillage et hygiène CI** : workflows GitHub, scripts de mesure, dépendances de développement. Non livrés.
+
+### 8.1 Mesures rejouées
+
+| Indicateur | M8 (v0) | v0-controle | v1-final | Cible | Atteinte ? | Justification |
+|---|---:|---:|---:|---:|---|---|
+| Gitleaks, règles du projet, fichiers courants (`--no-git`) | — | — | **0** | 0 | ✅ Atteinte (livrable) | Aucun secret dans l'arbre `v1-final`. Effet direct de I8 (secrets en variables d'environnement). |
+| Gitleaks, règles du projet, historique | 6 | 5 | 6 | 0 | Non (historique figé), expliqué | 5 détections viennent de l'historique de `v0-baseline`, non réécrit. La 6ᵉ est un faux positif : `${POSTGRES_PASSWORD}` dans un bloc de texte de `ci.yml`, à ajouter à la liste d'exceptions en suivi. Écart M8 (6) → rejeu (5) : liste d'exceptions introduite en I9. |
+| Gitleaks, règles par défaut, historique | 0 | 0 | 88 | 0 | Non (faux positifs), expliqué | Faux positifs d'entropie sur des artefacts JSON de mesure présents dans l'historique ; ce ne sont pas 88 secrets. Le scan des fichiers courants est à 0 (ligne 1). |
+| Semgrep, OWASP Top Ten | 0 | 0 | 28 | 0 finding bloquant | ✅ Atteinte sur le code applicatif ; alertes hors code qualifiées | 27 avertissements `github-actions-mutable-action-tag` (actions en `@v4` à épingler sur un commit après le tag ; sans impact sur les mesures) et 1 faux positif `last-user-is-root` : le `USER root` de la ligne 21 du Dockerfile est transitoire (installation de `curl`), l'image finale s'exécute sous `USER app` (ligne 30). |
+| npm, tous les paquets | 20 | 24 | 24 | 0 critique ou haute | Non (dépendances de développement), expliqué | 24 avis (1 faible, 12 modérés, 8 hauts, 3 critiques), tous dans les `devDependencies`, non livrées. Identique au rejeu : pas de régression ; l'écart avec M8 (20) vient d'un registre d'avis mis à jour. |
+| npm, production (`--omit=dev`) | 0 | 0 | 0 | 0 | ✅ Atteinte (livrable) | Aucun avis sur les dépendances livrées. |
+| Audit des dépendances .NET | 0 | 0 | 0 | 0 | ✅ Atteinte (livrable) | Aucun paquet vulnérable (transitifs compris). |
+| Trivy, système de fichiers | 0 | 0 | 5 (2 moyennes, 3 hautes) | 0 hors outillage de mesure | Non (outillage), expliqué | Les 5 constats sont dans `scripts/mesure-lighthouse/package-lock.json` (outil de mesure, non livré, hors périmètre du contrat § 3.3). `fixit-frontend/package-lock.json` : 0. |
+
+### 8.2 Autres contrôles de sécurité et liberté vis-à-vis du risque
+
+| Indicateur | M8 (v0) | v0-controle | v1-final | Cible | Atteinte ? | Justification |
+|---|---:|---:|---:|---:|---|---|
+| Mots de passe faibles refusés à l'inscription | Non (`MinLength(6)`) | — | 100 % des cas du jeu de test | 100 % | ✅ Atteinte (livrable) | I8 : `MotDePasseFortAttribute` (8 caractères, lettre et chiffre, mots courants refusés) et 9 tests xUnit. |
+| Trivy, image Docker livrée (CI, I9) | pas d'image | pas d'image | 0 critique ou haute | 0 (avec correctif) | ✅ Atteinte (livrable) | Job Trivy du pipeline sur l'image multi-stage (`--ignore-unfixed`, CRITICAL et HIGH). |
+| SonarCloud, note de sécurité | C | — | A | A | ✅ Atteinte (livrable) | La vulnérabilité de `v0` (mot de passe en dur dans `appsettings.json`) est corrigée en I8 ; Quality Gate vert sur `v1-final`. |
+| Confiance dans l'enregistrement (C6) | 2,68 / 4 | — | En attente | ≥ 3,00 / 4 | En attente (staging) | Collecte sur staging avec le questionnaire utilisé pour le SUS (≥ 5 répondants). |
+| Information perdue ou modifiée (C6) | non relevé | — | En attente | 0 | En attente (staging) | Fiche d'observation à remplir sur staging. |
+| Accès sans autorisation (C6) | non mesuré | — | En attente | 0 cas | En attente (staging) | Test manuel avec deux comptes de droits différents, sur staging. |
+
+### 8.3 Lecture d'ensemble
+
+**Livrable.** Les seuils du contrat portant sur le livrable sont atteints : dépendances de production (.NET et npm) à 0, scan Gitleaks des fichiers courants à 0, mots de passe robustes imposés, image Docker livrée sans faille critique ou haute corrigeable, note de sécurité SonarCloud A, aucun finding Semgrep bloquant sur le code applicatif.
+
+**Périmètre élargi.** Les cibles ne sont pas atteintes sur l'historique figé de `v0-baseline`, sur les faux positifs d'entropie Gitleaks, sur l'outillage (Trivy sur le lockfile de Lighthouse) ni sur les dépendances de développement (npm). Chaque écart est expliqué ci-dessus ; aucun n'est une régression du code livré.
+
+**Décision.** `v1-final` reste tel quel. Les alertes hors livrable forment une dette de durcissement à traiter après le tag, sans effet sur les mesures présentées : épingler les actions GitHub sur un commit, retirer le `USER root` transitoire du Dockerfile (ou justifier l'exception), ajouter la ligne de `ci.yml` à la liste d'exceptions Gitleaks, mettre à jour les dépendances de l'outil Lighthouse (`npm audit fix`).
+
+**Limites.** Un résultat à 0 ne prouve pas l'absence de faille (pas de test d'intrusion). `npm audit` interroge un registre vivant : seule la comparaison v0-controle / v1-final est faite à avis identiques. La liberté vis-à-vis du risque n'est pas mesurée à ce stade : aucune amélioration ne peut être affirmée avant la collecte sur staging.
+
+### Sources des mesures de sécurité
+
+- Mesure initiale M8 : `docs/mesures/v0/securite/`
+- Rejeu comparatif de la baseline : `docs/mesures/v0-controle/securite/`
+- Mesure sur `v1-final` : `docs/mesures/v1/securite/`
+- Script de rejeu : `scripts/mesure-securite/mesure-securite.sh`
 

@@ -1,0 +1,10 @@
+date_utc=2026-12-27T01:11:16Z
+ref=v0-baseline
+commit=dde70f7e97d6e8326bf6af3446cb759ecd88380c
+gitleaks=8.30.1
+dotnet_sdk=10.0.404
+node=v22.22.0
+npm=10.9.4
+trivy_image=aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+semgrep_image=semgrep/semgrep@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062
+systeme=MINGW64_NT-10.0-19045
